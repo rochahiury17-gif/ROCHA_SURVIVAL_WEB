@@ -3401,6 +3401,283 @@ document.addEventListener(
 const zombieGroup = new THREE.Group();
 
 /* ============================================================
+   ROCHA ZUMBI 3D — APOCALYPTIC SURVIVOR
+   Modelo 3D real carregado separadamente do jogador.
+
+   O zombieGroup continua sendo usado pela IA/combate.
+   O sprite antigo permanece como fallback.
+   ============================================================ */
+
+let zombie3D = null;
+let zombie3DMixer = null;
+let zombie3DAction = null;
+let zombie3DCarregando = false;
+let zombie3DPronto = false;
+
+const zombie3DAnimation = {
+    nome: null,
+    clip: null
+};
+
+function prepararZombie3D(model) {
+
+    zombie3D = model;
+
+    /*
+     * Sombras.
+     */
+    zombie3D.traverse(function(obj) {
+
+        if (obj.isMesh) {
+
+            obj.castShadow = true;
+            obj.receiveShadow = true;
+
+            if (obj.material) {
+                obj.material.needsUpdate = true;
+            }
+        }
+
+    });
+
+    /*
+     * Calcula o tamanho real do modelo.
+     */
+    const caixa = new THREE.Box3()
+        .setFromObject(zombie3D);
+
+    const tamanho = new THREE.Vector3();
+
+    caixa.getSize(tamanho);
+
+    /*
+     * Altura alvo do zumbi.
+     */
+    const alturaAlvo = 2.1;
+
+    if (
+        tamanho.y > 0 &&
+        Number.isFinite(tamanho.y)
+    ) {
+
+        const escala =
+            alturaAlvo / tamanho.y;
+
+        zombie3D.scale.set(
+            escala,
+            escala,
+            escala
+        );
+
+    }
+
+    /*
+     * Recalcula o centro depois da escala.
+     */
+    const caixa2 = new THREE.Box3()
+        .setFromObject(zombie3D);
+
+    const centro = new THREE.Vector3();
+
+    caixa2.getCenter(centro);
+
+    /*
+     * Faz os pés ficarem próximos do chão.
+     */
+    const minY = caixa2.min.y;
+
+    zombie3D.position.y -= minY;
+
+    /*
+     * Cria mixer se o GLB possuir animação.
+     */
+    if (
+        typeof THREE.AnimationMixer === "function"
+    ) {
+
+        zombie3DMixer =
+            new THREE.AnimationMixer(
+                zombie3D
+            );
+
+    }
+
+    /*
+     * A única animação existente neste GLB
+     * é:
+     *
+     * Armature|Crossarmed
+     */
+    console.log(
+        "🧟 ZUMBI 3D — MODELO CARREGADO"
+    );
+
+    console.log(
+        "🧟 ZUMBI 3D — ANIMAÇÕES:",
+        zombie3DAnimations.length
+    );
+
+    if (
+        zombie3DAnimations.length > 0 &&
+        zombie3DMixer
+    ) {
+
+        const clip =
+            zombie3DAnimations[0];
+
+        zombie3DAnimation.nome =
+            clip.name;
+
+        zombie3DAnimation.clip =
+            clip;
+
+        zombie3DAction =
+            zombie3DMixer.clipAction(
+                clip
+            );
+
+        zombie3DAction
+            .reset()
+            .play();
+
+        console.log(
+            "🧟 ZUMBI 3D — ANIMAÇÃO ATIVA:",
+            clip.name
+        );
+
+    }
+
+    zombie3DPronto = true;
+
+}
+
+
+/*
+ * Guarda as animações do GLB.
+ */
+let zombie3DAnimations = [];
+
+
+/*
+ * Carrega uma SEGUNDA cópia do modelo.
+ *
+ * O jogador continua usando sua própria cópia.
+ */
+function carregarZombie3D() {
+
+    if (zombie3DCarregando) {
+        return;
+    }
+
+    zombie3DCarregando = true;
+
+    gltfLoader.load(
+
+        "./assets/Apocalyptic_survivor.glb",
+
+        function(gltf) {
+
+            zombie3DAnimations =
+                gltf.animations || [];
+
+            const modelo =
+                gltf.scene;
+
+            prepararZombie3D(
+                modelo
+            );
+
+            /*
+             * Remove o sprite antigo.
+             */
+            if (
+                zombieSpriteSystem &&
+                zombieSpriteSystem.sprite
+            ) {
+
+                zombieSpriteSystem.sprite.visible =
+                    false;
+
+            }
+
+            /*
+             * Remove outros filhos visuais,
+             * preservando o Group usado pela IA.
+             */
+            while (
+                zombieGroup.children.length > 0
+            ) {
+
+                zombieGroup.remove(
+                    zombieGroup.children[0]
+                );
+
+            }
+
+            zombieGroup.add(
+                zombie3D
+            );
+
+            /*
+             * Garante posição inicial.
+             */
+            zombieGroup.position.set(
+                5,
+                0,
+                -5
+            );
+
+            console.log(
+                "✅ ROCHA ZUMBI 3D: ATIVO"
+            );
+
+        },
+
+        undefined,
+
+        function(error) {
+
+            zombie3DCarregando =
+                false;
+
+            console.error(
+                "❌ ERRO AO CARREGAR ZUMBI 3D:",
+                error
+            );
+
+            /*
+             * Fallback:
+             * deixa o sistema antigo continuar.
+             */
+            if (
+                zombieSpriteSystem &&
+                zombieSpriteSystem.sprite
+            ) {
+
+                zombieSpriteSystem.sprite.visible =
+                    true;
+
+            }
+
+        }
+
+    );
+
+}
+
+
+/*
+ * Inicia o carregamento depois que o
+ * sistema original já estiver criado.
+ */
+setTimeout(
+    carregarZombie3D,
+    500
+);
+
+
+
+/* ============================================================
    ROCHA ZUMBI — SPRITE SHEET
    O zombieGroup original continua sendo usado pela IA/combate.
    Somente o visual é substituído.
