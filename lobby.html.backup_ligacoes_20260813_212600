@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROCHA SURVIVAL</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at center,#26343b,#050607 75%);
+    color: white;
+    font-family: Arial,sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#lobby {
+    width: min(430px,92vw);
+    text-align: center;
+}
+
+h1 {
+    font-size: 38px;
+    letter-spacing: 4px;
+    margin: 0;
+}
+
+.subtitle {
+    opacity: .65;
+    margin: 10px 0 30px;
+}
+
+button {
+    width: 100%;
+    height: 58px;
+    margin: 6px 0;
+    border: 1px solid #555;
+    border-radius: 14px;
+    background: #171a1c;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+#jogar {
+    background: #9b2525;
+    font-size: 20px;
+}
+
+button:active {
+    transform: scale(.97);
+}
+</style>
+</head>
+
+<body>
+
+<div id="lobby">
+
+    <h1>ROCHA SURVIVAL</h1>
+
+    <div class="subtitle">
+        SOBREVIVA • EVOLUA • RESISTA
+    </div>
+
+    <button id="jogar">▶️ JOGAR</button>
+
+    <button>🧍 PERSONAGEM</button>
+
+    <button>🎒 INVENTÁRIO</button>
+
+    <button>🎁 BAÚS</button>
+
+    <button>🔐 COFRE PREMIUM</button>
+
+    <button>⚙️ CONFIGURAÇÕES</button>
+
+    <button>👤 CONTA</button>
+
+</div>
+
+<script>
+
+document.getElementById("jogar").onclick = function() {
+    window.location.href = "index.html";
+};
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+const ITENS_ROCHA = {
+
+    faca: {
+        id: "faca",
+        nome: "Faca de Combate",
+        icone: "🔪",
+        categoria: "armas",
+        tipo: "Arma branca",
+        peso: 1.2,
+        dano: 25,
+        descricao:
+            "Uma faca de combate leve. Boa para ataques próximos e não utiliza munição."
+    },
+
+    pistola: {
+        id: "pistola",
+        nome: "Pistola 9mm",
+        icone: "🔫",
+        categoria: "armas",
+        tipo: "Arma de fogo",
+        peso: 2.4,
+        dano: 35,
+        descricao:
+            "Pistola compacta de 9mm. Eficiente em combate de curta e média distância."
+    },
+
+    bandagem: {
+        id: "bandagem",
+        nome: "Bandagem",
+        icone: "🩹",
+        categoria: "cura",
+        tipo: "Consumível",
+        peso: 0.2,
+        cura: 20,
+        descricao:
+            "Utilizada para tratar ferimentos leves e recuperar 20 pontos de vida."
+    },
+
+    agua: {
+        id: "agua",
+        nome: "Água",
+        icone: "💧",
+        categoria: "comida",
+        tipo: "Consumível",
+        peso: 0.5,
+        descricao:
+            "Água potável utilizada para recuperar hidratação."
+    },
+
+    comida: {
+        id: "comida",
+        nome: "Comida Enlatada",
+        icone: "🥫",
+        categoria: "comida",
+        tipo: "Consumível",
+        peso: 0.6,
+        descricao:
+            "Alimento conservado que ajuda a recuperar energia."
+    },
+
+    sucata: {
+        id: "sucata",
+        nome: "Sucata",
+        icone: "🔩",
+        categoria: "recursos",
+        tipo: "Material",
+        peso: 1,
+        descricao:
+            "Material encontrado no mundo. Pode ser utilizado para fabricação."
+    },
+
+    mochila_pequena: {
+        id: "mochila_pequena",
+        nome: "Mochila Pequena",
+        icone: "🎒",
+        categoria: "recursos",
+        tipo: "Mochila",
+        peso: 1.5,
+        capacidade: 15,
+        descricao:
+            "Mochila simples com capacidade para 15 espaços."
+    },
+
+    mochila_media: {
+        id: "mochila_media",
+        nome: "Mochila Média",
+        icone: "🎒",
+        categoria: "recursos",
+        tipo: "Mochila",
+        peso: 2.2,
+        capacidade: 25,
+        descricao:
+            "Mochila resistente com capacidade para 25 espaços."
+    },
+
+    mochila_grande: {
+        id: "mochila_grande",
+        nome: "Mochila Grande",
+        icone: "🎒",
+        categoria: "recursos",
+        tipo: "Mochila",
+        peso: 3.5,
+        capacidade: 40,
+        descricao:
+            "Mochila grande para sobreviventes que precisam carregar muitos itens."
+    },
+
+    mochila_militar: {
+        id: "mochila_militar",
+        nome: "Mochila Militar",
+        icone: "🎒",
+        categoria: "recursos",
+        tipo: "Mochila",
+        peso: 4.5,
+        capacidade: 60,
+        descricao:
+            "Mochila militar reforçada com capacidade para 60 espaços."
+    }
+
+};

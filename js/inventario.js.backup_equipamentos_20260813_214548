@@ -1,0 +1,541 @@
+const SLOT_BASE = 10;
+
+const MOCHILA_PADRAO = {
+    id: "sem_mochila",
+    nome: "Sem Mochila",
+    capacidade: SLOT_BASE
+};
+
+
+let estadoInventario =
+    JSON.parse(
+        localStorage.getItem("rocha_estado_inventario") || "null"
+    );
+
+
+if (!estadoInventario) {
+
+    estadoInventario = {
+
+        personagem: {
+            nome: localStorage.getItem("rocha_nome_personagem") || "SOBREVIVENTE",
+            hp: 100,
+            hpMax: 100,
+            stamina: 100,
+            staminaMax: 100,
+            dias: 1
+        },
+
+        mochila: MOCHILA_PADRAO,
+
+        equipamento: {
+            arma: null,
+            mochila: null,
+            corpo: null,
+            mao: null
+        },
+
+        itens: [
+            { id: "faca", quantidade: 1 },
+            { id: "bandagem", quantidade: 3 },
+            { id: "agua", quantidade: 2 },
+            { id: "comida", quantidade: 2 },
+            { id: "sucata", quantidade: 5 }
+        ]
+
+    };
+
+    salvarEstado();
+
+}
+
+
+function salvarEstado() {
+
+    localStorage.setItem(
+        "rocha_estado_inventario",
+        JSON.stringify(estadoInventario)
+    );
+
+}
+
+
+function obterItem(id) {
+
+    return ITENS_ROCHA[id];
+
+}
+
+
+function capacidadeAtual() {
+
+    return estadoInventario.mochila.capacidade;
+
+}
+
+
+function equiparMochila(itemId) {
+
+    const nova = obterItem(itemId);
+
+    if (!nova || nova.tipo !== "Mochila")
+        return;
+
+
+    const atual =
+        estadoInventario.mochila;
+
+
+    if (nova.capacidade < atual.capacidade) {
+
+        mostrarAviso(
+            "⚠️ MOCHILA MENOR",
+            `Você já está usando uma mochila maior: ${atual.capacidade} espaços.`
+        );
+
+        return;
+
+    }
+
+
+    estadoInventario.mochila = {
+
+        id: nova.id,
+
+        nome: nova.nome,
+
+        capacidade: nova.capacidade
+
+    };
+
+
+    estadoInventario.equipamento.mochila =
+        nova.id;
+
+
+    salvarEstado();
+
+    renderizar();
+
+    mostrarAviso(
+        "🎒 MOCHILA EQUIPADA",
+        `${nova.nome} — ${nova.capacidade} espaços`
+    );
+
+}
+
+
+function equiparArma(itemId) {
+
+    const item = obterItem(itemId);
+
+    if (!item || item.categoria !== "armas")
+        return;
+
+
+    estadoInventario.equipamento.arma =
+        item.id;
+
+
+    salvarEstado();
+
+    renderizar();
+
+    mostrarAviso(
+        "⚔️ ARMA EQUIPADA",
+        item.nome
+    );
+
+}
+
+
+function descartarItem(index) {
+
+    if (
+        index < 0 ||
+        index >= estadoInventario.itens.length
+    )
+        return;
+
+
+    const item =
+        estadoInventario.itens[index];
+
+
+    const dados =
+        obterItem(item.id);
+
+
+    estadoInventario.itens.splice(
+        index,
+        1
+    );
+
+
+    salvarEstado();
+
+    renderizar();
+
+    mostrarAviso(
+        "🗑️ ITEM DESCARTADO",
+        dados.nome
+    );
+
+}
+
+
+function usarItem(index) {
+
+    const entrada =
+        estadoInventario.itens[index];
+
+    if (!entrada)
+        return;
+
+
+    const item =
+        obterItem(entrada.id);
+
+
+    if (item.categoria !== "cura") {
+
+        mostrarAviso(
+            "⚠️ NÃO É UTILIZÁVEL",
+            item.nome
+        );
+
+        return;
+
+    }
+
+
+    estadoInventario.personagem.hp =
+        Math.min(
+            estadoInventario.personagem.hpMax,
+            estadoInventario.personagem.hp +
+            (item.cura || 0)
+        );
+
+
+    entrada.quantidade--;
+
+
+    if (entrada.quantidade <= 0) {
+
+        estadoInventario.itens.splice(
+            index,
+            1
+        );
+
+    }
+
+
+    salvarEstado();
+
+    renderizar();
+
+    mostrarAviso(
+        "🩹 ITEM UTILIZADO",
+        `${item.nome} aplicado.`
+    );
+
+}
+
+
+function mostrarAviso(titulo, texto) {
+
+    const box =
+        document.getElementById("aviso");
+
+    document.getElementById(
+        "avisoTitulo"
+    ).textContent = titulo;
+
+    document.getElementById(
+        "avisoTexto"
+    ).textContent = texto;
+
+    box.classList.add("ativo");
+
+
+    clearTimeout(
+        window._avisoTimer
+    );
+
+
+    window._avisoTimer =
+        setTimeout(
+            () => box.classList.remove("ativo"),
+            2600
+        );
+
+}
+
+
+function renderizar() {
+
+    document.getElementById(
+        "nomePersonagem"
+    ).textContent =
+        estadoInventario.personagem.nome;
+
+
+    document.getElementById(
+        "diasVivo"
+    ).textContent =
+        `☠️ ${estadoInventario.personagem.dias}º DIA VIVO`;
+
+
+    document.getElementById(
+        "hpTexto"
+    ).textContent =
+        `${estadoInventario.personagem.hp}/${estadoInventario.personagem.hpMax}`;
+
+
+    document.getElementById(
+        "staminaTexto"
+    ).textContent =
+        `${estadoInventario.personagem.stamina}/${estadoInventario.personagem.staminaMax}`;
+
+
+    document.getElementById(
+        "mochilaNome"
+    ).textContent =
+        estadoInventario.mochila.nome;
+
+
+    document.getElementById(
+        "mochilaCapacidade"
+    ).textContent =
+        `${estadoInventario.mochila.capacidade} SLOTS`;
+
+
+    renderizarEquipamentos();
+
+    renderizarItens();
+
+}
+
+
+function renderizarEquipamentos() {
+
+    const arma =
+        estadoInventario.equipamento.arma;
+
+
+    const mochila =
+        estadoInventario.equipamento.mochila;
+
+
+    document.getElementById(
+        "slotArma"
+    ).textContent =
+        arma
+            ? obterItem(arma).icone
+            : "⚔️";
+
+
+    document.getElementById(
+        "slotMochila"
+    ).textContent =
+        mochila
+            ? obterItem(mochila).icone
+            : "🎒";
+
+
+}
+
+
+function renderizarItens() {
+
+    const area =
+        document.getElementById(
+            "listaItens"
+        );
+
+
+    area.innerHTML = "";
+
+
+    estadoInventario.itens.forEach(
+        (entrada, index) => {
+
+            const item =
+                obterItem(entrada.id);
+
+
+            const div =
+                document.createElement("div");
+
+
+            div.className =
+                "item";
+
+
+            div.draggable = true;
+
+
+            div.innerHTML = `
+
+                <div class="itemIcon">
+                    ${item.icone}
+                </div>
+
+                <div class="itemInfo">
+
+                    <strong>
+                        ${item.nome}
+                    </strong>
+
+                    <small>
+                        ${item.tipo}
+                        • ${item.peso} kg
+                    </small>
+
+                    <p>
+                        ${item.descricao}
+                    </p>
+
+                </div>
+
+                <div class="itemQtd">
+                    x${entrada.quantidade}
+                </div>
+
+            `;
+
+
+            div.addEventListener(
+                "dragstart",
+                event => {
+
+                    event.dataTransfer.setData(
+                        "text/plain",
+                        String(index)
+                    );
+
+                }
+            );
+
+
+            div.addEventListener(
+                "click",
+                () => {
+
+                    mostrarDetalhes(
+                        index
+                    );
+
+                }
+            );
+
+
+            area.appendChild(div);
+
+        }
+    );
+
+}
+
+
+function mostrarDetalhes(index) {
+
+    const entrada =
+        estadoInventario.itens[index];
+
+
+    if (!entrada)
+        return;
+
+
+    const item =
+        obterItem(entrada.id);
+
+
+    document.getElementById(
+        "detalhesTitulo"
+    ).textContent =
+        `${item.icone} ${item.nome}`;
+
+
+    document.getElementById(
+        "detalhesTexto"
+    ).innerHTML = `
+
+        <b>Tipo:</b> ${item.tipo}<br>
+
+        <b>Peso:</b> ${item.peso} kg<br>
+
+        <b>Quantidade:</b> ${entrada.quantidade}<br>
+
+        ${
+            item.dano
+                ? `<b>Dano:</b> ${item.dano}<br>`
+                : ""
+        }
+
+        ${
+            item.cura
+                ? `<b>Cura:</b> ${item.cura}<br>`
+                : ""
+        }
+
+        ${
+            item.capacidade
+                ? `<b>Capacidade:</b> ${item.capacidade} slots<br>`
+                : ""
+        }
+
+        <br>
+
+        ${item.descricao}
+
+    `;
+
+
+    document.getElementById(
+        "detalhes"
+    ).classList.add("ativo");
+
+
+    document.getElementById(
+        "usarDetalhes"
+    ).onclick =
+        () => usarItem(index);
+
+
+    document.getElementById(
+        "descartarDetalhes"
+    ).onclick =
+        () => descartarItem(index);
+
+
+    document.getElementById(
+        "equiparDetalhes"
+    ).onclick = () => {
+
+        if (item.tipo === "Mochila") {
+
+            equiparMochila(
+                item.id
+            );
+
+        } else if (
+            item.categoria === "armas"
+        ) {
+
+            equiparArma(
+                item.id
+            );
+
+        }
+
+    };
+
+}
+
+
+window.addEventListener(
+    "load",
+    renderizar
+);

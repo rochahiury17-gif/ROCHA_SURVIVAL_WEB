@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROCHA SURVIVAL — LOGIN</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at center,#26343b,#050607 75%);
+    color: white;
+    font-family: Arial,sans-serif;
+}
+
+.loginBox {
+    width: min(400px,92vw);
+    padding: 28px;
+    border-radius: 20px;
+    background: rgba(15,18,20,.95);
+    border: 1px solid #444;
+    box-shadow: 0 20px 60px rgba(0,0,0,.7);
+}
+
+h1 {
+    text-align: center;
+    letter-spacing: 3px;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    text-align: center;
+    opacity: .6;
+    margin-bottom: 28px;
+}
+
+label {
+    display: block;
+    margin: 15px 0 6px;
+    opacity: .8;
+}
+
+input {
+    width: 100%;
+    height: 50px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid #555;
+    background: #090a0b;
+    color: white;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    height: 52px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 12px;
+    background: #9b2525;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.remember input {
+    width: auto;
+    height: auto;
+}
+
+.register {
+    margin-top: 20px;
+    text-align: center;
+    color: #aaa;
+}
+
+.register button {
+    margin-top: 8px;
+    background: #202426;
+    border: 1px solid #555;
+}
+
+#mensagem {
+    margin-top: 15px;
+    text-align: center;
+    min-height: 22px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="loginBox">
+
+    <h1>ROCHA SURVIVAL</h1>
+
+    <div class="subtitle">
+        ENTRE NO MUNDO DOS SOBREVIVENTES
+    </div>
+
+    <label>Usuário</label>
+
+    <input
+        id="usuario"
+        type="text"
+        autocomplete="username"
+        placeholder="Digite seu usuário"
+    >
+
+    <label>Senha</label>
+
+    <input
+        id="senha"
+        type="password"
+        autocomplete="current-password"
+        placeholder="Digite sua senha"
+    >
+
+    <label class="remember">
+        <input
+            id="lembrar"
+            type="checkbox"
+        >
+        Lembrar login
+    </label>
+
+    <button id="entrar">
+        🔐 ENTRAR
+    </button>
+
+    <div id="mensagem"></div>
+
+    <div class="register">
+        Ainda não possui conta?
+
+        <button id="registrar">
+            📝 REGISTRAR
+        </button>
+    </div>
+
+</div>
+
+<script>
+
+const usuario =
+    document.getElementById("usuario");
+
+const senha =
+    document.getElementById("senha");
+
+const lembrar =
+    document.getElementById("lembrar");
+
+const mensagem =
+    document.getElementById("mensagem");
+
+
+// LOGIN SALVO
+const loginSalvo =
+    localStorage.getItem(
+        "rocha_login"
+    );
+
+if (loginSalvo) {
+
+    usuario.value =
+        loginSalvo;
+
+    lembrar.checked =
+        true;
+}
+
+
+// ENTRAR
+document.getElementById(
+    "entrar"
+).onclick = function() {
+
+    const u =
+        usuario.value.trim();
+
+    const s =
+        senha.value;
+
+    if (!u || !s) {
+
+        mensagem.textContent =
+            "⚠️ Preencha usuário e senha.";
+
+        return;
+    }
+
+    const conta =
+        JSON.parse(
+            localStorage.getItem(
+                "rocha_conta"
+            ) || "null"
+        );
+
+    if (
+        !conta ||
+        conta.usuario !== u ||
+        conta.senha !== s
+    ) {
+
+        mensagem.textContent =
+            "❌ Usuário ou senha incorretos.";
+
+        return;
+    }
+
+    localStorage.setItem(
+        "rocha_logado",
+        "true"
+    );
+
+    localStorage.setItem(
+        "rocha_usuario",
+        u
+    );
+
+    if (lembrar.checked) {
+
+        localStorage.setItem(
+            "rocha_login",
+            u
+        );
+
+    } else {
+
+        localStorage.removeItem(
+            "rocha_login"
+        );
+    }
+
+    window.location.href =
+        "lobby.html";
+};
+
+
+// REGISTRO
+document.getElementById(
+    "registrar"
+).onclick = function() {
+
+    window.location.href =
+        "registro.html";
+};
+
+</script>
+
+</body>
+</html>

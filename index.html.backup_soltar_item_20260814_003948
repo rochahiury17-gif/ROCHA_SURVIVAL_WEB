@@ -1,0 +1,5801 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+
+<title>ROCHA SURVIVAL BR</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #101510;
+    font-family: Arial, sans-serif;
+    touch-action: none;
+}
+
+#game {
+    width: 100vw;
+    height: 100vh;
+    display: block;
+}
+
+#hud {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 10;
+    color: white;
+    background: rgba(0,0,0,.55);
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.15);
+}
+
+#title {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#status {
+    margin-top: 5px;
+    font-size: 13px;
+    color: #9cff9c;
+}
+
+#joystick {
+    position: fixed;
+    left: 25px;
+    bottom: 30px;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.12);
+    border: 2px solid rgba(255,255,255,.25);
+    z-index: 20;
+}
+
+#stick {
+    position: absolute;
+    width: 58px;
+    height: 58px;
+    left: 34px;
+    top: 34px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.35);
+}
+
+#info {
+    position: fixed;
+    bottom: 12px;
+    right: 15px;
+    color: white;
+    background: rgba(0,0,0,.5);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+#combatHUD {
+    position: fixed;
+    top: 70px;
+    left: 15px;
+    z-index: 50;
+    color: white;
+    background: rgba(0,0,0,.65);
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+}
+
+#attackButton {
+    position: fixed;
+    right: 25px;
+    bottom: 35px;
+    z-index: 50;
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    border: 3px solid white;
+    background: rgba(180,30,30,.85);
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+#attackButton:active {
+    transform: scale(.9);
+}
+
+#deathScreen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0,0,0,.9);
+    color: white;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+    font-size: 34px;
+    font-weight: bold;
+}
+
+#deathScreen button {
+    margin-top: 25px;
+    padding: 14px 22px;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+
+/* =========================================================
+   ROCHA SURVIVAL — HUD MODULAR
+   NÃO ALTERA O SISTEMA DE COMBATE
+   ========================================================= */
+
+#survivalHUD {
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 40;
+
+    width: min(430px, calc(100vw - 28px));
+
+    padding: 10px 12px;
+
+    border-radius: 18px;
+
+    background: rgba(5, 9, 7, .78);
+
+    border: 1px solid rgba(255,255,255,.13);
+
+    box-shadow:
+        0 8px 30px rgba(0,0,0,.35);
+
+    backdrop-filter: blur(8px);
+
+    color: white;
+}
+
+#hudTitle {
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 9px;
+}
+
+#survivalStats {
+    display: flex;
+    align-items: stretch;
+    gap: 7px;
+    flex-wrap: nowrap;
+}
+
+.statBox {
+    flex: 1;
+    min-width: 0;
+
+    padding: 7px;
+
+    border-radius: 11px;
+
+    background: rgba(255,255,255,.07);
+
+    border: 1px solid rgba(255,255,255,.08);
+}
+
+.statIcon {
+    font-size: 17px;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.statInfo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+}
+
+.statName {
+    font-size: 8px;
+    font-weight: 900;
+    opacity: .72;
+}
+
+.statValue {
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.statBar {
+    width: 100%;
+    height: 5px;
+
+    margin-top: 5px;
+
+    border-radius: 99px;
+
+    background: rgba(255,255,255,.12);
+
+    overflow: hidden;
+}
+
+.statFill {
+    width: 100%;
+    height: 100%;
+
+    border-radius: 99px;
+
+    background: #61e86b;
+
+    transition: width .2s ease;
+}
+
+.health .statFill {
+    background: #ff4d5a;
+}
+
+.zombieStat {
+    min-width: 58px;
+
+    padding: 8px 6px;
+
+    border-radius: 11px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(170,30,30,.24);
+
+    border: 1px solid rgba(255,80,80,.18);
+
+    font-size: 15px;
+}
+
+.zombieStat span {
+    font-size: 7px;
+    font-weight: 900;
+    opacity: .75;
+}
+
+.zombieStat strong {
+    font-size: 14px;
+    margin-top: 2px;
+}
+
+/* =========================================================
+   BOTÕES — POSIÇÕES INDEPENDENTES
+   ========================================================= */
+
+#attackButton {
+    position: fixed !important;
+
+    right: 18px !important;
+    bottom: 18px !important;
+
+    width: 70px !important;
+    height: 70px !important;
+
+    z-index: 80 !important;
+
+    border-radius: 50%;
+
+    border: 3px solid rgba(255,255,255,.9);
+
+    background: rgba(180,30,30,.90);
+
+    color: white;
+
+    font-size: 12px;
+    font-weight: 900;
+
+    box-shadow:
+        0 7px 20px rgba(0,0,0,.45);
+}
+
+#runButton {
+    position: fixed;
+    right: 135px;
+    bottom: 145px;
+    z-index: 80;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+}
+
+#backpackButton {
+    position: fixed;
+    right: 25px;
+    bottom: 95px;
+    z-index: 80;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+}
+
+#menuButton {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 80;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+}
+
+/* =========================================================
+   QUICK BAR
+   ========================================================= */
+
+#quickBar {
+    position: fixed;
+
+    left: 50%;
+    bottom: 14px;
+
+    transform: translateX(-50%);
+
+    z-index: 60;
+
+    display: flex;
+
+    gap: 8px;
+
+    padding: 7px;
+
+    border-radius: 17px;
+
+    background: rgba(0,0,0,.62);
+
+    border: 1px solid rgba(255,255,255,.13);
+
+    backdrop-filter: blur(7px);
+}
+
+.quickSlot {
+    width: 52px;
+    height: 52px;
+
+    border-radius: 12px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255,255,255,.08);
+
+    border: 1px solid rgba(255,255,255,.10);
+
+    color: white;
+}
+
+.quickSlot span {
+    font-size: 20px;
+    line-height: 21px;
+}
+
+.quickSlot small {
+    margin-top: 3px;
+
+    font-size: 7px;
+
+    opacity: .7;
+
+    font-weight: 800;
+}
+
+/* =========================================================
+   MENU
+   ========================================================= */
+
+#gameMenu {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 200;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0,0,0,.70);
+
+    backdrop-filter: blur(8px);
+}
+
+#gameMenu .menuPanel {
+    width: min(88vw, 360px);
+
+    padding: 20px;
+
+    border-radius: 24px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(24,34,28,.98),
+            rgba(6,10,8,.98)
+        );
+
+    border: 1px solid rgba(255,255,255,.14);
+
+    color: white;
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.60);
+}
+
+#gameMenu h2 {
+    margin-bottom: 18px;
+    font-size: 20px;
+}
+
+#gameMenu button {
+    width: 100%;
+
+    padding: 14px;
+
+    margin-bottom: 10px;
+
+    border: 0;
+
+    border-radius: 14px;
+
+    background: rgba(255,255,255,.08);
+
+    color: white;
+
+    font-size: 16px;
+}
+
+#gameMenu button:last-child {
+    margin-bottom: 0;
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    #survivalHUD {
+        top: 10px;
+        left: 10px;
+
+        width: calc(100vw - 20px);
+
+        padding: 8px;
+    }
+
+    #hudTitle {
+        font-size: 11px;
+        margin-bottom: 6px;
+    }
+
+    #survivalStats {
+        gap: 5px;
+    }
+
+    .statBox {
+        padding: 5px;
+    }
+
+    .statIcon {
+        font-size: 14px;
+    }
+
+    .statName {
+        font-size: 6px;
+    }
+
+    .statValue {
+        font-size: 11px;
+    }
+
+    .statBar {
+        height: 4px;
+    }
+
+    .zombieStat {
+        min-width: 48px;
+        padding: 5px;
+    }
+
+    .zombieStat strong {
+        font-size: 11px;
+    }
+
+    #menuButton {
+        top: 10px !important;
+        right: 10px !important;
+    }
+
+    #quickBar {
+        bottom: 10px;
+    }
+
+    .quickSlot {
+        width: 46px;
+        height: 46px;
+    }
+
+    #attackButton {
+        right: 14px !important;
+        bottom: 14px !important;
+    }
+
+    #runButton {
+        right: 86px !important;
+        bottom: 25px !important;
+    }
+
+    #backpackButton {
+        right: 140px !important;
+        bottom: 25px !important;
+    }
+}
+
+
+
+/* ============================================================
+   ROCHA SURVIVAL — POSIÇÃO FINAL DOS BOTÕES
+   NÃO ALTERAR COMBATE / RENASCIMENTO / HUD
+   ============================================================ */
+
+#attackButton {
+    position: fixed !important;
+    right: 25px !important;
+    bottom: 35px !important;
+    z-index: 80 !important;
+}
+
+#runButton {
+    position: fixed !important;
+    right: 25px !important;
+    bottom: 145px !important;
+    z-index: 80 !important;
+}
+
+#backpackButton {
+    position: fixed !important;
+    right: 25px !important;
+    bottom: 215px !important;
+    z-index: 80 !important;
+}
+
+#menuButton {
+    position: fixed !important;
+    right: 25px !important;
+    bottom: 285px !important;
+    z-index: 80 !important;
+}
+
+/* ============================================================
+   MOBILE — mantém a mesma coluna, sem deixar os botões
+   invadirem a HUD superior
+   ============================================================ */
+
+@media (max-width: 600px) {
+
+    #attackButton {
+        right: 25px !important;
+        bottom: 35px !important;
+    }
+
+    #runButton {
+        right: 25px !important;
+        bottom: 145px !important;
+    }
+
+    #backpackButton {
+        right: 25px !important;
+        bottom: 215px !important;
+    }
+
+    #menuButton {
+        right: 25px !important;
+        bottom: 285px !important;
+    }
+}
+
+
+
+/* ============================================================
+   ROCHA SURVIVAL — POSIÇÃO DOS BOTÕES V3
+   MENU ABAIXO DA VIDA DO ZUMBI
+   MOCHILA ABAIXO DO MENU
+   ATAQUE MAIOR E MAIS ALTO
+   ============================================================ */
+
+/* ============================================================
+   MENU
+   Fica no lado direito, abaixo da HUD/vida do zumbi
+   ============================================================ */
+
+#menuButton {
+    position: fixed !important;
+    right: 25px !important;
+    top: 145px !important;
+    bottom: auto !important;
+    z-index: 80 !important;
+}
+
+/* ============================================================
+   MOCHILA
+   Fica imediatamente abaixo do MENU
+   ============================================================ */
+
+#backpackButton {
+    position: fixed !important;
+    right: 25px !important;
+    top: 215px !important;
+    bottom: auto !important;
+    z-index: 80 !important;
+}
+
+/* ============================================================
+   ATAQUE
+   Um pouco mais alto e um pouco maior
+   ============================================================ */
+
+#attackButton {
+    position: fixed !important;
+    right: 25px !important;
+    bottom: 55px !important;
+    z-index: 80 !important;
+    transform: scale(1.15) !important;
+    transform-origin: center center !important;
+}
+
+/* ============================================================
+   CORRER
+   Acima do botão de ATAQUE
+   ============================================================ */
+
+#runButton {
+    position: fixed !important;
+    right: 25px !important;
+    bottom: 165px !important;
+    z-index: 80 !important;
+}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 600px) {
+
+    #menuButton {
+        right: 25px !important;
+        top: 145px !important;
+        bottom: auto !important;
+    }
+
+    #backpackButton {
+        right: 25px !important;
+        top: 215px !important;
+        bottom: auto !important;
+    }
+
+    #attackButton {
+        right: 25px !important;
+        bottom: 55px !important;
+        transform: scale(1.15) !important;
+    }
+
+    #runButton {
+        right: 25px !important;
+        bottom: 165px !important;
+    }
+}
+
+
+
+/* ============================================================
+   VIDA DO ZUMBI — SOBRE O ZUMBI
+   Remove a versão antiga da HUD superior
+   ============================================================ */
+
+.zombieStat {
+    display: none !important;
+}
+
+/* ============================================================
+   ETIQUETA DE VIDA DO ZUMBI
+   ============================================================ */
+
+#zombieWorldHealth {
+    position: fixed;
+    display: none;
+    transform: translate(-50%, -100%);
+    z-index: 75;
+    pointer-events: none;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    line-height: 1.1;
+    white-space: nowrap;
+    text-shadow:
+        2px 2px 3px #000,
+        -1px -1px 2px #000,
+        1px -1px 2px #000,
+        -1px 1px 2px #000;
+}
+
+#zombieWorldHealth .zombieName {
+    font-size: 14px;
+    color: #ffffff;
+}
+
+#zombieWorldHealth .zombiePercent {
+    font-size: 13px;
+    color: #ff4b4b;
+}
+
+
+
+/* ============================================================
+   ROCHA SURVIVAL — PAINÉIS FUNCIONAIS
+   ============================================================ */
+
+#survivalPanel {
+    position: fixed;
+    inset: 0;
+    z-index: 250;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0,0,0,.75);
+    backdrop-filter: blur(8px);
+}
+
+.survivalPanelBox {
+    width: min(90vw, 380px);
+    max-height: 82vh;
+    overflow-y: auto;
+    padding: 22px;
+    border-radius: 22px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(24,34,28,.98),
+            rgba(6,10,8,.98)
+        );
+    border: 1px solid rgba(255,255,255,.15);
+    color: white;
+    box-shadow: 0 20px 60px rgba(0,0,0,.65);
+}
+
+.survivalPanelBox h2 {
+    margin: 0 0 18px;
+    text-align: center;
+    font-size: 21px;
+}
+
+.panelItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px;
+    margin-bottom: 10px;
+    border-radius: 13px;
+    background: rgba(255,255,255,.07);
+}
+
+.panelItem:last-of-type {
+    margin-bottom: 16px;
+}
+
+.panelValue {
+    font-weight: bold;
+}
+
+.panelButton {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    border: 0;
+    border-radius: 13px;
+    background: rgba(255,255,255,.10);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.panelButton:active {
+    transform: scale(.97);
+    background: rgba(255,255,255,.18);
+}
+
+.inventoryEmpty {
+    text-align: center;
+    padding: 25px 10px;
+    opacity: .75;
+}
+
+
+
+/* ============================================================
+   ROCHA SURVIVAL — INVENTÁRIO COMPLETO V1
+   ============================================================ */
+
+.inventoryHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(255,255,255,.06);
+}
+
+.inventoryWeight {
+    font-size: 13px;
+    opacity: .85;
+}
+
+.inventoryCategory {
+    margin: 16px 0 8px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: .8px;
+    opacity: .9;
+}
+
+.inventoryItem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 7px;
+    padding: 10px;
+    border-radius: 12px;
+    background: rgba(255,255,255,.065);
+}
+
+.inventoryItemIcon {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: rgba(255,255,255,.08);
+    font-size: 22px;
+}
+
+.inventoryItemInfo {
+    min-width: 0;
+    flex: 1;
+}
+
+.inventoryItemName {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.inventoryItemDescription {
+    margin-top: 3px;
+    font-size: 11px;
+    opacity: .62;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.inventoryItemMeta {
+    text-align: right;
+    font-size: 12px;
+}
+
+.inventoryQuantity {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.inventoryWeightSmall {
+    margin-top: 3px;
+    font-size: 10px;
+    opacity: .55;
+}
+
+.inventoryEmpty {
+    text-align: center;
+    padding: 25px 10px;
+    opacity: .7;
+}
+
+.inventoryAction {
+    width: 100%;
+    padding: 11px;
+    margin-top: 8px;
+    border: 0;
+    border-radius: 12px;
+    background: rgba(255,255,255,.09);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+</style>
+</head>
+
+<body>
+<div id="zombieWorldHealth">
+    <div class="zombieName">Zumbie</div>
+    <div class="zombiePercent">100% da vida</div>
+</div>
+
+
+<canvas id="game"></canvas>
+
+<!-- =====================================================
+     ROCHA SURVIVAL — HUD PRINCIPAL
+     ===================================================== -->
+
+<div id="survivalHUD">
+
+    <div id="hudTitle">
+        ROCHA SURVIVAL
+    </div>
+
+    <div id="survivalStats">
+
+        <div class="statBox health">
+            <span class="statIcon">❤️</span>
+
+            <div class="statInfo">
+                <span class="statName">VIDA</span>
+                <span class="statValue" id="vidaJogador">100</span>
+            </div>
+
+            <div class="statBar">
+                <div id="vidaBar" class="statFill"></div>
+            </div>
+        </div>
+
+        <div class="statBox">
+            <span class="statIcon">🍖</span>
+
+            <div class="statInfo">
+                <span class="statName">FOME</span>
+                <span class="statValue" id="fomeValor">100</span>
+            </div>
+
+            <div class="statBar">
+                <div id="fomeBar" class="statFill"></div>
+            </div>
+        </div>
+
+        <div class="statBox">
+            <span class="statIcon">💧</span>
+
+            <div class="statInfo">
+                <span class="statName">SEDE</span>
+                <span class="statValue" id="sedeValor">100</span>
+            </div>
+
+            <div class="statBar">
+                <div id="sedeBar" class="statFill"></div>
+            </div>
+        </div>
+
+        <div class="statBox">
+            <span class="statIcon">⚡</span>
+
+            <div class="statInfo">
+                <span class="statName">ENERGIA</span>
+                <span class="statValue" id="energiaValor">100</span>
+            </div>
+
+            <div class="statBar">
+                <div id="energiaBar" class="statFill"></div>
+            </div>
+        </div>
+
+        <div class="zombieStat">
+            🧟
+            <span>ZUMBI</span>
+            <strong id="vidaZumbi">100</strong>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =====================================================
+     CONTROLES
+     ===================================================== -->
+
+<button id="attackButton">⚔️ ATACAR</button>
+
+<button id="runButton">🏃</button>
+
+<button id="backpackButton" title="Mochila">🎒</button>
+
+<button id="menuButton" title="Menu">☰</button>
+
+<!-- =====================================================
+     BARRA RÁPIDA
+     ===================================================== -->
+
+<div id="quickBar">
+
+    <div class="quickSlot">
+        <span>🔪</span>
+        <small>ARMA</small>
+    </div>
+
+    <div class="quickSlot">
+        <span>🩹</span>
+        <small>MEDKIT</small>
+    </div>
+
+    <div class="quickSlot">
+        <span>🥫</span>
+        <small>COMIDA</small>
+    </div>
+
+</div>
+
+<!-- =====================================================
+     MENU
+     ===================================================== -->
+
+<div id="gameMenu">
+
+    <div class="menuPanel">
+
+        <h2>🎮 ROCHA SURVIVAL</h2>
+
+        <button id="menuInventoryButton">
+            🎒 INVENTÁRIO
+        </button>
+
+        <button id="menuCharacterButton">
+            👤 PERSONAGEM
+        </button>
+
+        <button id="menuConfigButton">
+            ⚙️ CONFIGURAÇÕES
+        </button>
+
+        <button id="closeMenuButton">
+            ✕ FECHAR
+        </button>
+
+    </div>
+
+</div>
+
+
+<div id="hud">
+    <div id="title">ROCHA SURVIVAL BR</div>
+    
+<button id="attackButton">⚔️ ATACAR</button>
+
+<div id="deathScreen">
+    <div>💀 VOCÊ MORREU</div>
+    <button onclick="location.reload()">JOGAR NOVAMENTE</button>
+</div>
+
+<div id="status">MUNDO CARREGANDO...</div>
+</div>
+
+<div id="joystick">
+    <div id="stick"></div>
+</div>
+
+<div id="info">
+    Protótipo 3D
+</div>
+
+<script type="importmap">
+{
+  "imports":{
+    "three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+    "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+import * as THREE from
+'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
+
+const canvas = document.getElementById("game");
+
+const renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias: true
+});
+
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+
+renderer.shadowMap.enabled = true;
+
+const scene = new THREE.Scene();
+
+const gltfLoader = new GLTFLoader();
+
+scene.background = new THREE.Color(0x182018);
+
+const camera = new THREE.PerspectiveCamera(
+    70,
+    innerWidth / innerHeight,
+    0.1,
+    1000
+);
+
+camera.position.set(0, 5, 8);
+
+const light = new THREE.HemisphereLight(
+    0xffffff,
+    0x334433,
+    2
+);
+
+scene.add(light);
+
+const sun = new THREE.DirectionalLight(
+    0xffffff,
+    2
+);
+
+sun.position.set(10, 20, 10);
+sun.castShadow = true;
+
+scene.add(sun);
+
+const groundGeometry =
+    new THREE.PlaneGeometry(200, 200);
+
+const groundMaterial =
+    new THREE.MeshStandardMaterial({
+        color: 0x355c35
+    });
+
+const ground =
+    new THREE.Mesh(
+        groundGeometry,
+        groundMaterial
+    );
+
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+
+scene.add(ground);
+
+
+// PLAYER
+const playerGroup = new THREE.Group();
+
+const bodyGeometry =
+    new THREE.CapsuleGeometry(
+        0.45,
+        1.1,
+        8,
+        16
+    );
+
+const bodyMaterial =
+    new THREE.MeshStandardMaterial({
+        color: 0x2979ff
+    });
+
+const body =
+    new THREE.Mesh(
+        bodyGeometry,
+        bodyMaterial
+    );
+
+body.position.y = 1;
+
+body.castShadow = true;
+
+playerGroup.add(body);
+
+
+// cabeça
+const headGeometry =
+    new THREE.SphereGeometry(.38, 16, 16);
+
+const headMaterial =
+    new THREE.MeshStandardMaterial({
+        color: 0xf0c39a
+    });
+
+const head =
+    new THREE.Mesh(
+        headGeometry,
+        headMaterial
+    );
+
+head.position.y = 1.9;
+
+head.castShadow = true;
+
+playerGroup.add(head);
+
+playerGroup.position.set(0, 0, 0);
+
+
+scene.add(playerGroup);
+
+
+// SOBREVIVENTE REAL
+gltfLoader.load(
+    "./assets/Apocalyptic_survivor.glb",
+
+    function(gltf) {
+
+        const survivor = gltf.scene;
+
+        survivor.scale.set(
+            0.01,
+            0.01,
+            0.01
+        );
+
+        survivor.position.set(
+            0,
+            0,
+            0
+        );
+
+        survivor.traverse(function(obj) {
+
+            if (obj.isMesh) {
+                obj.castShadow = true;
+                obj.receiveShadow = true;
+            }
+
+        });
+
+        playerGroup.add(survivor);
+
+        body.visible = false;
+        head.visible = false;
+
+        document.getElementById("status").textContent =
+            "SOBREVIVENTE REAL ONLINE";
+
+    },
+
+    undefined,
+
+    function(error) {
+
+        console.error("ERRO GLB:", error);
+
+        document.getElementById("status").textContent =
+            "ERRO AO CARREGAR SOBREVIVENTE";
+
+    }
+);
+
+
+
+
+// ZUMBI
+
+// =========================================================
+// SISTEMA DE COMBATE
+// =========================================================
+
+let vidaJogador = 100;
+let fomeJogador = 100;
+let sedeJogador = 100;
+let energiaJogador = 100;
+
+let vidaZumbi = 100;
+
+let ultimoAtaqueJogador = 0;
+let ultimoAtaqueZumbi = 0;
+
+const danoJogador = 25;
+const danoZumbi = 10;
+
+const intervaloJogador = 700;
+const intervaloZumbi = 1200;
+
+let jogadorMorto = false;
+let zumbiMorto = false;
+
+const zombieGroup = new THREE.Group();
+
+const zombieBody =
+    new THREE.Mesh(
+        new THREE.CapsuleGeometry(.5, 1.0, 8, 16),
+        new THREE.MeshStandardMaterial({
+            color: 0x9b3030
+        })
+    );
+
+zombieBody.position.y = 1;
+
+zombieBody.castShadow = true;
+
+zombieGroup.add(zombieBody);
+
+const zombieHead =
+    new THREE.Mesh(
+        new THREE.SphereGeometry(.4, 16, 16),
+        new THREE.MeshStandardMaterial({
+            color: 0x777777
+        })
+    );
+
+zombieHead.position.y = 1.85;
+
+zombieGroup.add(zombieHead);
+
+zombieGroup.position.set(5, 0, -5);
+
+scene.add(zombieGroup);
+
+
+// JOYSTICK
+const joystick =
+    document.getElementById("joystick");
+
+const stick =
+    document.getElementById("stick");
+
+let joystickActive = false;
+let joyX = 0;
+let joyY = 0;
+
+function updateJoystick(x, y) {
+
+    const rect =
+        joystick.getBoundingClientRect();
+
+    const cx =
+        rect.left + rect.width / 2;
+
+    const cy =
+        rect.top + rect.height / 2;
+
+    let dx = x - cx;
+    let dy = y - cy;
+
+    const max = 45;
+
+    const distance =
+        Math.sqrt(dx * dx + dy * dy);
+
+    if (distance > max) {
+
+        dx = dx / distance * max;
+        dy = dy / distance * max;
+
+    }
+
+    joyX = dx / max;
+    joyY = dy / max;
+
+    stick.style.transform =
+        `translate(${dx}px, ${dy}px)`;
+}
+
+function resetJoystick() {
+
+    joystickActive = false;
+
+    joyX = 0;
+    joyY = 0;
+
+    stick.style.transform =
+        "translate(0,0)";
+}
+
+joystick.addEventListener(
+    "pointerdown",
+    e => {
+
+        joystickActive = true;
+
+        joystick.setPointerCapture(e.pointerId);
+
+        updateJoystick(
+            e.clientX,
+            e.clientY
+        );
+
+    }
+);
+
+joystick.addEventListener(
+    "pointermove",
+    e => {
+
+        if (!joystickActive) return;
+
+        updateJoystick(
+            e.clientX,
+            e.clientY
+        );
+
+    }
+);
+
+joystick.addEventListener(
+    "pointerup",
+    resetJoystick
+);
+
+joystick.addEventListener(
+    "pointercancel",
+    resetJoystick
+);
+
+
+
+// =========================================================
+// ATAQUE DO JOGADOR
+// =========================================================
+
+function atacar() {
+
+    if (jogadorMorto || zumbiMorto) {
+        return;
+    }
+
+    const agora = performance.now();
+
+    if (
+        agora - ultimoAtaqueJogador <
+        intervaloJogador
+    ) {
+        return;
+    }
+
+    ultimoAtaqueJogador = agora;
+
+    // ========================================================
+    // ARMA EQUIPADA V2
+    // ========================================================
+
+    let arma = null;
+
+    if (
+        typeof armaEquipadaRochaV2 ===
+        "function"
+    ) {
+        arma = armaEquipadaRochaV2();
+    }
+
+    // ========================================================
+    // DISTÂNCIA
+    // ========================================================
+
+    const distancia =
+        zombieGroup.position.distanceTo(
+            playerGroup.position
+        );
+
+    // ========================================================
+    // ALCANCE DA ARMA
+    // ========================================================
+
+    let alcance = 2.5;
+
+    if (arma && arma.alcance) {
+        alcance = Number(arma.alcance);
+    }
+
+    if (distancia > alcance) {
+
+        console.log(
+            "⚠️ Zumbi fora do alcance."
+        );
+
+        const status =
+            document.getElementById("status");
+
+        if (status) {
+            status.textContent =
+                "⚠️ ZUMBI FORA DO ALCANCE";
+        }
+
+        return;
+    }
+
+    // ========================================================
+    // SEM ARMA
+    // ========================================================
+
+    if (!arma) {
+
+        const dano = 8;
+
+        vidaZumbi -= dano;
+
+        if (vidaZumbi < 0) {
+            vidaZumbi = 0;
+        }
+
+        console.log(
+            "👊 ATAQUE DESARMADO:",
+            dano
+        );
+
+        atualizarResultadoAtaque(
+            "👊",
+            "MÃOS",
+            dano,
+            null
+        );
+
+        aplicarImpactoZumbi();
+
+        verificarMorteZumbi();
+
+        return;
+    }
+
+    // ========================================================
+    // DANO
+    // ========================================================
+
+    const dano =
+        Number(arma.dano) || 10;
+
+    // ========================================================
+    // ARMA DE FOGO
+    // ========================================================
+
+    if (arma.municao) {
+
+        // ----------------------------------------------------
+        // SEM PROJÉTIL NO CARREGADOR
+        // ----------------------------------------------------
+
+        if (
+            typeof rochaArmaCarregada ===
+            "undefined"
+        ) {
+            rochaArmaCarregada = 0;
+        }
+
+        if (rochaArmaCarregada <= 0) {
+
+            console.log(
+                "🔄 Carregador vazio."
+            );
+
+            const recarregou =
+                typeof recarregarArmaRochaV2 ===
+                "function"
+                    ? recarregarArmaRochaV2()
+                    : false;
+
+            if (
+                !recarregou ||
+                rochaArmaCarregada <= 0
+            ) {
+
+                console.log(
+                    "❌ SEM MUNIÇÃO:",
+                    arma.nome
+                );
+
+                const status =
+                    document.getElementById(
+                        "status"
+                    );
+
+                if (status) {
+                    status.textContent =
+                        "❌ SEM MUNIÇÃO — " +
+                        arma.nome;
+                }
+
+                atualizarResultadoAtaque(
+                    "⚠️",
+                    arma.nome,
+                    0,
+                    0
+                );
+
+                return;
+            }
+        }
+
+        // ----------------------------------------------------
+        // DISPARO
+        // ----------------------------------------------------
+
+        rochaArmaCarregada--;
+
+        vidaZumbi -= dano;
+
+        if (vidaZumbi < 0) {
+            vidaZumbi = 0;
+        }
+
+        console.log(
+            "🔫 DISPARO:",
+            arma.nome,
+            "Dano:",
+            dano,
+            "Restante:",
+            rochaArmaCarregada
+        );
+
+        atualizarResultadoAtaque(
+            arma.icone || "🔫",
+            arma.nome,
+            dano,
+            rochaArmaCarregada
+        );
+
+        aplicarImpactoZumbi();
+
+        verificarMorteZumbi();
+
+        return;
+    }
+
+    // ========================================================
+    // ARMA CORPO A CORPO
+    // ========================================================
+
+    vidaZumbi -= dano;
+
+    if (vidaZumbi < 0) {
+        vidaZumbi = 0;
+    }
+
+    console.log(
+        "⚔️ ATAQUE CORPO A CORPO:",
+        arma.nome,
+        "Dano:",
+        dano
+    );
+
+    atualizarResultadoAtaque(
+        arma.icone || "⚔️",
+        arma.nome,
+        dano,
+        null
+    );
+
+    aplicarImpactoZumbi();
+
+    verificarMorteZumbi();
+}
+
+
+// ============================================================
+// RESULTADO VISUAL DO ATAQUE
+// ============================================================
+
+function atualizarResultadoAtaque(
+    icone,
+    nome,
+    dano,
+    municao
+) {
+
+    const vida =
+        document.getElementById(
+            "vidaZumbi"
+        );
+
+    if (vida) {
+        vida.textContent =
+            vidaZumbi;
+    }
+
+    const status =
+        document.getElementById(
+            "status"
+        );
+
+    if (!status) {
+        return;
+    }
+
+    if (municao !== null) {
+
+        status.textContent =
+            icone +
+            " " +
+            nome +
+            " • -" +
+            dano +
+            " HP • 🔫 " +
+            municao;
+
+    } else {
+
+        status.textContent =
+            icone +
+            " " +
+            nome +
+            " • -" +
+            dano +
+            " HP";
+    }
+}
+
+
+// ============================================================
+// IMPACTO DO ZUMBI
+// ============================================================
+
+function aplicarImpactoZumbi() {
+
+    zombieGroup.scale.set(
+        1.25,
+        1.25,
+        1.25
+    );
+
+    setTimeout(() => {
+
+        if (!zumbiMorto) {
+
+            zombieGroup.scale.set(
+                1,
+                1,
+                1
+            );
+
+        }
+
+    }, 120);
+}
+
+
+// ============================================================
+// MORTE DO ZUMBI
+// ============================================================
+
+function verificarMorteZumbi() {
+
+    if (vidaZumbi <= 0) {
+
+        vidaZumbi = 0;
+
+        zumbiMorto = true;
+
+        scene.remove(
+            zombieGroup
+        );
+
+        const vida =
+            document.getElementById(
+                "vidaZumbi"
+            );
+
+        if (vida) {
+            vida.textContent =
+                "MORTO";
+        }
+
+        const status =
+            document.getElementById(
+                "status"
+            );
+
+        if (status) {
+            status.textContent =
+                "💀 ZUMBI ELIMINADO";
+        }
+
+        console.log(
+            "💀 ZUMBI ELIMINADO"
+        );
+    }
+}
+
+document.getElementById(
+    "attackButton"
+).addEventListener(
+    "pointerdown",
+    atacar
+);
+
+
+// LOOP
+
+// ============================================================
+// ROCHA — VIDA DO ZUMBI SOBRE O PERSONAGEM
+// ============================================================
+
+function atualizarVidaZumbiSobrePersonagem() {
+
+    const etiqueta = document.getElementById("zombieWorldHealth");
+
+    if (!etiqueta || typeof camera === "undefined" ||
+        typeof zombieGroup === "undefined") {
+        return;
+    }
+
+    if (zumbiMorto || !zombieGroup.visible) {
+        etiqueta.style.display = "none";
+        return;
+    }
+
+    const posicao = zombieGroup.position.clone();
+
+    // Coloca a etiqueta acima da cabeça do zumbi
+    posicao.y += 2.7;
+
+    posicao.project(camera);
+
+    const x = (posicao.x * 0.5 + 0.5) * window.innerWidth;
+    const y = (-posicao.y * 0.5 + 0.5) * window.innerHeight;
+
+    // Se estiver atrás da câmera, esconde
+    if (posicao.z > 1) {
+        etiqueta.style.display = "none";
+        return;
+    }
+
+    etiqueta.style.display = "block";
+    etiqueta.style.left = x + "px";
+    etiqueta.style.top = y + "px";
+
+    const percentual = Math.max(
+        0,
+        Math.min(100, Math.round(vidaZumbi))
+    );
+
+    const valor = etiqueta.querySelector(".zombiePercent");
+
+    if (valor) {
+        valor.textContent = percentual + "% da vida";
+    }
+}
+
+
+function animate() {
+    atualizarVidaZumbiSobrePersonagem();
+
+
+    requestAnimationFrame(animate);
+
+    if (joystickActive) {
+
+        const velocidade = 0.09;
+
+        playerGroup.position.x +=
+            joyX * velocidade;
+
+        playerGroup.position.z +=
+            joyY * velocidade;
+
+        // Faz o sobrevivente olhar para a direção do movimento
+        if (Math.abs(joyX) > 0.05 || Math.abs(joyY) > 0.05) {
+
+            const angulo =
+                Math.atan2(joyX, joyY);
+
+            playerGroup.rotation.y =
+                angulo;
+
+        }
+
+    }
+
+    const target =
+        new THREE.Vector3(
+            playerGroup.position.x,
+            1,
+            playerGroup.position.z
+        );
+
+    const desiredCamera =
+        new THREE.Vector3(
+            playerGroup.position.x,
+            playerGroup.position.y + 4,
+            playerGroup.position.z + 7
+        );
+
+    camera.position.lerp(
+        desiredCamera,
+        0.08
+    );
+
+    camera.lookAt(target);
+
+    // =====================================================
+    // IA + COMBATE DO ZUMBI
+    // =====================================================
+
+    if (!jogadorMorto && !zumbiMorto) {
+
+        const distanciaZumbi =
+            zombieGroup.position.distanceTo(
+                playerGroup.position
+            );
+
+        const alcancePerseguicao = 12;
+        const distanciaAtaque = 1.7;
+        const velocidadeZumbi = 0.035;
+
+        // PERSEGUIÇÃO
+        if (
+            distanciaZumbi < alcancePerseguicao &&
+            distanciaZumbi > distanciaAtaque
+        ) {
+
+            const direcaoZumbi =
+                playerGroup.position
+                    .clone()
+                    .sub(zombieGroup.position)
+                    .normalize();
+
+            direcaoZumbi.y = 0;
+
+            zombieGroup.position.x +=
+                direcaoZumbi.x * velocidadeZumbi;
+
+            zombieGroup.position.z +=
+                direcaoZumbi.z * velocidadeZumbi;
+        }
+
+        // OLHAR PARA O PLAYER
+        zombieGroup.lookAt(
+            playerGroup.position
+        );
+
+        // ATAQUE
+        if (
+            distanciaZumbi <= distanciaAtaque
+        ) {
+
+            const agora =
+                performance.now();
+
+            if (
+                agora - ultimoAtaqueZumbi >=
+                intervaloZumbi
+            ) {
+
+                ultimoAtaqueZumbi = agora;
+
+                vidaJogador -= danoZumbi;
+
+                if (vidaJogador < 0)
+                    vidaJogador = 0;
+
+                document.getElementById(
+                    "vidaJogador"
+                ).textContent =
+                    vidaJogador;
+
+                // efeito de dano
+                playerGroup.position.x +=
+                    (Math.random() - 0.5) * 0.15;
+
+                if (vidaJogador <= 0) {
+
+                    jogadorMorto = true;
+
+                    document.getElementById(
+                        "deathScreen"
+                    ).style.display =
+                        "flex";
+                }
+            }
+        }
+    }
+
+    renderer.render(
+        scene,
+        camera
+    );
+}
+
+document.getElementById("status").textContent =
+    "MUNDO 3D ONLINE";
+
+animate();
+
+
+addEventListener(
+    "resize",
+    () => {
+
+        camera.aspect =
+            innerWidth / innerHeight;
+
+        camera.updateProjectionMatrix();
+
+        renderer.setSize(
+            innerWidth,
+            innerHeight
+        );
+
+    }
+);
+
+
+
+// =========================================================
+// ROCHA SURVIVAL — CONTROLES DA HUD
+// =========================================================
+
+const runButton = document.getElementById("runButton");
+
+if (runButton) {
+
+    runButton.addEventListener("pointerdown", function(e) {
+
+        e.preventDefault();
+
+        if (typeof correrAtivo !== "undefined") {
+            correrAtivo = true;
+        }
+
+    });
+
+    runButton.addEventListener("pointerup", function() {
+
+        if (typeof correrAtivo !== "undefined") {
+            correrAtivo = false;
+        }
+
+    });
+
+    runButton.addEventListener("pointercancel", function() {
+
+        if (typeof correrAtivo !== "undefined") {
+            correrAtivo = false;
+        }
+
+    });
+
+    runButton.addEventListener("pointerleave", function() {
+
+        if (typeof correrAtivo !== "undefined") {
+            correrAtivo = false;
+        }
+
+    });
+}
+
+
+// =========================================================
+// MENU
+// =========================================================
+
+const gameMenu =
+    document.getElementById("gameMenu");
+
+const menuButton =
+    document.getElementById("menuButton");
+
+const closeMenuButton =
+    document.getElementById("closeMenuButton");
+
+if (menuButton && gameMenu) {
+
+    menuButton.addEventListener(
+        "pointerdown",
+        function(e) {
+
+            e.preventDefault();
+
+            gameMenu.style.display = "flex";
+
+        }
+    );
+
+}
+
+if (closeMenuButton && gameMenu) {
+
+    closeMenuButton.addEventListener(
+        "pointerdown",
+        function(e) {
+
+            e.preventDefault();
+
+            gameMenu.style.display = "none";
+
+        }
+    );
+
+}
+
+
+// =========================================================
+// ATUALIZAÇÃO VISUAL DAS STATS
+// =========================================================
+
+function atualizarHUDSobrevivencia() {
+
+    const vida =
+        Math.max(
+            0,
+            Math.min(100, vidaJogador)
+        );
+
+    const fome =
+        Math.max(
+            0,
+            Math.min(100, fomeJogador)
+        );
+
+    const sede =
+        Math.max(
+            0,
+            Math.min(100, sedeJogador)
+        );
+
+    const energia =
+        Math.max(
+            0,
+            Math.min(100, energiaJogador)
+        );
+
+    const vidaValor =
+        document.getElementById("vidaJogador");
+
+    const fomeValor =
+        document.getElementById("fomeValor");
+
+    const sedeValor =
+        document.getElementById("sedeValor");
+
+    const energiaValor =
+        document.getElementById("energiaValor");
+
+    if (vidaValor)
+        vidaValor.textContent = Math.round(vida);
+
+    if (fomeValor)
+        fomeValor.textContent = Math.round(fome);
+
+    if (sedeValor)
+        sedeValor.textContent = Math.round(sede);
+
+    if (energiaValor)
+        energiaValor.textContent = Math.round(energia);
+
+    const vidaBar =
+        document.getElementById("vidaBar");
+
+    const fomeBar =
+        document.getElementById("fomeBar");
+
+    const sedeBar =
+        document.getElementById("sedeBar");
+
+    const energiaBar =
+        document.getElementById("energiaBar");
+
+    if (vidaBar)
+        vidaBar.style.width = vida + "%";
+
+    if (fomeBar)
+        fomeBar.style.width = fome + "%";
+
+    if (sedeBar)
+        sedeBar.style.width = sede + "%";
+
+    if (energiaBar)
+        energiaBar.style.width = energia + "%";
+}
+
+atualizarHUDSobrevivencia();
+
+
+
+// ============================================================
+// ROCHA SURVIVAL — PAINÉIS FUNCIONAIS JS
+// ============================================================
+
+const survivalPanel =
+    document.getElementById("survivalPanel");
+
+const survivalPanelTitle =
+    document.getElementById("survivalPanelTitle");
+
+const survivalPanelContent =
+    document.getElementById("survivalPanelContent");
+
+const survivalPanelClose =
+    document.getElementById("survivalPanelClose");
+
+function fecharPainelSurvival() {
+
+    if (survivalPanel) {
+        survivalPanel.style.display = "none";
+    }
+
+}
+
+function abrirPainelSurvival(titulo, conteudo) {
+
+    if (!survivalPanel ||
+        !survivalPanelTitle ||
+        !survivalPanelContent) {
+        return;
+    }
+
+    survivalPanelTitle.textContent = titulo;
+    survivalPanelContent.innerHTML = conteudo;
+    survivalPanel.style.display = "flex";
+}
+
+
+// ============================================================
+// INVENTÁRIO
+// ============================================================
+
+
+
+
+// ============================================================
+// PERSONAGEM
+// ============================================================
+
+function abrirPersonagem() {
+
+    const vida =
+        typeof vidaJogador !== "undefined"
+            ? Math.round(vidaJogador)
+            : 100;
+
+    const fome =
+        typeof fomeJogador !== "undefined"
+            ? Math.round(fomeJogador)
+            : 100;
+
+    const sede =
+        typeof sedeJogador !== "undefined"
+            ? Math.round(sedeJogador)
+            : 100;
+
+    const energia =
+        typeof energiaJogador !== "undefined"
+            ? Math.round(energiaJogador)
+            : 100;
+
+    abrirPainelSurvival(
+        "👤 PERSONAGEM",
+        `
+        <div class="panelItem">
+            <span>❤️ Vida</span>
+            <span class="panelValue">${vida}%</span>
+        </div>
+
+        <div class="panelItem">
+            <span>🍖 Fome</span>
+            <span class="panelValue">${fome}%</span>
+        </div>
+
+        <div class="panelItem">
+            <span>💧 Sede</span>
+            <span class="panelValue">${sede}%</span>
+        </div>
+
+        <div class="panelItem">
+            <span>⚡ Energia</span>
+            <span class="panelValue">${energia}%</span>
+        </div>
+        `
+    );
+
+}
+
+
+// ============================================================
+// CONFIGURAÇÕES
+// ============================================================
+
+function abrirConfiguracoes() {
+
+    abrirPainelSurvival(
+        "⚙️ CONFIGURAÇÕES",
+        `
+        <div class="panelItem">
+            <span>🔊 Som</span>
+            <span class="panelValue">ATIVO</span>
+        </div>
+
+        <div class="panelItem">
+            <span>🎮 Controles</span>
+            <span class="panelValue">TOQUE</span>
+        </div>
+
+        <div class="panelItem">
+            <span>🌎 Modo</span>
+            <span class="panelValue">SOBREVIVÊNCIA</span>
+        </div>
+        `
+    );
+
+}
+
+
+// ============================================================
+// INVENTÁRIO DENTRO DO MENU
+// ============================================================
+
+const menuInventoryButton =
+    document.getElementById("menuInventoryButton");
+
+if (menuInventoryButton) {
+
+    menuInventoryButton.addEventListener(
+        "pointerdown",
+        function(e) {
+
+            e.preventDefault();
+            e.stopPropagation();
+
+            if (gameMenu) {
+                gameMenu.style.display = "none";
+            }
+
+            abrirInventario();
+
+        }
+    );
+
+}
+
+
+// ============================================================
+// PERSONAGEM
+// ============================================================
+
+const menuCharacterButton =
+    document.getElementById("menuCharacterButton");
+
+if (menuCharacterButton) {
+
+    menuCharacterButton.addEventListener(
+        "pointerdown",
+        function(e) {
+
+            e.preventDefault();
+            e.stopPropagation();
+
+            if (gameMenu) {
+                gameMenu.style.display = "none";
+            }
+
+            abrirPersonagem();
+
+        }
+    );
+
+}
+
+
+// ============================================================
+// CONFIGURAÇÕES
+// ============================================================
+
+const menuConfigButton =
+    document.getElementById("menuConfigButton");
+
+if (menuConfigButton) {
+
+    menuConfigButton.addEventListener(
+        "pointerdown",
+        function(e) {
+
+            e.preventDefault();
+            e.stopPropagation();
+
+            if (gameMenu) {
+                gameMenu.style.display = "none";
+            }
+
+            abrirConfiguracoes();
+
+        }
+    );
+
+}
+
+
+// ============================================================
+// FECHAR PAINEL
+// ============================================================
+
+if (survivalPanelClose) {
+
+    survivalPanelClose.addEventListener(
+        "pointerdown",
+        function(e) {
+
+            e.preventDefault();
+            e.stopPropagation();
+
+            fecharPainelSurvival();
+
+        }
+    );
+
+}
+
+
+// ============================================================
+// TOCAR FORA DO PAINEL = FECHAR
+// ============================================================
+
+if (survivalPanel) {
+
+    survivalPanel.addEventListener(
+        "pointerdown",
+        function(e) {
+
+            if (e.target === survivalPanel) {
+                fecharPainelSurvival();
+            }
+
+        }
+    );
+
+}
+
+
+
+// ============================================================
+// ROCHA SURVIVAL — SISTEMA COMPLETO DE ITENS V1
+// ============================================================
+
+const ROCHA_ITENS = {
+
+    // ========================================================
+    // ARMAS
+    // ========================================================
+
+    faca: {
+        id: "faca",
+        nome: "Faca",
+        categoria: "armas",
+        icone: "🔪",
+        peso: 0.4,
+        descricao: "Faca simples para combate e coleta.",
+        equipavel: true
+    },
+
+    machado: {
+        id: "machado",
+        nome: "Machado",
+        categoria: "armas",
+        icone: "🪓",
+        peso: 2.5,
+        descricao: "Machado para combate e coleta de madeira.",
+        equipavel: true
+    },
+
+    pa: {
+        id: "pa",
+        nome: "Pá",
+        categoria: "armas",
+        icone: "⛏️",
+        peso: 2.0,
+        descricao: "Ferramenta pesada para exploração.",
+        equipavel: true
+    },
+
+    pe_cabra: {
+        id: "pe_cabra",
+        nome: "Pé-de-cabra",
+        categoria: "armas",
+        icone: "🔧",
+        peso: 1.8,
+        descricao: "Ferramenta útil para exploração.",
+        equipavel: true
+    },
+
+    martelo: {
+        id: "martelo",
+        nome: "Martelo",
+        categoria: "armas",
+        icone: "🔨",
+        peso: 1.4,
+        descricao: "Ferramenta para construção e reparos.",
+        equipavel: true
+    },
+
+    pistola_9mm: {
+        id: "pistola_9mm",
+        nome: "Pistola 9mm",
+        categoria: "armas",
+        icone: "🔫",
+        peso: 1.0,
+        descricao: "Pistola semiautomática.",
+        equipavel: true,
+        municao: "9mm"
+    },
+
+    pistola_45: {
+        id: "pistola_45",
+        nome: "Pistola .45",
+        categoria: "armas",
+        icone: "🔫",
+        peso: 1.1,
+        descricao: "Pistola de calibre .45.",
+        equipavel: true,
+        municao: "45acp"
+    },
+
+    revolver_38: {
+        id: "revolver_38",
+        nome: "Revólver .38",
+        categoria: "armas",
+        icone: "🔫",
+        peso: 1.0,
+        descricao: "Revólver de seis disparos.",
+        equipavel: true,
+        municao: "38"
+    },
+
+    revolver_357: {
+        id: "revolver_357",
+        nome: "Revólver .357",
+        categoria: "armas",
+        icone: "🔫",
+        peso: 1.2,
+        descricao: "Revólver de alto dano.",
+        equipavel: true,
+        municao: "357"
+    },
+
+    escopeta_12: {
+        id: "escopeta_12",
+        nome: "Escopeta 12",
+        categoria: "armas",
+        icone: "🔫",
+        peso: 3.2,
+        descricao: "Escopeta para combate próximo.",
+        equipavel: true,
+        municao: "12ga"
+    },
+
+    submetralhadora_9mm: {
+        id: "submetralhadora_9mm",
+        nome: "Submetralhadora 9mm",
+        categoria: "armas",
+        icone: "🔫",
+        peso: 2.7,
+        descricao: "Arma automática compacta.",
+        equipavel: true,
+        municao: "9mm"
+    },
+
+    carabina_556: {
+        id: "carabina_556",
+        nome: "Carabina 5.56",
+        categoria: "armas",
+        icone: "🔫",
+        peso: 3.0,
+        descricao: "Carabina para combate à distância.",
+        equipavel: true,
+        municao: "556"
+    },
+
+    rifle_762: {
+        id: "rifle_762",
+        nome: "Rifle 7.62",
+        categoria: "armas",
+        icone: "🔫",
+        peso: 4.0,
+        descricao: "Rifle de alto alcance.",
+        equipavel: true,
+        municao: "762"
+    },
+
+    rifle_308: {
+        id: "rifle_308",
+        nome: "Rifle .308",
+        categoria: "armas",
+        icone: "🔫",
+        peso: 4.1,
+        descricao: "Rifle pesado para longas distâncias.",
+        equipavel: true,
+        municao: "308"
+    },
+
+    arco: {
+        id: "arco",
+        nome: "Arco",
+        categoria: "armas",
+        icone: "🏹",
+        peso: 1.2,
+        descricao: "Arma silenciosa de longo alcance.",
+        equipavel: true,
+        municao: "flecha"
+    },
+
+    besta: {
+        id: "besta",
+        nome: "Besta",
+        categoria: "armas",
+        icone: "🏹",
+        peso: 2.8,
+        descricao: "Arma silenciosa de projéteis.",
+        equipavel: true,
+        municao: "virote"
+    },
+
+
+    // ========================================================
+    // MUNIÇÕES
+    // ========================================================
+
+    municao_9mm: {
+        id: "municao_9mm",
+        nome: "Munição 9mm",
+        categoria: "municoes",
+        icone: "🟢",
+        peso: 0.012,
+        descricao: "Munição compatível com armas 9mm.",
+        calibre: "9mm",
+        empilhavel: true
+    },
+
+    municao_45: {
+        id: "municao_45",
+        nome: "Munição .45 ACP",
+        categoria: "municoes",
+        icone: "🟡",
+        peso: 0.015,
+        descricao: "Munição de calibre .45 ACP.",
+        calibre: "45acp",
+        empilhavel: true
+    },
+
+    municao_38: {
+        id: "municao_38",
+        nome: "Munição .38",
+        categoria: "municoes",
+        icone: "🟠",
+        peso: 0.011,
+        descricao: "Munição de revólver .38.",
+        calibre: "38",
+        empilhavel: true
+    },
+
+    municao_357: {
+        id: "municao_357",
+        nome: "Munição .357",
+        categoria: "municoes",
+        icone: "🔴",
+        peso: 0.016,
+        descricao: "Munição de calibre .357.",
+        calibre: "357",
+        empilhavel: true
+    },
+
+    municao_12: {
+        id: "municao_12",
+        nome: "Cartucho 12 Gauge",
+        categoria: "municoes",
+        icone: "🟤",
+        peso: 0.04,
+        descricao: "Cartucho para escopeta calibre 12.",
+        calibre: "12ga",
+        empilhavel: true
+    },
+
+    municao_556: {
+        id: "municao_556",
+        nome: "Munição 5.56",
+        categoria: "municoes",
+        icone: "🟢",
+        peso: 0.012,
+        descricao: "Munição de calibre 5.56.",
+        calibre: "556",
+        empilhavel: true
+    },
+
+    municao_762: {
+        id: "municao_762",
+        nome: "Munição 7.62",
+        categoria: "municoes",
+        icone: "🟤",
+        peso: 0.024,
+        descricao: "Munição de calibre 7.62.",
+        calibre: "762",
+        empilhavel: true
+    },
+
+    municao_308: {
+        id: "municao_308",
+        nome: "Munição .308",
+        categoria: "municoes",
+        icone: "🟤",
+        peso: 0.025,
+        descricao: "Munição de calibre .308.",
+        calibre: "308",
+        empilhavel: true
+    },
+
+    flecha: {
+        id: "flecha",
+        nome: "Flecha",
+        categoria: "municoes",
+        icone: "🏹",
+        peso: 0.025,
+        descricao: "Flecha para arco.",
+        calibre: "flecha",
+        empilhavel: true
+    },
+
+    virote: {
+        id: "virote",
+        nome: "Virote",
+        categoria: "municoes",
+        icone: "🏹",
+        peso: 0.035,
+        descricao: "Virote para besta.",
+        calibre: "virote",
+        empilhavel: true
+    },
+
+
+    // ========================================================
+    // COMIDAS
+    // ========================================================
+
+    pao: {
+        id: "pao",
+        nome: "Pão",
+        categoria: "comidas",
+        icone: "🍞",
+        peso: 0.1,
+        descricao: "Alimento simples.",
+        fome: 12,
+        consumivel: true
+    },
+
+    carne: {
+        id: "carne",
+        nome: "Carne",
+        categoria: "comidas",
+        icone: "🥩",
+        peso: 0.3,
+        descricao: "Carne encontrada durante a exploração.",
+        fome: 28,
+        consumivel: true
+    },
+
+    carne_cozida: {
+        id: "carne_cozida",
+        nome: "Carne Cozida",
+        categoria: "comidas",
+        icone: "🍖",
+        peso: 0.3,
+        descricao: "Carne preparada.",
+        fome: 40,
+        consumivel: true
+    },
+
+    enlatado: {
+        id: "enlatado",
+        nome: "Comida Enlatada",
+        categoria: "comidas",
+        icone: "🥫",
+        peso: 0.35,
+        descricao: "Alimento conservado.",
+        fome: 30,
+        consumivel: true
+    },
+
+    feijao: {
+        id: "feijao",
+        nome: "Feijão Enlatado",
+        categoria: "comidas",
+        icone: "🥫",
+        peso: 0.4,
+        descricao: "Alimento energético.",
+        fome: 35,
+        consumivel: true
+    },
+
+    biscoito: {
+        id: "biscoito",
+        nome: "Biscoito",
+        categoria: "comidas",
+        icone: "🍪",
+        peso: 0.15,
+        descricao: "Alimento leve.",
+        fome: 15,
+        consumivel: true
+    },
+
+    chocolate: {
+        id: "chocolate",
+        nome: "Chocolate",
+        categoria: "comidas",
+        icone: "🍫",
+        peso: 0.1,
+        descricao: "Alimento energético.",
+        fome: 10,
+        energia: 15,
+        consumivel: true
+    },
+
+
+    // ========================================================
+    // BEBIDAS
+    // ========================================================
+
+    agua: {
+        id: "agua",
+        nome: "Água",
+        categoria: "bebidas",
+        icone: "💧",
+        peso: 0.5,
+        descricao: "Garrafa de água.",
+        sede: 35,
+        consumivel: true
+    },
+
+    agua_grande: {
+        id: "agua_grande",
+        nome: "Garrafa Grande de Água",
+        categoria: "bebidas",
+        icone: "💧",
+        peso: 1.0,
+        descricao: "Garrafa grande de água.",
+        sede: 70,
+        consumivel: true
+    },
+
+    refrigerante: {
+        id: "refrigerante",
+        nome: "Refrigerante",
+        categoria: "bebidas",
+        icone: "🥤",
+        peso: 0.35,
+        descricao: "Bebida açucarada.",
+        sede: 25,
+        energia: 8,
+        consumivel: true
+    },
+
+    suco: {
+        id: "suco",
+        nome: "Suco",
+        categoria: "bebidas",
+        icone: "🧃",
+        peso: 0.3,
+        descricao: "Bebida nutritiva.",
+        sede: 30,
+        fome: 5,
+        consumivel: true
+    },
+
+    energetico: {
+        id: "energetico",
+        nome: "Energético",
+        categoria: "bebidas",
+        icone: "🥤",
+        peso: 0.3,
+        descricao: "Bebida que recupera energia.",
+        sede: 20,
+        energia: 30,
+        consumivel: true
+    },
+
+
+    // ========================================================
+    // MÉDICOS
+    // ========================================================
+
+    bandagem: {
+        id: "bandagem",
+        nome: "Bandagem",
+        categoria: "medicos",
+        icone: "🩹",
+        peso: 0.1,
+        descricao: "Recupera uma pequena quantidade de vida.",
+        cura: 20,
+        consumivel: true
+    },
+
+    kit_medico: {
+        id: "kit_medico",
+        nome: "Kit Médico",
+        categoria: "medicos",
+        icone: "🧰",
+        peso: 0.8,
+        descricao: "Kit médico completo.",
+        cura: 60,
+        consumivel: true
+    },
+
+    remedio: {
+        id: "remedio",
+        nome: "Remédio",
+        categoria: "medicos",
+        icone: "💊",
+        peso: 0.05,
+        descricao: "Item médico de emergência.",
+        cura: 15,
+        consumivel: true
+    },
+
+
+    // ========================================================
+    // RECURSOS
+    // ========================================================
+
+    madeira: {
+        id: "madeira",
+        nome: "Madeira",
+        categoria: "recursos",
+        icone: "🪵",
+        peso: 1.0,
+        descricao: "Material básico de construção.",
+        empilhavel: true
+    },
+
+    pedra: {
+        id: "pedra",
+        nome: "Pedra",
+        categoria: "recursos",
+        icone: "🪨",
+        peso: 1.5,
+        descricao: "Recurso básico encontrado no mapa.",
+        empilhavel: true
+    },
+
+    sucata: {
+        id: "sucata",
+        nome: "Sucata",
+        categoria: "recursos",
+        icone: "🔩",
+        peso: 0.8,
+        descricao: "Material reaproveitável.",
+        empilhavel: true
+    },
+
+    metal: {
+        id: "metal",
+        nome: "Metal",
+        categoria: "recursos",
+        icone: "⚙️",
+        peso: 1.2,
+        descricao: "Metal usado em fabricação.",
+        empilhavel: true
+    },
+
+    tecido: {
+        id: "tecido",
+        nome: "Tecido",
+        categoria: "recursos",
+        icone: "🧵",
+        peso: 0.2,
+        descricao: "Material usado em fabricação.",
+        empilhavel: true
+    },
+
+    corda: {
+        id: "corda",
+        nome: "Corda",
+        categoria: "recursos",
+        icone: "🪢",
+        peso: 0.3,
+        descricao: "Material para construção e fabricação.",
+        empilhavel: true
+    },
+
+    plastico: {
+        id: "plastico",
+        nome: "Plástico",
+        categoria: "recursos",
+        icone: "🧴",
+        peso: 0.2,
+        descricao: "Material reciclável.",
+        empilhavel: true
+    },
+
+    vidro: {
+        id: "vidro",
+        nome: "Vidro",
+        categoria: "recursos",
+        icone: "🫙",
+        peso: 0.4,
+        descricao: "Material encontrado em construções.",
+        empilhavel: true
+    },
+
+    combustivel: {
+        id: "combustivel",
+        nome: "Combustível",
+        categoria: "recursos",
+        icone: "⛽",
+        peso: 1.0,
+        descricao: "Combustível para equipamentos.",
+        empilhavel: true
+    },
+
+
+    // ========================================================
+    // MATERIAIS ESPECIAIS
+    // ========================================================
+
+    pilha: {
+        id: "pilha",
+        nome: "Pilha",
+        categoria: "materiais",
+        icone: "🔋",
+        peso: 0.1,
+        descricao: "Usada em equipamentos eletrônicos.",
+        empilhavel: true
+    },
+
+    ferramenta: {
+        id: "ferramenta",
+        nome: "Kit de Ferramentas",
+        categoria: "materiais",
+        icone: "🧰",
+        peso: 1.5,
+        descricao: "Ferramentas para reparos.",
+        empilhavel: true
+    },
+
+    combustivel_lata: {
+        id: "combustivel_lata",
+        nome: "Galão de Combustível",
+        categoria: "materiais",
+        icone: "🛢️",
+        peso: 5.0,
+        descricao: "Galão de combustível.",
+        empilhavel: false
+    }
+
+};
+
+
+// ============================================================
+// INVENTÁRIO DO JOGADOR
+// ============================================================
+
+let rochaInventario = JSON.parse(
+    localStorage.getItem("rochaInventario") || "{}"
+);
+
+
+// ============================================================
+// INVENTÁRIO INICIAL
+// ============================================================
+
+if (
+    Object.keys(rochaInventario).length === 0
+) {
+
+    rochaInventario = {
+
+        faca: 1,
+        machado: 1,
+
+        pistola_9mm: 1,
+        escopeta_12: 1,
+
+        municao_9mm: 30,
+        municao_12: 8,
+        municao_45: 12,
+        municao_38: 10,
+        municao_556: 20,
+
+        pao: 3,
+        carne: 2,
+        enlatado: 3,
+
+        agua: 5,
+        refrigerante: 2,
+
+        bandagem: 3,
+
+        madeira: 15,
+        pedra: 20,
+        sucata: 10,
+        metal: 8,
+        tecido: 6,
+        corda: 4
+
+    };
+
+    salvarInventarioRocha();
+}
+
+
+// ============================================================
+// SALVAR
+// ============================================================
+
+function salvarInventarioRocha() {
+
+    localStorage.setItem(
+        "rochaInventario",
+        JSON.stringify(rochaInventario)
+    );
+
+}
+
+
+// ============================================================
+// ADICIONAR ITEM
+// ============================================================
+
+function adicionarItemRocha(id, quantidade = 1) {
+
+    if (!ROCHA_ITENS[id]) {
+        console.warn("Item inexistente:", id);
+        return false;
+    }
+
+    if (!rochaInventario[id]) {
+        rochaInventario[id] = 0;
+    }
+
+    rochaInventario[id] += quantidade;
+
+    if (rochaInventario[id] <= 0) {
+        delete rochaInventario[id];
+    }
+
+    salvarInventarioRocha();
+
+    return true;
+}
+
+
+// ============================================================
+// REMOVER ITEM
+// ============================================================
+
+function removerItemRocha(id, quantidade = 1) {
+
+    if (!rochaInventario[id]) {
+        return false;
+    }
+
+    rochaInventario[id] -= quantidade;
+
+    if (rochaInventario[id] <= 0) {
+        delete rochaInventario[id];
+    }
+
+    salvarInventarioRocha();
+
+    return true;
+}
+
+
+// ============================================================
+// QUANTIDADE
+// ============================================================
+
+function quantidadeItemRocha(id) {
+
+    return rochaInventario[id] || 0;
+
+}
+
+
+// ============================================================
+// PESO TOTAL
+// ============================================================
+
+function pesoInventarioRocha() {
+
+    let total = 0;
+
+    for (const id in rochaInventario) {
+
+        const item = ROCHA_ITENS[id];
+
+        if (!item) continue;
+
+        total +=
+            item.peso *
+            rochaInventario[id];
+    }
+
+    return total;
+
+}
+
+
+// ============================================================
+// ABRIR INVENTÁRIO
+// ============================================================
+
+function abrirInventarioCompletoRocha() {
+
+    if (
+        typeof abrirPainelSurvival !== "function"
+    ) {
+        return;
+    }
+
+    const categorias = {
+
+        armas: "🔫 ARMAS",
+
+        municoes: "🧨 MUNIÇÕES",
+
+        comidas: "🍖 COMIDAS",
+
+        bebidas: "💧 BEBIDAS",
+
+        medicos: "🩹 MÉDICOS",
+
+        recursos: "🪵 RECURSOS",
+
+        materiais: "🧰 MATERIAIS"
+
+    };
+
+    let html = "";
+
+    const peso =
+        pesoInventarioRocha().toFixed(1);
+
+    html += `
+        <div class="inventoryHeader">
+            <span>🎒 Itens</span>
+            <span class="inventoryWeight">
+                ⚖️ ${peso} kg
+            </span>
+        </div>
+    `;
+
+    let encontrou = false;
+
+    for (const categoria in categorias) {
+
+        const itensCategoria =
+            Object.keys(rochaInventario)
+                .filter(id => {
+
+                    const item =
+                        ROCHA_ITENS[id];
+
+                    return (
+                        item &&
+                        item.categoria === categoria &&
+                        rochaInventario[id] > 0
+                    );
+
+                });
+
+        if (itensCategoria.length === 0) {
+            continue;
+        }
+
+        encontrou = true;
+
+        html += `
+            <div class="inventoryCategory">
+                ${categorias[categoria]}
+            </div>
+        `;
+
+        itensCategoria.forEach(id => {
+
+            const item =
+                ROCHA_ITENS[id];
+
+            const quantidade =
+                rochaInventario[id];
+
+            const pesoItem =
+                (
+                    item.peso *
+                    quantidade
+                ).toFixed(2);
+
+            html += `
+                <div class="inventoryItem">
+
+                    <div class="inventoryItemIcon">
+                        ${item.icone}
+                    </div>
+
+                    <div class="inventoryItemInfo">
+
+                        <div class="inventoryItemName">
+                            ${item.nome}
+                        </div>
+
+                        <div class="inventoryItemDescription">
+                            ${item.descricao}
+                        </div>
+
+                    </div>
+
+                    <div class="inventoryItemMeta">
+
+                        <div class="inventoryQuantity">
+                            x${quantidade}
+                        </div>
+
+                        <div class="inventoryWeightSmall">
+                            ${pesoItem} kg
+                        </div>
+
+                    </div>
+
+                </div>
+            `;
+
+        });
+
+    }
+
+    if (!encontrou) {
+
+        html += `
+            <div class="inventoryEmpty">
+                🎒<br><br>
+                INVENTÁRIO VAZIO
+            </div>
+        `;
+
+    }
+
+    abrirPainelSurvival(
+        "🎒 INVENTÁRIO",
+        html
+    );
+
+}
+
+
+// ============================================================
+// SUBSTITUIR A FUNÇÃO ANTIGA DO INVENTÁRIO
+
+window.abrirInventario = abrirInventarioCompletoRocha;
+
+// ============================================================
+
+window.abrirInventario =
+    abrirInventarioCompletoRocha;
+
+
+// ============================================================
+// TESTE DE COMPATIBILIDADE DE MUNIÇÃO
+// ============================================================
+
+function armaUsaMunicaoRocha(armaId, municaoId) {
+
+    const arma =
+        ROCHA_ITENS[armaId];
+
+    const municao =
+        ROCHA_ITENS[municaoId];
+
+    if (!arma || !municao) {
+        return false;
+    }
+
+    return (
+        arma.municao &&
+        municao.calibre &&
+        arma.municao === municao.calibre
+    );
+
+}
+
+
+// ============================================================
+// CONSUMIR ITEM
+// ============================================================
+
+function consumirItemRocha(id) {
+
+    const item =
+        ROCHA_ITENS[id];
+
+    if (!item || !item.consumivel) {
+        return false;
+    }
+
+    if (!rochaInventario[id]) {
+        return false;
+    }
+
+    if (
+        item.cura &&
+        typeof vidaJogador !== "undefined"
+    ) {
+
+        vidaJogador = Math.min(
+            100,
+            vidaJogador + item.cura
+        );
+
+    }
+
+    if (
+        item.fome &&
+        typeof fomeJogador !== "undefined"
+    ) {
+
+        fomeJogador = Math.min(
+            100,
+            fomeJogador + item.fome
+        );
+
+    }
+
+    if (
+        item.sede &&
+        typeof sedeJogador !== "undefined"
+    ) {
+
+        sedeJogador = Math.min(
+            100,
+            sedeJogador + item.sede
+        );
+
+    }
+
+    if (
+        item.energia &&
+        typeof energiaJogador !== "undefined"
+    ) {
+
+        energiaJogador = Math.min(
+            100,
+            energiaJogador + item.energia
+        );
+
+    }
+
+    removerItemRocha(id, 1);
+
+    if (
+        typeof atualizarHUDSobrevivencia ===
+        "function"
+    ) {
+
+        atualizarHUDSobrevivencia();
+
+    }
+
+    return true;
+}
+
+
+// ============================================================
+// EXPOR FUNÇÕES
+// ============================================================
+
+window.ROCHA_ITENS = ROCHA_ITENS;
+
+window.rochaInventario =
+    rochaInventario;
+
+window.adicionarItemRocha =
+    adicionarItemRocha;
+
+window.removerItemRocha =
+    removerItemRocha;
+
+window.quantidadeItemRocha =
+    quantidadeItemRocha;
+
+window.pesoInventarioRocha =
+    pesoInventarioRocha;
+
+window.consumirItemRocha =
+    consumirItemRocha;
+
+window.armaUsaMunicaoRocha =
+    armaUsaMunicaoRocha;
+
+window.salvarInventarioRocha =
+    salvarInventarioRocha;
+
+
+// ============================================================
+// ROCHA — CORREÇÃO FINAL DA MOCHILA
+// ============================================================
+
+(function() {
+
+    const botao =
+        document.getElementById("backpackButton");
+
+    if (!botao) {
+        console.warn("🎒 backpackButton não encontrado.");
+        return;
+    }
+
+    botao.addEventListener(
+        "click",
+        function(e) {
+
+            e.preventDefault();
+            e.stopPropagation();
+
+            if (
+                typeof abrirInventarioCompletoRocha ===
+                "function"
+            ) {
+                abrirInventarioCompletoRocha();
+            }
+
+        },
+        true
+    );
+
+})();
+
+
+
+
+// ============================================================
+// ROCHA SURVIVAL — EXPANSÃO DE ITENS V2
+// ADITIVO — NÃO REMOVE O SISTEMA EXISTENTE
+// ============================================================
+
+const ROCHA_ITENS_V2 = {
+
+    // ========================================================
+    // ARMAS
+    // ========================================================
+
+    faca_combate: {
+        id: "faca_combate",
+        nome: "Faca de Combate",
+        categoria: "armas",
+        icone: "🔪",
+        peso: 0.5,
+        dano: 15,
+        distancia: 2,
+        tipo: "corpo",
+        equipavel: true
+    },
+
+    machado_pesado: {
+        id: "machado_pesado",
+        nome: "Machado Pesado",
+        categoria: "armas",
+        icone: "🪓",
+        peso: 2.8,
+        dano: 35,
+        distancia: 2.5,
+        tipo: "corpo",
+        equipavel: true
+    },
+
+    pistola_9mm_v2: {
+        id: "pistola_9mm_v2",
+        nome: "Pistola 9mm",
+        categoria: "armas",
+        icone: "🔫",
+        peso: 0.9,
+        dano: 25,
+        distancia: 30,
+        municao: "9mm",
+        capacidade: 15,
+        tipo: "arma",
+        equipavel: true
+    },
+
+    pistola_45_v2: {
+        id: "pistola_45_v2",
+        nome: "Pistola .45 ACP",
+        categoria: "armas",
+        icone: "🔫",
+        peso: 1.1,
+        dano: 35,
+        distancia: 30,
+        municao: "45acp",
+        capacidade: 12,
+        tipo: "arma",
+        equipavel: true
+    },
+
+    revolver_38_v2: {
+        id: "revolver_38_v2",
+        nome: "Revólver .38",
+        categoria: "armas",
+        icone: "🔫",
+        peso: 1.0,
+        dano: 30,
+        distancia: 28,
+        municao: "38",
+        capacidade: 6,
+        tipo: "arma",
+        equipavel: true
+    },
+
+    revolver_357_v2: {
+        id: "revolver_357_v2",
+        nome: "Revólver .357",
+        categoria: "armas",
+        icone: "🔫",
+        peso: 1.2,
+        dano: 45,
+        distancia: 32,
+        municao: "357",
+        capacidade: 6,
+        tipo: "arma",
+        equipavel: true
+    },
+
+    escopeta_12_v2: {
+        id: "escopeta_12_v2",
+        nome: "Escopeta Calibre 12",
+        categoria: "armas",
+        icone: "🔫",
+        peso: 3.2,
+        dano: 70,
+        distancia: 18,
+        municao: "12ga",
+        capacidade: 6,
+        tipo: "arma",
+        equipavel: true
+    },
+
+    smg_9mm_v2: {
+        id: "smg_9mm_v2",
+        nome: "SMG 9mm",
+        categoria: "armas",
+        icone: "🔫",
+        peso: 2.5,
+        dano: 22,
+        distancia: 35,
+        municao: "9mm",
+        capacidade: 30,
+        tipo: "arma",
+        equipavel: true
+    },
+
+    rifle_556_v2: {
+        id: "rifle_556_v2",
+        nome: "Rifle 5.56",
+        categoria: "armas",
+        icone: "🔫",
+        peso: 3.4,
+        dano: 50,
+        distancia: 70,
+        municao: "556",
+        capacidade: 30,
+        tipo: "arma",
+        equipavel: true
+    },
+
+    rifle_762_v2: {
+        id: "rifle_762_v2",
+        nome: "Rifle 7.62",
+        categoria: "armas",
+        icone: "🔫",
+        peso: 4.0,
+        dano: 65,
+        distancia: 80,
+        municao: "762",
+        capacidade: 20,
+        tipo: "arma",
+        equipavel: true
+    },
+
+    rifle_308_v2: {
+        id: "rifle_308_v2",
+        nome: "Rifle .308",
+        categoria: "armas",
+        icone: "🔫",
+        peso: 4.2,
+        dano: 80,
+        distancia: 100,
+        municao: "308",
+        capacidade: 10,
+        tipo: "arma",
+        equipavel: true
+    },
+
+    arco_v2: {
+        id: "arco_v2",
+        nome: "Arco",
+        categoria: "armas",
+        icone: "🏹",
+        peso: 1.5,
+        dano: 30,
+        distancia: 45,
+        municao: "flecha",
+        capacidade: 1,
+        tipo: "arma",
+        equipavel: true
+    },
+
+    besta_v2: {
+        id: "besta_v2",
+        nome: "Besta",
+        categoria: "armas",
+        icone: "🏹",
+        peso: 2.5,
+        dano: 45,
+        distancia: 55,
+        municao: "virote",
+        capacidade: 1,
+        tipo: "arma",
+        equipavel: true
+    },
+
+    // ========================================================
+    // MUNIÇÕES
+    // ========================================================
+
+    municao_9mm_v2: {
+        id: "municao_9mm_v2",
+        nome: "Munição 9mm",
+        categoria: "municoes",
+        icone: "🔵",
+        peso: 0.01,
+        calibre: "9mm",
+        empilhavel: true
+    },
+
+    municao_45_v2: {
+        id: "municao_45_v2",
+        nome: "Munição .45 ACP",
+        categoria: "municoes",
+        icone: "🟡",
+        peso: 0.015,
+        calibre: "45acp",
+        empilhavel: true
+    },
+
+    municao_38_v2: {
+        id: "municao_38_v2",
+        nome: "Munição .38",
+        categoria: "municoes",
+        icone: "🟠",
+        peso: 0.012,
+        calibre: "38",
+        empilhavel: true
+    },
+
+    municao_357_v2: {
+        id: "municao_357_v2",
+        nome: "Munição .357",
+        categoria: "municoes",
+        icone: "🟠",
+        peso: 0.014,
+        calibre: "357",
+        empilhavel: true
+    },
+
+    municao_12_v2: {
+        id: "municao_12_v2",
+        nome: "Cartucho 12 Gauge",
+        categoria: "municoes",
+        icone: "🟤",
+        peso: 0.04,
+        calibre: "12ga",
+        empilhavel: true
+    },
+
+    municao_556_v2: {
+        id: "municao_556_v2",
+        nome: "Munição 5.56",
+        categoria: "municoes",
+        icone: "🟢",
+        peso: 0.012,
+        calibre: "556",
+        empilhavel: true
+    },
+
+    municao_762_v2: {
+        id: "municao_762_v2",
+        nome: "Munição 7.62",
+        categoria: "municoes",
+        icone: "🟤",
+        peso: 0.02,
+        calibre: "762",
+        empilhavel: true
+    },
+
+    municao_308_v2: {
+        id: "municao_308_v2",
+        nome: "Munição .308",
+        categoria: "municoes",
+        icone: "⚫",
+        peso: 0.018,
+        calibre: "308",
+        empilhavel: true
+    },
+
+    flecha_v2: {
+        id: "flecha_v2",
+        nome: "Flecha",
+        categoria: "municoes",
+        icone: "🏹",
+        peso: 0.05,
+        calibre: "flecha",
+        empilhavel: true
+    },
+
+    virote_v2: {
+        id: "virote_v2",
+        nome: "Virote",
+        categoria: "municoes",
+        icone: "🏹",
+        peso: 0.06,
+        calibre: "virote",
+        empilhavel: true
+    },
+
+    // ========================================================
+    // COMIDAS
+    // ========================================================
+
+    pao_v2: {
+        id: "pao_v2",
+        nome: "Pão",
+        categoria: "comidas",
+        icone: "🍞",
+        peso: 0.1,
+        fome: 15,
+        consumivel: true,
+        empilhavel: true
+    },
+
+    carne_v2: {
+        id: "carne_v2",
+        nome: "Carne",
+        categoria: "comidas",
+        icone: "🥩",
+        peso: 0.3,
+        fome: 25,
+        consumivel: true,
+        empilhavel: true
+    },
+
+    carne_cozida_v2: {
+        id: "carne_cozida_v2",
+        nome: "Carne Cozida",
+        categoria: "comidas",
+        icone: "🍖",
+        peso: 0.3,
+        fome: 40,
+        cura: 5,
+        consumivel: true,
+        empilhavel: true
+    },
+
+    enlatado_v2: {
+        id: "enlatado_v2",
+        nome: "Comida Enlatada",
+        categoria: "comidas",
+        icone: "🥫",
+        peso: 0.4,
+        fome: 35,
+        consumivel: true,
+        empilhavel: true
+    },
+
+    fruta_v2: {
+        id: "fruta_v2",
+        nome: "Fruta",
+        categoria: "comidas",
+        icone: "🍎",
+        peso: 0.15,
+        fome: 15,
+        sede: 5,
+        consumivel: true,
+        empilhavel: true
+    },
+
+    barra_energetica_v2: {
+        id: "barra_energetica_v2",
+        nome: "Barra Energética",
+        categoria: "comidas",
+        icone: "🍫",
+        peso: 0.08,
+        fome: 20,
+        energia: 25,
+        consumivel: true,
+        empilhavel: true
+    },
+
+    // ========================================================
+    // BEBIDAS
+    // ========================================================
+
+    agua_v2: {
+        id: "agua_v2",
+        nome: "Água",
+        categoria: "bebidas",
+        icone: "💧",
+        peso: 0.5,
+        sede: 35,
+        energia: 5,
+        consumivel: true,
+        empilhavel: true
+    },
+
+    refrigerante_v2: {
+        id: "refrigerante_v2",
+        nome: "Refrigerante",
+        categoria: "bebidas",
+        icone: "🥤",
+        peso: 0.4,
+        sede: 20,
+        energia: 10,
+        consumivel: true,
+        empilhavel: true
+    },
+
+    energetico_v2: {
+        id: "energetico_v2",
+        nome: "Bebida Energética",
+        categoria: "bebidas",
+        icone: "⚡",
+        peso: 0.3,
+        sede: 20,
+        energia: 35,
+        consumivel: true,
+        empilhavel: true
+    },
+
+    suco_v2: {
+        id: "suco_v2",
+        nome: "Suco",
+        categoria: "bebidas",
+        icone: "🧃",
+        peso: 0.4,
+        sede: 25,
+        fome: 5,
+        consumivel: true,
+        empilhavel: true
+    },
+
+    // ========================================================
+    // CURA
+    // ========================================================
+
+    bandagem_v2: {
+        id: "bandagem_v2",
+        nome: "Bandagem",
+        categoria: "cura",
+        icone: "🩹",
+        peso: 0.1,
+        cura: 20,
+        consumivel: true,
+        empilhavel: true
+    },
+
+    medkit_v2: {
+        id: "medkit_v2",
+        nome: "Medkit",
+        categoria: "cura",
+        icone: "🧰",
+        peso: 0.5,
+        cura: 50,
+        consumivel: true,
+        empilhavel: true
+    },
+
+    kit_medico_v2: {
+        id: "kit_medico_v2",
+        nome: "Kit Médico Avançado",
+        categoria: "cura",
+        icone: "🏥",
+        peso: 1.0,
+        cura: 100,
+        consumivel: true,
+        empilhavel: true
+    },
+
+    // ========================================================
+    // RECURSOS
+    // ========================================================
+
+    madeira_v2: {
+        id: "madeira_v2",
+        nome: "Madeira",
+        categoria: "recursos",
+        icone: "🪵",
+        peso: 1.0,
+        empilhavel: true
+    },
+
+    pedra_v2: {
+        id: "pedra_v2",
+        nome: "Pedra",
+        categoria: "recursos",
+        icone: "🪨",
+        peso: 1.0,
+        empilhavel: true
+    },
+
+    ferro_v2: {
+        id: "ferro_v2",
+        nome: "Ferro",
+        categoria: "recursos",
+        icone: "🔩",
+        peso: 1.0,
+        empilhavel: true
+    },
+
+    sucata_v2: {
+        id: "sucata_v2",
+        nome: "Sucata",
+        categoria: "recursos",
+        icone: "⚙️",
+        peso: 0.8,
+        empilhavel: true
+    },
+
+    tecido_v2: {
+        id: "tecido_v2",
+        nome: "Tecido",
+        categoria: "recursos",
+        icone: "🧵",
+        peso: 0.2,
+        empilhavel: true
+    },
+
+    couro_v2: {
+        id: "couro_v2",
+        nome: "Couro",
+        categoria: "recursos",
+        icone: "🟫",
+        peso: 0.4,
+        empilhavel: true
+    },
+
+    plastico_v2: {
+        id: "plastico_v2",
+        nome: "Plástico",
+        categoria: "recursos",
+        icone: "🧴",
+        peso: 0.2,
+        empilhavel: true
+    },
+
+    eletronicos_v2: {
+        id: "eletronicos_v2",
+        nome: "Componentes Eletrônicos",
+        categoria: "recursos",
+        icone: "🔌",
+        peso: 0.3,
+        empilhavel: true
+    }
+};
+
+
+// ============================================================
+// INVENTÁRIO V2 — INTEGRAÇÃO SEM APAGAR O INVENTÁRIO ATUAL
+// ============================================================
+
+const rochaInventarioV2 =
+    JSON.parse(
+        localStorage.getItem("rochaInventarioV2") || "{}"
+    );
+
+
+// ============================================================
+// ADICIONAR ITENS V2
+// ============================================================
+
+// ============================================================
+// ADICIONAR ITENS V2 — COM CAPACIDADE
+// ============================================================
+
+const ROCHA_CAPACIDADE_MAXIMA = 30;
+
+function adicionarItemRochaV2(id, quantidade = 1) {
+
+    const item = ROCHA_ITENS_V2[id];
+
+    if (!item) {
+        console.warn("Item V2 inexistente:", id);
+        return false;
+    }
+
+    quantidade = Number(quantidade);
+
+    if (!Number.isFinite(quantidade) || quantidade === 0) {
+        return false;
+    }
+
+    // Permite remover itens normalmente.
+    if (quantidade < 0) {
+
+        rochaInventarioV2[id] =
+            (rochaInventarioV2[id] || 0) + quantidade;
+
+        if (rochaInventarioV2[id] <= 0) {
+            delete rochaInventarioV2[id];
+        }
+
+        localStorage.setItem(
+            "rochaInventarioV2",
+            JSON.stringify(rochaInventarioV2)
+        );
+
+        return true;
+    }
+
+    const pesoAtual = pesoInventarioRochaV2();
+
+    const pesoAdicionar =
+        (item.peso || 0) * quantidade;
+
+    const pesoFinal =
+        pesoAtual + pesoAdicionar;
+
+    if (pesoFinal > ROCHA_CAPACIDADE_MAXIMA) {
+
+        const espaco =
+            ROCHA_CAPACIDADE_MAXIMA - pesoAtual;
+
+        const quantidadeMaxima =
+            item.peso > 0
+                ? Math.floor(espaco / item.peso)
+                : quantidade;
+
+        console.warn(
+            "🎒 MOCHILA CHEIA:",
+            item.nome,
+            "Pode adicionar:",
+            Math.max(0, quantidadeMaxima)
+        );
+
+        return false;
+    }
+
+    rochaInventarioV2[id] =
+        (rochaInventarioV2[id] || 0) + quantidade;
+
+    localStorage.setItem(
+        "rochaInventarioV2",
+        JSON.stringify(rochaInventarioV2)
+    );
+
+    console.log(
+        "🎒 ITEM ADICIONADO:",
+        item.nome,
+        "x" + quantidade,
+        "| Peso:",
+        pesoInventarioRochaV2().toFixed(2),
+        "/",
+        ROCHA_CAPACIDADE_MAXIMA,
+        "kg"
+    );
+
+    return true;
+}
+
+
+// ============================================================
+// PESO V2
+// ============================================================
+
+function pesoInventarioRochaV2() {
+
+    let peso = 0;
+
+    for (const id in rochaInventarioV2) {
+
+        const item = ROCHA_ITENS_V2[id];
+
+        if (!item) continue;
+
+        peso +=
+            item.peso *
+            rochaInventarioV2[id];
+    }
+
+    return peso;
+}
+
+
+// ============================================================
+// ARMAS EQUIPADAS
+// ============================================================
+
+let rochaArmaEquipada =
+    localStorage.getItem("rochaArmaEquipada") || null;
+
+let rochaArmaCarregada = 0;
+
+
+// ============================================================
+// EQUIPAR ARMA
+// ============================================================
+
+function equiparArmaRochaV2(id) {
+
+    const arma = ROCHA_ITENS_V2[id];
+
+    if (!arma || arma.categoria !== "armas") {
+        return false;
+    }
+
+    if (!rochaInventarioV2[id]) {
+        return false;
+    }
+
+    rochaArmaEquipada = id;
+
+    localStorage.setItem(
+        "rochaArmaEquipada",
+        id
+    );
+
+    console.log(
+        "🔫 ARMA EQUIPADA:",
+        arma.nome
+    );
+
+    return true;
+}
+
+
+// ============================================================
+// VER ARMA EQUIPADA
+// ============================================================
+
+function armaEquipadaRochaV2() {
+
+    if (!rochaArmaEquipada) {
+        return null;
+    }
+
+    return ROCHA_ITENS_V2[
+        rochaArmaEquipada
+    ] || null;
+}
+
+
+// ============================================================
+// MUNIÇÃO COMPATÍVEL
+// ============================================================
+
+function encontrarMunicaoRochaV2() {
+
+    const arma =
+        armaEquipadaRochaV2();
+
+    if (!arma) {
+        return null;
+    }
+
+    for (const id in rochaInventarioV2) {
+
+        const item =
+            ROCHA_ITENS_V2[id];
+
+        if (!item) continue;
+
+        if (
+            item.categoria === "municoes" &&
+            item.calibre === arma.municao &&
+            rochaInventarioV2[id] > 0
+        ) {
+            return id;
+        }
+    }
+
+    return null;
+}
+
+
+// ============================================================
+// RECARREGAR
+// ============================================================
+
+function recarregarArmaRochaV2() {
+
+    const arma =
+        armaEquipadaRochaV2();
+
+    if (!arma) {
+        console.log("⚠️ Nenhuma arma equipada.");
+        return false;
+    }
+
+    const municaoId =
+        encontrarMunicaoRochaV2();
+
+    if (!municaoId) {
+        console.log(
+            "❌ Sem munição compatível:",
+            arma.municao
+        );
+        return false;
+    }
+
+    const disponivel =
+        rochaInventarioV2[municaoId];
+
+    const carregar =
+        Math.min(
+            arma.capacidade,
+            disponivel
+        );
+
+    rochaInventarioV2[municaoId] -= carregar;
+
+    if (rochaInventarioV2[municaoId] <= 0) {
+        delete rochaInventarioV2[municaoId];
+    }
+
+    rochaArmaCarregada = carregar;
+
+    localStorage.setItem(
+        "rochaInventarioV2",
+        JSON.stringify(rochaInventarioV2)
+    );
+
+    console.log(
+        "🔄 ARMA RECARREGADA:",
+        arma.nome,
+        carregar,
+        "projéteis"
+    );
+
+    return true;
+}
+
+
+// ============================================================
+// CONSUMIR ITEM V2
+// ============================================================
+
+function consumirItemRochaV2(id) {
+
+    const item =
+        ROCHA_ITENS_V2[id];
+
+    if (!item || !item.consumivel) {
+        return false;
+    }
+
+    if (!rochaInventarioV2[id]) {
+        return false;
+    }
+
+    if (
+        item.cura &&
+        typeof vidaJogador !== "undefined"
+    ) {
+        vidaJogador =
+            Math.min(
+                100,
+                vidaJogador + item.cura
+            );
+    }
+
+    if (
+        item.fome &&
+        typeof fomeJogador !== "undefined"
+    ) {
+        fomeJogador =
+            Math.min(
+                100,
+                fomeJogador + item.fome
+            );
+    }
+
+    if (
+        item.sede &&
+        typeof sedeJogador !== "undefined"
+    ) {
+        sedeJogador =
+            Math.min(
+                100,
+                sedeJogador + item.sede
+            );
+    }
+
+    if (
+        item.energia &&
+        typeof energiaJogador !== "undefined"
+    ) {
+        energiaJogador =
+            Math.min(
+                100,
+                energiaJogador + item.energia
+            );
+    }
+
+    rochaInventarioV2[id]--;
+
+    if (rochaInventarioV2[id] <= 0) {
+        delete rochaInventarioV2[id];
+    }
+
+    localStorage.setItem(
+        "rochaInventarioV2",
+        JSON.stringify(rochaInventarioV2)
+    );
+
+    if (
+        typeof atualizarHUDSobrevivencia ===
+        "function"
+    ) {
+        atualizarHUDSobrevivencia();
+    }
+
+    return true;
+}
+
+
+// ============================================================
+// EXPOR API V2
+// ============================================================
+
+window.ROCHA_ITENS_V2 =
+    ROCHA_ITENS_V2;
+
+window.rochaInventarioV2 =
+    rochaInventarioV2;
+
+window.adicionarItemRochaV2 =
+    adicionarItemRochaV2;
+
+window.pesoInventarioRochaV2 =
+    pesoInventarioRochaV2;
+
+window.equiparArmaRochaV2 =
+    equiparArmaRochaV2;
+
+window.armaEquipadaRochaV2 =
+    armaEquipadaRochaV2;
+
+window.encontrarMunicaoRochaV2 =
+    encontrarMunicaoRochaV2;
+
+window.recarregarArmaRochaV2 =
+    recarregarArmaRochaV2;
+
+window.consumirItemRochaV2 =
+    consumirItemRochaV2;
+
+console.log(
+    "✅ ROCHA SURVIVAL — SISTEMA DE ITENS V2 CARREGADO"
+);
+
+
+
+
+
+
+// ============================================================
+// ROCHA SURVIVAL — CONTROLE ÚNICO DA MOCHILA
+// NÃO ALTERA MAPA / PLAYER / COMBATE
+// ============================================================
+
+(function() {
+
+    const botao = document.getElementById("backpackButton");
+
+    if (!botao) {
+        console.warn("🎒 backpackButton não encontrado");
+        return;
+    }
+
+    // Clona o botão para eliminar listeners antigos.
+    const novoBotao = botao.cloneNode(true);
+    botao.parentNode.replaceChild(novoBotao, botao);
+
+    novoBotao.addEventListener("click", function(e) {
+
+        e.preventDefault();
+        e.stopPropagation();
+
+        if (typeof window.abrirMochilaV2 === "function") {
+
+            window.abrirMochilaV2();
+
+            console.log("🎒 Mochila V2 aberta");
+
+        } else {
+
+            console.error(
+                "❌ abrirMochilaV2 ainda não está disponível"
+            );
+
+        }
+
+    }, false);
+
+    console.log("✅ Controle único da mochila instalado");
+
+})();
+
+
+// ============================================================
+// ROCHA SURVIVAL — MOCHILA V2 FUNCIONAL
+// INTEGRA V1 + V2 SEM APAGAR SISTEMA EXISTENTE
+// ============================================================
+
+(function() {
+
+    console.log("🎒 Inicializando Mochila V2...");
+
+    // --------------------------------------------------------
+    // CRIAR PAINEL
+    // --------------------------------------------------------
+
+    let painel = document.getElementById(
+        "rochaInventoryV2Panel"
+    );
+
+    if (!painel) {
+
+        painel = document.createElement("div");
+
+        painel.id = "rochaInventoryV2Panel";
+
+        painel.innerHTML = `
+            <div class="rochaInvBox">
+
+                <div class="rochaInvHeader">
+
+                    <div>
+                        <div class="rochaInvTitle">
+                            🎒 MOCHILA
+                        </div>
+
+                        <div
+                            id="rochaInvWeight"
+                            class="rochaInvWeight">
+                            Peso: 0 / 30 kg
+                        </div>
+
+                        <div
+                            class="rochaInvWeightBar">
+                            <div
+                                id="rochaInvWeightFill"
+                                class="rochaInvWeightFill">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button
+                        id="rochaInvClose">
+                        ✕
+                    </button>
+
+                </div>
+
+                <div
+                    id="rochaInvContent"
+                    class="rochaInvContent">
+                </div>
+
+            </div>
+        `;
+
+        document.body.appendChild(painel);
+    }
+
+
+    // --------------------------------------------------------
+    // ESTILO
+    // --------------------------------------------------------
+
+    if (!document.getElementById(
+        "rochaInventoryV2Style"
+    )) {
+
+        const style =
+            document.createElement("style");
+
+        style.id =
+            "rochaInventoryV2Style";
+
+        style.textContent = `
+
+        #rochaInventoryV2Panel {
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 1000;
+
+            display: none;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                rgba(0,0,0,.82);
+
+            backdrop-filter:
+                blur(8px);
+
+            font-family:
+                Arial,sans-serif;
+
+            color: white;
+        }
+
+        .rochaInvBox {
+
+            width:
+                min(94vw,430px);
+
+            max-height:
+                88vh;
+
+            overflow:
+                hidden;
+
+            display:
+                flex;
+
+            flex-direction:
+                column;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(24,34,28,.98),
+                    rgba(5,9,7,.99)
+                );
+
+            border:
+                1px solid
+                rgba(255,255,255,.15);
+
+            border-radius:
+                22px;
+
+            box-shadow:
+                0 25px 80px
+                rgba(0,0,0,.75);
+        }
+
+        .rochaInvHeader {
+
+            display:
+                flex;
+
+            justify-content:
+                space-between;
+
+            align-items:
+                center;
+
+            padding:
+                16px;
+
+            border-bottom:
+                1px solid
+                rgba(255,255,255,.1);
+        }
+
+        .rochaInvTitle {
+
+            font-size:
+                21px;
+
+            font-weight:
+                900;
+        }
+
+        .rochaInvWeight {
+
+            margin-top:
+                4px;
+
+            font-size:
+                12px;
+
+            opacity:
+                .65;
+        }
+
+        #rochaInvClose {
+
+            width:
+                42px;
+
+            height:
+                42px;
+
+            border:
+                0;
+
+            border-radius:
+                12px;
+
+            background:
+                rgba(255,255,255,.1);
+
+            color:
+                white;
+
+            font-size:
+                18px;
+        }
+
+        .rochaInvContent {
+
+            padding:
+                14px;
+
+            overflow-y:
+                auto;
+        }
+
+        .rochaInvWeightBar {
+
+            width: 100%;
+            height: 7px;
+            margin-top: 7px;
+
+            overflow: hidden;
+
+            border-radius: 20px;
+
+            background:
+                rgba(255,255,255,.08);
+        }
+
+        .rochaInvWeightFill {
+
+            width: 0%;
+
+            height: 100%;
+
+            border-radius: 20px;
+
+            background:
+                #4ade80;
+
+            transition:
+                width .25s ease,
+                background .25s ease;
+        }
+
+
+        .rochaInvCategory {
+
+            margin:
+                12px 0 8px;
+
+            padding:
+                8px 10px;
+
+            border-radius:
+                10px;
+
+            background:
+                rgba(255,255,255,.06);
+
+            font-size:
+                13px;
+
+            font-weight:
+                900;
+        }
+
+        .rochaInvItem {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                10px;
+
+            padding:
+                10px;
+
+            margin-bottom:
+                8px;
+
+            border-radius:
+                14px;
+
+            background:
+                rgba(255,255,255,.055);
+
+            border:
+                1px solid
+                rgba(255,255,255,.06);
+        }
+
+        .rochaInvIcon {
+
+            width:
+                45px;
+
+            height:
+                45px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            border-radius:
+                12px;
+
+            background:
+                rgba(255,255,255,.07);
+
+            font-size:
+                25px;
+
+            flex-shrink:
+                0;
+        }
+
+        .rochaInvInfo {
+
+            flex:
+                1;
+
+            min-width:
+                0;
+        }
+
+        .rochaInvName {
+
+            font-size:
+                14px;
+
+            font-weight:
+                900;
+        }
+
+        .rochaInvDetails {
+
+            margin-top:
+                3px;
+
+            font-size:
+                11px;
+
+            opacity:
+                .6;
+        }
+
+        .rochaInvActions {
+
+            display:
+                flex;
+
+            gap:
+                5px;
+
+            flex-wrap:
+                wrap;
+
+            justify-content:
+                flex-end;
+        }
+
+        .rochaInvAction {
+
+            border:
+                0;
+
+            border-radius:
+                9px;
+
+            padding:
+                8px 9px;
+
+            background:
+                rgba(255,255,255,.1);
+
+            color:
+                white;
+
+            font-size:
+                11px;
+
+            font-weight:
+                800;
+        }
+
+        .rochaInvAction:active {
+
+            transform:
+                scale(.94);
+        }
+
+        .rochaInvEquipped {
+
+            border:
+                1px solid
+                rgba(80,220,120,.5);
+
+            background:
+                rgba(30,150,70,.18);
+        }
+
+        .rochaInvEmpty {
+
+            text-align:
+                center;
+
+            padding:
+                35px 15px;
+
+            opacity:
+                .65;
+
+            font-size:
+                14px;
+        }
+
+        `;
+
+        document.head.appendChild(style);
+    }
+
+
+    // --------------------------------------------------------
+    // CATEGORIAS
+    // --------------------------------------------------------
+
+    const categorias = {
+
+        armas:
+            "🔫 ARMAS",
+
+        municoes:
+            "🧨 MUNIÇÕES",
+
+        comidas:
+            "🍖 COMIDAS",
+
+        bebidas:
+            "🥤 BEBIDAS",
+
+        cura:
+            "🩹 CURA",
+
+        recursos:
+            "⛏️ RECURSOS"
+
+    };
+
+
+    // --------------------------------------------------------
+    // PEGAR TODOS OS ITENS
+    // --------------------------------------------------------
+
+    function todosItens() {
+
+        const resultado = {};
+
+        if (
+            typeof ROCHA_ITENS !==
+            "undefined"
+        ) {
+
+            Object.assign(
+                resultado,
+                ROCHA_ITENS
+            );
+        }
+
+        if (
+            typeof ROCHA_ITENS_V2 !==
+            "undefined"
+        ) {
+
+            Object.assign(
+                resultado,
+                ROCHA_ITENS_V2
+            );
+        }
+
+        return resultado;
+    }
+
+
+    // --------------------------------------------------------
+    // PEGAR QUANTIDADE
+    // --------------------------------------------------------
+
+    function quantidade(id) {
+
+        let total = 0;
+
+        if (
+            typeof rochaInventario !==
+            "undefined"
+        ) {
+
+            total +=
+                rochaInventario[id] ||
+                0;
+        }
+
+        if (
+            typeof rochaInventarioV2 !==
+            "undefined"
+        ) {
+
+            total +=
+                rochaInventarioV2[id] ||
+                0;
+        }
+
+        return total;
+    }
+
+
+    // --------------------------------------------------------
+    // PESO
+    // --------------------------------------------------------
+
+    function pesoTotal() {
+
+        let peso = 0;
+
+        const itens =
+            todosItens();
+
+        for (
+            const id in itens
+        ) {
+
+            const qtd =
+                quantidade(id);
+
+            if (!qtd)
+                continue;
+
+            peso +=
+                (itens[id].peso || 0)
+                * qtd;
+        }
+
+        return peso;
+    }
+
+
+    // --------------------------------------------------------
+    // RENDER
+    // --------------------------------------------------------
+
+    function render() {
+
+        const content =
+            document.getElementById(
+                "rochaInvContent"
+            );
+
+        const weight =
+            document.getElementById(
+                "rochaInvWeight"
+            );
+
+        if (!content)
+            return;
+
+        const itens =
+            todosItens();
+
+        let html = "";
+
+        let encontrou =
+            false;
+
+        for (
+            const categoria in categorias
+        ) {
+
+            const lista =
+                Object.keys(itens)
+                .filter(id => {
+
+                    const item =
+                        itens[id];
+
+                    return (
+                        item &&
+                        item.categoria ===
+                            categoria &&
+                        quantidade(id) > 0
+                    );
+
+                });
+
+            if (
+                lista.length === 0
+            )
+                continue;
+
+            encontrou = true;
+
+            html += `
+                <div
+                    class="rochaInvCategory">
+                    ${categorias[categoria]}
+                </div>
+            `;
+
+            lista.forEach(id => {
+
+                const item =
+                    itens[id];
+
+                const qtd =
+                    quantidade(id);
+
+                const equipada =
+                    typeof rochaArmaEquipada !==
+                    "undefined" &&
+                    rochaArmaEquipada === id;
+
+                let detalhes =
+                    `Qtd: ${qtd}`;
+
+                if (
+                    item.dano
+                ) {
+                    detalhes +=
+                        ` • Dano: ${item.dano}`;
+                }
+
+                if (
+                    item.municao
+                ) {
+                    detalhes +=
+                        ` • ${item.municao}`;
+                }
+
+                if (
+                    item.cura
+                ) {
+                    detalhes +=
+                        ` • ❤️ +${item.cura}`;
+                }
+
+                if (
+                    item.fome
+                ) {
+                    detalhes +=
+                        ` • 🍖 +${item.fome}`;
+                }
+
+                if (
+                    item.sede
+                ) {
+                    detalhes +=
+                        ` • 💧 +${item.sede}`;
+                }
+
+                if (
+                    item.energia
+                ) {
+                    detalhes +=
+                        ` • ⚡ +${item.energia}`;
+                }
+
+                let actions = "";
+
+                if (
+                    item.categoria ===
+                    "armas"
+                ) {
+
+                    actions += `
+
+                        <button
+                            class="
+                            rochaInvAction
+                            ${equipada ?
+                            "rochaInvEquipped" :
+                            ""}"
+                            data-action="equip"
+                            data-id="${id}">
+                            ${equipada ?
+                            "✓ EQUIPADA" :
+                            "EQUIPAR"}
+                        </button>
+
+                    `;
+
+                    if (
+                        equipada &&
+                        item.municao
+                    ) {
+
+                        actions += `
+
+                            <button
+                                class="rochaInvAction"
+                                data-action="reload"
+                                data-id="${id}">
+                                🔄
+                            </button>
+
+                        `;
+                    }
+                }
+
+                if (
+                    item.consumivel
+                ) {
+
+                    let texto =
+                        "USAR";
+
+                    if (
+                        item.categoria ===
+                        "comidas"
+                    ) {
+                        texto =
+                            "🍖 COMER";
+                    }
+
+                    if (
+                        item.categoria ===
+                        "bebidas"
+                    ) {
+                        texto =
+                            "🥤 BEBER";
+                    }
+
+                    if (
+                        item.categoria ===
+                        "cura"
+                    ) {
+                        texto =
+                            "🩹 USAR";
+                    }
+
+                    actions += `
+
+                        <button
+                            class="rochaInvAction"
+                            data-action="consume"
+                            data-id="${id}">
+                            ${texto}
+                        </button>
+
+                    `;
+                }
+
+                html += `
+
+                    <div
+                        class="rochaInvItem">
+
+                        <div
+                            class="rochaInvIcon">
+                            ${item.icone || "📦"}
+                        </div>
+
+                        <div
+                            class="rochaInvInfo">
+
+                            <div
+                                class="rochaInvName">
+                                ${item.nome}
+                            </div>
+
+                            <div
+                                class="rochaInvDetails">
+                                ${detalhes}
+                            </div>
+
+                        </div>
+
+                        <div
+                            class="rochaInvActions">
+                            ${actions}
+                        </div>
+
+                    </div>
+
+                `;
+            });
+        }
+
+        if (!encontrou) {
+
+            html = `
+                <div
+                    class="rochaInvEmpty">
+
+                    🎒<br><br>
+
+                    Mochila vazia.
+
+                    <br><br>
+
+                    Encontre recursos,
+                    armas e suprimentos
+                    pelo mapa.
+
+                </div>
+            `;
+        }
+
+        content.innerHTML =
+            html;
+
+        if (weight) {
+
+            const pesoAtual = pesoTotal();
+
+            const capacidade =
+                typeof ROCHA_CAPACIDADE_MAXIMA !== "undefined"
+                    ? ROCHA_CAPACIDADE_MAXIMA
+                    : 30;
+
+            const percentual =
+                Math.min(
+                    100,
+                    (pesoAtual / capacidade) * 100
+                );
+
+            weight.textContent =
+                "Peso: " +
+                pesoAtual.toFixed(2) +
+                " / " +
+                capacidade.toFixed(2) +
+                " kg";
+
+            const fill =
+                document.getElementById(
+                    "rochaInvWeightFill"
+                );
+
+            if (fill) {
+
+                fill.style.width =
+                    percentual + "%";
+
+                if (percentual >= 90) {
+
+                    fill.style.background =
+                        "#ef4444";
+
+                } else if (percentual >= 70) {
+
+                    fill.style.background =
+                        "#f59e0b";
+
+                } else {
+
+                    fill.style.background =
+                        "#4ade80";
+                }
+            }
+        }
+
+
+        // ----------------------------------------------------
+        // AÇÕES
+        // ----------------------------------------------------
+
+        content
+            .querySelectorAll(
+                "[data-action]"
+            )
+            .forEach(botao => {
+
+                botao.addEventListener(
+                    "click",
+                    function(e) {
+
+                        e.preventDefault();
+                        e.stopPropagation();
+
+                        const action =
+                            this.dataset.action;
+
+                        const id =
+                            this.dataset.id;
+
+                        if (
+                            action ===
+                            "equip"
+                        ) {
+
+                            if (
+                                typeof
+                                equiparArmaRochaV2 ===
+                                "function"
+                            ) {
+
+                                equiparArmaRochaV2(
+                                    id
+                                );
+                            }
+
+                            render();
+
+                            return;
+                        }
+
+                        if (
+                            action ===
+                            "reload"
+                        ) {
+
+                            if (
+                                typeof
+                                recarregarArmaRochaV2 ===
+                                "function"
+                            ) {
+
+                                recarregarArmaRochaV2();
+                            }
+
+                            render();
+
+                            return;
+                        }
+
+                        if (
+                            action ===
+                            "consume"
+                        ) {
+
+                            if (
+                                typeof
+                                consumirItemRochaV2 ===
+                                "function"
+                            ) {
+
+                                consumirItemRochaV2(
+                                    id
+                                );
+
+                            } else if (
+                                typeof
+                                consumirItemRocha ===
+                                "function"
+                            ) {
+
+                                consumirItemRocha(
+                                    id
+                                );
+                            }
+
+                            render();
+
+                            return;
+                        }
+
+                    }
+                );
+            });
+    }
+
+
+    // --------------------------------------------------------
+    // ABRIR
+    // --------------------------------------------------------
+
+    function abrirMochilaV2() {
+
+        painel.style.display =
+            "flex";
+
+        render();
+
+        console.log(
+            "🎒 Mochila V2 aberta"
+        );
+    }
+
+
+    // --------------------------------------------------------
+    // FECHAR
+    // --------------------------------------------------------
+
+    function fecharMochilaV2() {
+
+        painel.style.display =
+            "none";
+    }
+
+
+    // --------------------------------------------------------
+    // BOTÃO FECHAR
+    // --------------------------------------------------------
+
+    const close =
+        document.getElementById(
+            "rochaInvClose"
+        );
+
+    if (close) {
+
+        close.addEventListener(
+            "click",
+            function(e) {
+
+                e.preventDefault();
+
+                fecharMochilaV2();
+
+            }
+        );
+    }
+
+
+    // --------------------------------------------------------
+    // BOTÃO FÍSICO DA MOCHILA
+    // --------------------------------------------------------
+
+    const backpack =
+        document.getElementById(
+            "backpackButton"
+        );
+
+    if (backpack) {
+
+        backpack.addEventListener(
+            "click",
+            function(e) {
+
+                e.preventDefault();
+                e.stopPropagation();
+
+                abrirMochilaV2();
+
+            },
+            true
+        );
+    }
+
+
+    // --------------------------------------------------------
+    // BOTÃO INVENTÁRIO DO MENU
+    // --------------------------------------------------------
+
+    const menuInventory =
+        document.getElementById(
+            "menuInventoryButton"
+        );
+
+    if (menuInventory) {
+
+        menuInventory.addEventListener(
+            "click",
+            function(e) {
+
+                e.preventDefault();
+                e.stopPropagation();
+
+                const menu =
+                    document.getElementById(
+                        "gameMenu"
+                    );
+
+                if (menu) {
+                    menu.style.display =
+                        "none";
+                }
+
+                abrirMochilaV2();
+
+            },
+            true
+        );
+    }
+
+
+    // --------------------------------------------------------
+    // EXPOR
+    // --------------------------------------------------------
+
+    window.abrirMochilaV2 =
+        abrirMochilaV2;
+
+    window.fecharMochilaV2 =
+        fecharMochilaV2;
+
+    window.renderMochilaV2 =
+        render;
+
+
+    console.log(
+        "✅ MOCHILA V2 FUNCIONAL ATIVADA"
+    );
+
+})();
+
+
+
+
+
+// ============================================================
+// ROCHA SURVIVAL — HUD ARMA V3
+// ============================================================
+
+(function() {
+
+    function atualizarHUDArmaV3() {
+
+        let elemento =
+            document.getElementById(
+                "rochaWeaponHUD"
+            );
+
+        if (!elemento) {
+
+            elemento =
+                document.createElement("div");
+
+            elemento.id =
+                "rochaWeaponHUD";
+
+            elemento.style.position =
+                "fixed";
+
+            elemento.style.left =
+                "50%";
+
+            elemento.style.bottom =
+                "118px";
+
+            elemento.style.transform =
+                "translateX(-50%)";
+
+            elemento.style.zIndex =
+                "85";
+
+            elemento.style.padding =
+                "8px 14px";
+
+            elemento.style.borderRadius =
+                "14px";
+
+            elemento.style.background =
+                "rgba(0,0,0,.72)";
+
+            elemento.style.color =
+                "white";
+
+            elemento.style.fontFamily =
+                "Arial,sans-serif";
+
+            elemento.style.fontSize =
+                "12px";
+
+            elemento.style.fontWeight =
+                "900";
+
+            elemento.style.textAlign =
+                "center";
+
+            elemento.style.pointerEvents =
+                "none";
+
+            document.body.appendChild(
+                elemento
+            );
+        }
+
+        let arma = null;
+
+        if (
+            typeof armaEquipadaRochaV2 ===
+            "function"
+        ) {
+            arma =
+                armaEquipadaRochaV2();
+        }
+
+        if (!arma) {
+
+            elemento.textContent =
+                "👊 DESARMADO";
+
+            return;
+        }
+
+        let texto =
+            (arma.icone || "🔫") +
+            " " +
+            arma.nome;
+
+        if (arma.municao) {
+
+            texto +=
+                " • " +
+                (typeof rochaArmaCarregada !==
+                    "undefined"
+                    ? rochaArmaCarregada
+                    : 0) +
+                "/" +
+                (arma.capacidade || "?");
+        }
+
+        elemento.textContent =
+            texto;
+    }
+
+    window.atualizarHUDArmaV3 =
+        atualizarHUDArmaV3;
+
+    atualizarHUDArmaV3();
+
+    setInterval(
+        atualizarHUDArmaV3,
+        500
+    );
+
+})();
+
+</script>
+
+
+<!-- =====================================================
+     PAINÉIS FUNCIONAIS
+     ===================================================== -->
+
+<div id="survivalPanel">
+
+    <div class="survivalPanelBox">
+
+        <h2 id="survivalPanelTitle">
+            ROCHA SURVIVAL
+        </h2>
+
+        <div id="survivalPanelContent"></div>
+
+        <button
+            id="survivalPanelClose"
+            class="panelButton">
+            ✕ FECHAR
+        </button>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROCHA SURVIVAL — PERSONAGEM</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+min-height:100vh;
+background:radial-gradient(circle,#26343b,#050607 78%);
+color:white;
+font-family:Arial,sans-serif;
+padding:20px;
+}
+
+.box{
+width:min(700px,96vw);
+margin:auto;
+background:rgba(15,18,20,.96);
+border:1px solid #444;
+border-radius:20px;
+padding:22px;
+}
+
+h1{text-align:center}
+h2{margin-top:25px}
+
+input,select{
+width:100%;
+height:48px;
+margin:7px 0 12px;
+padding:0 12px;
+border-radius:10px;
+border:1px solid #555;
+background:#080909;
+color:white;
+font-size:16px;
+}
+
+.stats{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.stat{
+background:#171a1c;
+padding:12px;
+border-radius:10px;
+}
+
+.option{
+background:#171a1c;
+padding:12px;
+margin:8px 0;
+border-radius:10px;
+border:1px solid #333;
+}
+
+.option input{
+width:auto;
+height:auto;
+margin-right:8px;
+}
+
+button{
+width:100%;
+height:52px;
+margin-top:15px;
+border:0;
+border-radius:12px;
+background:#9b2525;
+color:white;
+font-size:17px;
+font-weight:bold;
+}
+
+.back{
+background:#202426;
+}
+
+#msg{
+text-align:center;
+margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>🧍 CRIAR PERSONAGEM</h1>
+
+<label>Nome do personagem</label>
+
+<input
+id="nome"
+placeholder="Digite o nome"
+maxlength="20"
+>
+
+<label>Classe</label>
+
+<select id="classe">
+<option value="sobrevivente">Sobrevivente</option>
+<option value="soldado">Soldado</option>
+<option value="medico">Médico</option>
+<option value="batedor">Batedor</option>
+</select>
+
+<h2>📊 ATRIBUTOS</h2>
+
+<div class="stats">
+
+<div class="stat">❤️ Vida<br><b id="vida">100</b></div>
+<div class="stat">⚡ Velocidade<br><b id="velocidade">10</b></div>
+<div class="stat">💪 Força<br><b id="forca">10</b></div>
+<div class="stat">🛡️ Resistência<br><b id="resistencia">10</b></div>
+<div class="stat">🎯 Precisão<br><b id="precisao">10</b></div>
+<div class="stat">🍀 Sorte<br><b id="sorte">10</b></div>
+
+</div>
+
+<h2>⚡ VANTAGENS</h2>
+
+<div class="option">
+<label>
+<input type="checkbox" value="corredor" class="vantagem">
+🏃 Corredor — +2 velocidade
+</label>
+</div>
+
+<div class="option">
+<label>
+<input type="checkbox" value="forte" class="vantagem">
+💪 Forte — +3 força
+</label>
+</div>
+
+<div class="option">
+<label>
+<input type="checkbox" value="medico" class="vantagem">
+🩹 Médico — +20 vida
+</label>
+</div>
+
+<div class="option">
+<label>
+<input type="checkbox" value="sortudo" class="vantagem">
+🍀 Sortudo — +3 sorte
+</label>
+</div>
+
+<h2>☠️ DESVANTAGENS</h2>
+
+<div class="option">
+<label>
+<input type="checkbox" value="lento" class="desvantagem">
+🐌 Lento — -2 velocidade
+</label>
+</div>
+
+<div class="option">
+<label>
+<input type="checkbox" value="fraco" class="desvantagem">
+💔 Fraco — -2 força
+</label>
+</div>
+
+<div class="option">
+<label>
+<input type="checkbox" value="doente" class="desvantagem">
+🤢 Doente — -20 vida
+</label>
+</div>
+
+<button id="salvar">
+💾 SALVAR PERSONAGEM
+</button>
+
+<button
+class="back"
+onclick="location.href='lobby.html'">
+← VOLTAR AO LOBBY
+</button>
+
+<div id="msg"></div>
+
+</div>
+
+<script>
+
+function atualizar(){
+
+let vida=100;
+let velocidade=10;
+let forca=10;
+let resistencia=10;
+let precisao=10;
+let sorte=10;
+
+document.querySelectorAll(
+".vantagem:checked"
+).forEach(x=>{
+
+if(x.value==="corredor") velocidade+=2;
+if(x.value==="forte") forca+=3;
+if(x.value==="medico") vida+=20;
+if(x.value==="sortudo") sorte+=3;
+
+});
+
+document.querySelectorAll(
+".desvantagem:checked"
+).forEach(x=>{
+
+if(x.value==="lento") velocidade-=2;
+if(x.value==="fraco") forca-=2;
+if(x.value==="doente") vida-=20;
+
+});
+
+document.getElementById("vida").textContent=vida;
+document.getElementById("velocidade").textContent=velocidade;
+document.getElementById("forca").textContent=forca;
+document.getElementById("resistencia").textContent=resistencia;
+document.getElementById("precisao").textContent=precisao;
+document.getElementById("sorte").textContent=sorte;
+
+}
+
+document.querySelectorAll(
+".vantagem,.desvantagem"
+).forEach(x=>{
+x.addEventListener("change",atualizar);
+});
+
+document.getElementById("salvar").onclick=function(){
+
+const nome=document.getElementById("nome").value.trim();
+
+if(!nome){
+
+document.getElementById("msg").textContent=
+"⚠️ Digite o nome do personagem.";
+
+return;
+
+}
+
+const personagem={
+nome:nome,
+classe:document.getElementById("classe").value,
+vida:Number(document.getElementById("vida").textContent),
+velocidade:Number(document.getElementById("velocidade").textContent),
+forca:Number(document.getElementById("forca").textContent),
+resistencia:Number(document.getElementById("resistencia").textContent),
+precisao:Number(document.getElementById("precisao").textContent),
+sorte:Number(document.getElementById("sorte").textContent),
+vantagens:[...document.querySelectorAll(".vantagem:checked")].map(x=>x.value),
+desvantagens:[...document.querySelectorAll(".desvantagem:checked")].map(x=>x.value)
+};
+
+localStorage.setItem(
+"rocha_personagem",
+JSON.stringify(personagem)
+);
+
+document.getElementById("msg").textContent=
+"✅ Personagem salvo!";
+
+};
+
+const salvo=JSON.parse(
+localStorage.getItem("rocha_personagem")||"null"
+);
+
+if(salvo){
+
+document.getElementById("nome").value=salvo.nome;
+document.getElementById("classe").value=salvo.classe;
+
+salvo.vantagens.forEach(v=>{
+const x=document.querySelector(
+`.vantagem[value="${v}"]`
+);
+if(x)x.checked=true;
+});
+
+salvo.desvantagens.forEach(v=>{
+const x=document.querySelector(
+`.desvantagem[value="${v}"]`
+);
+if(x)x.checked=true;
+});
+
+atualizar();
+
+}
+
+</script>
+
+</body>
+</html>

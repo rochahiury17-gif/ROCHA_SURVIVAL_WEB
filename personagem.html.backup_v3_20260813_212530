@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROCHA SURVIVAL — PERSONAGEM</title>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    background:
+        radial-gradient(circle,#26343b,#050607 78%);
+    color:white;
+    font-family:Arial,sans-serif;
+    padding:18px;
+}
+
+.box{
+    width:min(700px,96vw);
+    margin:auto;
+    background:rgba(12,15,16,.97);
+    border:1px solid #444;
+    border-radius:20px;
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+    letter-spacing:2px;
+}
+
+h2{
+    margin-top:25px;
+}
+
+input,
+select{
+    width:100%;
+    height:48px;
+    margin:7px 0 15px;
+    padding:0 12px;
+    border-radius:10px;
+    border:1px solid #555;
+    background:#080909;
+    color:white;
+    font-size:16px;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+}
+
+.stat{
+    background:#171a1c;
+    border:1px solid #333;
+    padding:12px;
+    border-radius:10px;
+}
+
+.characteristic{
+    margin-top:12px;
+    background:#171a1c;
+    border:1px solid #333;
+    border-radius:14px;
+    padding:14px;
+}
+
+.characteristic label{
+    display:block;
+    font-weight:bold;
+}
+
+.good{
+    margin-top:10px;
+    padding:10px;
+    border-radius:9px;
+    background:rgba(20,100,45,.25);
+    border:1px solid #28683b;
+}
+
+.bad{
+    margin-top:8px;
+    padding:10px;
+    border-radius:9px;
+    background:rgba(120,30,30,.25);
+    border:1px solid #713333;
+}
+
+.goodTitle{
+    color:#55d878;
+    font-weight:bold;
+}
+
+.badTitle{
+    color:#ff6969;
+    font-weight:bold;
+}
+
+button{
+    width:100%;
+    height:52px;
+    margin-top:18px;
+    border:0;
+    border-radius:12px;
+    background:#9b2525;
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+}
+
+button:active{
+    transform:scale(.97);
+}
+
+.back{
+    background:#202426;
+}
+
+#msg{
+    text-align:center;
+    margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>🧍 CRIAR PERSONAGEM</h1>
+
+<label>Nome do personagem</label>
+
+<input
+    id="nome"
+    maxlength="20"
+    placeholder="Nome do sobrevivente"
+>
+
+<label>Classe</label>
+
+<select id="classe">
+
+<option value="sobrevivente">
+Sobrevivente
+</option>
+
+<option value="soldado">
+Soldado
+</option>
+
+<option value="medico">
+Médico
+</option>
+
+<option value="batedor">
+Batedor
+</option>
+
+</select>
+
+<h2>📊 ATRIBUTOS BASE</h2>
+
+<div class="stats">
+
+<div class="stat">
+❤️ Vida
+<br>
+<b>100</b>
+</div>
+
+<div class="stat">
+⚡ Stamina
+<br>
+<b>100</b>
+</div>
+
+<div class="stat">
+💪 Força
+<br>
+<b>10</b>
+</div>
+
+<div class="stat">
+🏃 Velocidade
+<br>
+<b>10</b>
+</div>
+
+<div class="stat">
+🛡️ Resistência
+<br>
+<b>10</b>
+</div>
+
+<div class="stat">
+🎯 Precisão
+<br>
+<b>10</b>
+</div>
+
+</div>
+
+<h2>🧬 CARACTERÍSTICAS</h2>
+
+<div class="characteristic">
+
+<label>
+<input
+type="checkbox"
+class="caracteristica"
+value="brutamontes"
+>
+⚔️ BRUTAMONTES
+</label>
+
+<div class="good">
+<div class="goodTitle">
+🟢 BOM
+</div>
+
++20% de dano com armas brancas
+</div>
+
+<div class="bad">
+<div class="badTitle">
+🔴 RUIM — AUTOMÁTICO
+</div>
+
+−15% de stamina
+</div>
+
+</div>
+
+
+<div class="characteristic">
+
+<label>
+<input
+type="checkbox"
+class="caracteristica"
+value="corredor"
+>
+🏃 CORREDOR
+</label>
+
+<div class="good">
+<div class="goodTitle">
+🟢 BOM
+</div>
+
++20% velocidade de movimento
+</div>
+
+<div class="bad">
+<div class="badTitle">
+🔴 RUIM — AUTOMÁTICO
+</div>
+
+−15% força
+</div>
+
+</div>
+
+
+<div class="characteristic">
+
+<label>
+<input
+type="checkbox"
+class="caracteristica"
+value="atirador"
+>
+🎯 ATIRADOR
+</label>
+
+<div class="good">
+<div class="goodTitle">
+🟢 BOM
+</div>
+
++20% precisão com armas de fogo
+</div>
+
+<div class="bad">
+<div class="badTitle">
+🔴 RUIM — AUTOMÁTICO
+</div>
+
+−15% velocidade
+</div>
+
+</div>
+
+
+<div class="characteristic">
+
+<label>
+<input
+type="checkbox"
+class="caracteristica"
+value="resistente"
+>
+🛡️ RESISTENTE
+</label>
+
+<div class="good">
+<div class="goodTitle">
+🟢 BOM
+</div>
+
++20% resistência
+</div>
+
+<div class="bad">
+<div class="badTitle">
+🔴 RUIM — AUTOMÁTICO
+</div>
+
+−15% velocidade
+</div>
+
+</div>
+
+
+<div class="characteristic">
+
+<label>
+<input
+type="checkbox"
+class="caracteristica"
+value="medico"
+>
+🩹 MÉDICO
+</label>
+
+<div class="good">
+<div class="goodTitle">
+🟢 BOM
+</div>
+
++20% eficiência dos medicamentos
+</div>
+
+<div class="bad">
+<div class="badTitle">
+🔴 RUIM — AUTOMÁTICO
+</div>
+
+−15% dano
+</div>
+
+</div>
+
+
+<div class="characteristic">
+
+<label>
+<input
+type="checkbox"
+class="caracteristica"
+value="sortudo"
+>
+🍀 SORTUDO
+</label>
+
+<div class="good">
+<div class="goodTitle">
+🟢 BOM
+</div>
+
++20% chance de encontrar loot raro
+</div>
+
+<div class="bad">
+<div class="badTitle">
+🔴 RUIM — AUTOMÁTICO
+</div>
+
+−10% vida máxima
+</div>
+
+</div>
+
+
+<button id="salvar">
+💾 SALVAR PERSONAGEM
+</button>
+
+<button
+class="back"
+onclick="location.href='lobby.html'">
+
+← VOLTAR AO LOBBY
+
+</button>
+
+<div id="msg"></div>
+
+</div>
+
+<script>
+
+const caracteristicas = {
+
+brutamontes:{
+    nome:"Brutamontes",
+    bom:"+20% dano com armas brancas",
+    ruim:"-15% stamina"
+},
+
+corredor:{
+    nome:"Corredor",
+    bom:"+20% velocidade",
+    ruim:"-15% força"
+},
+
+atirador:{
+    nome:"Atirador",
+    bom:"+20% precisão com armas de fogo",
+    ruim:"-15% velocidade"
+},
+
+resistente:{
+    nome:"Resistente",
+    bom:"+20% resistência",
+    ruim:"-15% velocidade"
+},
+
+medico:{
+    nome:"Médico",
+    bom:"+20% eficiência dos medicamentos",
+    ruim:"-15% dano"
+},
+
+sortudo:{
+    nome:"Sortudo",
+    bom:"+20% chance de loot raro",
+    ruim:"-10% vida máxima"
+}
+
+};
+
+
+function salvarPersonagem(){
+
+const nome =
+document.getElementById("nome")
+.value
+.trim();
+
+if(!nome){
+
+document.getElementById("msg")
+.textContent=
+"⚠️ Digite o nome do personagem.";
+
+return;
+
+}
+
+
+const escolhidas =
+[
+...document.querySelectorAll(
+".caracteristica:checked"
+)
+];
+
+
+const lista =
+escolhidas.map(
+x=>caracteristicas[x.value]
+);
+
+
+const personagem={
+
+nome:nome,
+
+classe:
+document.getElementById("classe").value,
+
+vida:100,
+
+stamina:100,
+
+forca:10,
+
+velocidade:10,
+
+resistencia:10,
+
+precisao:10,
+
+caracteristicas:
+escolhidas.map(x=>x.value),
+
+efeitos:lista
+
+};
+
+
+localStorage.setItem(
+"rocha_personagem",
+JSON.stringify(personagem)
+);
+
+
+document.getElementById("msg")
+.textContent=
+"✅ PERSONAGEM SALVO";
+
+}
+
+
+document.getElementById(
+"salvar"
+).onclick=
+salvarPersonagem;
+
+
+const salvo =
+JSON.parse(
+localStorage.getItem(
+"rocha_personagem"
+)||"null"
+);
+
+
+if(salvo){
+
+document.getElementById(
+"nome"
+).value=
+salvo.nome;
+
+document.getElementById(
+"classe"
+).value=
+salvo.classe;
+
+(salvo.caracteristicas||[])
+.forEach(
+valor=>{
+
+const checkbox =
+document.querySelector(
+`.caracteristica[value="${valor}"]`
+);
+
+if(checkbox)
+checkbox.checked=true;
+
+});
+
+}
+
+</script>
+
+</body>
+</html>

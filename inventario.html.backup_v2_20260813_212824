@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROCHA SURVIVAL — INVENTÁRIO</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+min-height:100vh;
+background:radial-gradient(circle,#26343b,#050607 78%);
+color:white;
+font-family:Arial,sans-serif;
+padding:18px;
+}
+
+.box{
+width:min(600px,96vw);
+margin:auto;
+}
+
+h1{text-align:center}
+
+.info{
+background:#151819;
+border:1px solid #444;
+border-radius:14px;
+padding:14px;
+margin-bottom:15px;
+}
+
+.inventory{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:8px;
+}
+
+.slot{
+aspect-ratio:1;
+background:#171a1c;
+border:2px solid #333;
+border-radius:10px;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+font-size:28px;
+user-select:none;
+}
+
+.slot.selected{
+border-color:#e33;
+background:#302020;
+}
+
+.quantity{
+font-size:12px;
+color:#aaa;
+}
+
+#trash{
+margin-top:15px;
+height:70px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:#401919;
+border:2px dashed #b44;
+border-radius:14px;
+font-size:18px;
+}
+
+button{
+width:100%;
+height:52px;
+margin-top:15px;
+border:0;
+border-radius:12px;
+background:#202426;
+color:white;
+font-size:17px;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>🎒 INVENTÁRIO</h1>
+
+<div class="info">
+Peso: <b id="peso">0 / 30</b>
+<br>
+Toque em um item para selecionar.
+Depois toque em outro slot para mover.
+</div>
+
+<div
+id="inventory"
+class="inventory">
+</div>
+
+<div id="trash">
+🗑️ ARRASTE/SELECIONE PARA DESCARTAR
+</div>
+
+<button onclick="location.href='lobby.html'">
+← VOLTAR AO LOBBY
+</button>
+
+</div>
+
+<script>
+
+const itens=[
+{icone:"🔫",nome:"Pistola",qtd:1},
+{icone:"🩹",nome:"Kit médico",qtd:3},
+{icone:"🥫",nome:"Comida",qtd:5},
+{icone:"💧",nome:"Água",qtd:3},
+{icone:"🔪",nome:"Faca",qtd:1}
+];
+
+let inventario=
+JSON.parse(
+localStorage.getItem("rocha_inventario")
+||"null"
+);
+
+if(!inventario){
+
+inventario=Array(15).fill(null);
+
+itens.forEach((item,i)=>{
+inventario[i]=item;
+});
+
+salvar();
+
+}
+
+let selecionado=null;
+
+function salvar(){
+
+localStorage.setItem(
+"rocha_inventario",
+JSON.stringify(inventario)
+);
+
+}
+
+function render(){
+
+const container=
+document.getElementById("inventory");
+
+container.innerHTML="";
+
+inventario.forEach((item,index)=>{
+
+const slot=
+document.createElement("div");
+
+slot.className="slot";
+
+if(selecionado===index)
+slot.classList.add("selected");
+
+if(item){
+
+slot.innerHTML=
+item.icone+
+`<span class="quantity">${item.nome} x${item.qtd}</span>`;
+
+}
+
+slot.onclick=function(){
+
+if(selecionado===null){
+
+if(item)
+selecionado=index;
+
+}else{
+
+if(selecionado!==index){
+
+const temp=
+inventario[index];
+
+inventario[index]=
+inventario[selecionado];
+
+inventario[selecionado]=temp;
+
+}
+
+selecionado=null;
+
+salvar();
+render();
+
+}
+
+};
+
+container.appendChild(slot);
+
+});
+
+}
+
+document.getElementById(
+"trash"
+).onclick=function(){
+
+if(selecionado===null)
+return;
+
+if(
+confirm(
+"Descartar este item?"
+)
+){
+
+inventario[selecionado]=null;
+
+selecionado=null;
+
+salvar();
+render();
+
+}
+
+};
+
+render();
+
+</script>
+
+</body>
+</html>

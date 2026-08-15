@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width,initial-scale=1"
+>
+
+<title>ROCHA SURVIVAL — PERSONAGEM</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+
+margin:0;
+
+min-height:100vh;
+
+background:
+radial-gradient(
+circle at top,
+#263d45,
+#080a0b 65%
+);
+
+color:white;
+
+font-family:Arial,sans-serif;
+
+padding:15px;
+
+}
+
+.container{
+
+width:min(850px,96vw);
+
+margin:auto;
+
+}
+
+.top{
+
+display:flex;
+
+align-items:center;
+
+justify-content:space-between;
+
+margin-bottom:15px;
+
+}
+
+.back{
+
+background:#181c1e;
+
+border:1px solid #444;
+
+border-radius:10px;
+
+padding:10px 14px;
+
+color:white;
+
+}
+
+.title{
+
+font-size:24px;
+
+font-weight:900;
+
+letter-spacing:2px;
+
+}
+
+.card{
+
+background:
+linear-gradient(
+145deg,
+rgba(25,29,31,.98),
+rgba(10,12,13,.98)
+);
+
+border:1px solid #3b4144;
+
+border-radius:18px;
+
+padding:17px;
+
+margin-bottom:14px;
+
+box-shadow:
+0 12px 35px rgba(0,0,0,.35);
+
+}
+
+.cardTitle{
+
+font-size:18px;
+
+font-weight:bold;
+
+margin-bottom:13px;
+
+}
+
+.grid2{
+
+display:grid;
+
+grid-template-columns:
+1fr 1fr;
+
+gap:10px;
+
+}
+
+label{
+
+font-size:13px;
+
+opacity:.75;
+
+display:block;
+
+margin-bottom:5px;
+
+}
+
+input,
+select,
+textarea{
+
+width:100%;
+
+background:#080a0b;
+
+color:white;
+
+border:1px solid #444;
+
+border-radius:10px;
+
+padding:12px;
+
+font-size:15px;
+
+}
+
+textarea{
+
+height:90px;
+
+resize:none;
+
+}
+
+.stats{
+
+display:grid;
+
+grid-template-columns:
+repeat(3,1fr);
+
+gap:8px;
+
+}
+
+.stat{
+
+background:#14181a;
+
+border:1px solid #303537;
+
+border-radius:12px;
+
+padding:12px;
+
+}
+
+.statName{
+
+font-size:12px;
+
+opacity:.7;
+
+}
+
+.statValue{
+
+font-size:22px;
+
+font-weight:bold;
+
+margin-top:4px;
+
+}
+
+.trait{
+
+background:#111516;
+
+border:1px solid #34393b;
+
+border-radius:14px;
+
+padding:13px;
+
+margin-bottom:9px;
+
+}
+
+.traitHead{
+
+display:flex;
+
+align-items:center;
+
+gap:10px;
+
+}
+
+.trait input{
+
+width:auto;
+
+}
+
+.traitName{
+
+font-weight:bold;
+
+font-size:16px;
+
+}
+
+.good{
+
+margin-top:9px;
+
+padding:9px;
+
+border-radius:8px;
+
+background:
+rgba(20,100,50,.18);
+
+border:1px solid #28643a;
+
+color:#65df85;
+
+}
+
+.bad{
+
+margin-top:6px;
+
+padding:9px;
+
+border-radius:8px;
+
+background:
+rgba(120,30,30,.18);
+
+border:1px solid #713434;
+
+color:#ff7272;
+
+}
+
+.traitsGrid{
+
+display:grid;
+
+grid-template-columns:
+1fr 1fr;
+
+gap:10px;
+
+}
+
+.create{
+
+width:100%;
+
+height:58px;
+
+border:0;
+
+border-radius:14px;
+
+background:
+linear-gradient(
+135deg,
+#b52b2b,
+#721818
+);
+
+color:white;
+
+font-size:18px;
+
+font-weight:900;
+
+}
+
+#msg{
+
+text-align:center;
+
+padding:12px;
+
+min-height:20px;
+
+}
+
+@media(max-width:650px){
+
+.grid2,
+.traitsGrid{
+
+grid-template-columns:1fr;
+
+}
+
+.stats{
+
+grid-template-columns:
+1fr 1fr;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="top">
+
+<button
+class="back"
+onclick="location.href='lobby.html'">
+
+← LOBBY
+
+</button>
+
+<div class="title">
+PERSONAGEM
+</div>
+
+</div>
+
+
+<!-- IDENTIDADE -->
+
+<div class="card">
+
+<div class="cardTitle">
+🧬 IDENTIDADE
+</div>
+
+<div class="grid2">
+
+<div>
+
+<label>Nome</label>
+
+<input
+id="nome"
+maxlength="20"
+placeholder="Nome do sobrevivente"
+>
+
+</div>
+
+<div>
+
+<label>Sexo</label>
+
+<select id="sexo">
+
+<option>Masculino</option>
+
+<option>Feminino</option>
+
+<option>Outro</option>
+
+</select>
+
+</div>
+
+<div>
+
+<label>Idade</label>
+
+<input
+id="idade"
+type="number"
+min="16"
+max="90"
+value="25"
+>
+
+</div>
+
+<div>
+
+<label>Origem</label>
+
+<select id="origem">
+
+<option value="civil">
+Civil
+</option>
+
+<option value="militar">
+Militar
+</option>
+
+<option value="medico">
+Profissional da saúde
+</option>
+
+<option value="policial">
+Policial
+</option>
+
+<option value="mecanico">
+Mecânico
+</option>
+
+<option value="cacador">
+Caçador
+</option>
+
+<option value="agricultor">
+Agricultor
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+<label style="margin-top:12px">
+História do personagem
+</label>
+
+<textarea
+id="historia"
+placeholder="Conte brevemente quem era o personagem antes do apocalipse..."
+></textarea>
+
+</div>
+
+
+<!-- CLASSE -->
+
+<div class="card">
+
+<div class="cardTitle">
+🎭 PERFIL
+</div>
+
+<label>Perfil de sobrevivência</label>
+
+<select id="classe">
+
+<option value="sobrevivente">
+Sobrevivente
+</option>
+
+<option value="combatente">
+Combatente
+</option>
+
+<option value="explorador">
+Explorador
+</option>
+
+<option value="medico">
+Médico
+</option>
+
+<option value="engenheiro">
+Engenheiro
+</option>
+
+<option value="cacador">
+Caçador
+</option>
+
+</select>
+
+</div>
+
+
+<!-- ATRIBUTOS -->
+
+<div class="card">
+
+<div class="cardTitle">
+📊 ATRIBUTOS
+</div>
+
+<div class="stats">
+
+<div class="stat">
+
+<div class="statName">
+❤️ VIDA
+</div>
+
+<div class="statValue">
+100
+</div>
+
+</div>
+
+<div class="stat">
+
+<div class="statName">
+⚡ STAMINA
+</div>
+
+<div class="statValue">
+100
+</div>
+
+</div>
+
+<div class="stat">
+
+<div class="statName">
+💪 FORÇA
+</div>
+
+<div class="statValue">
+10
+</div>
+
+</div>
+
+<div class="stat">
+
+<div class="statName">
+🏃 AGILIDADE
+</div>
+
+<div class="statValue">
+10
+</div>
+
+</div>
+
+<div class="stat">
+
+<div class="statName">
+🛡️ RESISTÊNCIA
+</div>
+
+<div class="statValue">
+10
+</div>
+
+</div>
+
+<div class="stat">
+
+<div class="statName">
+🎯 PRECISÃO
+</div>
+
+<div class="statValue">
+10
+</div>
+
+</div>
+
+<div class="stat">
+
+<div class="statName">
+👁️ PERCEPÇÃO
+</div>
+
+<div class="statValue">
+10
+</div>
+
+</div>
+
+<div class="stat">
+
+<div class="statName">
+🧠 INTELIGÊNCIA
+</div>
+
+<div class="statValue">
+10
+</div>
+
+</div>
+
+<div class="stat">
+
+<div class="statName">
+🍀 SORTE
+</div>
+
+<div class="statValue">
+10
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- CARACTERÍSTICAS -->
+
+<div class="card">
+
+<div class="cardTitle">
+🧬 CARACTERÍSTICAS
+</div>
+
+<p style="opacity:.65">
+Escolha características. Toda vantagem possui automaticamente uma desvantagem.
+</p>
+
+<div class="traitsGrid">
+
+
+<div class="trait">
+
+<label class="traitHead">
+
+<input
+type="checkbox"
+class="traitCheck"
+value="brutamontes"
+>
+
+<span class="traitName">
+⚔️ BRUTAMONTES
+</span>
+
+</label>
+
+<div class="good">
+🟢 +20% dano com armas brancas
+</div>
+
+<div class="bad">
+🔴 −15% stamina
+</div>
+
+</div>
+
+
+<div class="trait">
+
+<label class="traitHead">
+
+<input
+type="checkbox"
+class="traitCheck"
+value="corredor"
+>
+
+<span class="traitName">
+🏃 CORREDOR
+</span>
+
+</label>
+
+<div class="good">
+🟢 +20% velocidade
+</div>
+
+<div class="bad">
+🔴 −15% força
+</div>
+
+</div>
+
+
+<div class="trait">
+
+<label class="traitHead">
+
+<input
+type="checkbox"
+class="traitCheck"
+value="atirador"
+>
+
+<span class="traitName">
+🎯 ATIRADOR
+</span>
+
+</label>
+
+<div class="good">
+🟢 +20% precisão com armas
+</div>
+
+<div class="bad">
+🔴 −15% velocidade
+</div>
+
+</div>
+
+
+<div class="trait">
+
+<label class="traitHead">
+
+<input
+type="checkbox"
+class="traitCheck"
+value="resistente"
+>
+
+<span class="traitName">
+🛡️ RESISTENTE
+</span>
+
+</label>
+
+<div class="good">
+🟢 +20% resistência
+</div>
+
+<div class="bad">
+🔴 −15% agilidade
+</div>
+
+</div>
+
+
+<div class="trait">
+
+<label class="traitHead">
+
+<input
+type="checkbox"
+class="traitCheck"
+value="medico"
+>
+
+<span class="traitName">
+🩹 MÉDICO
+</span>
+
+</label>
+
+<div class="good">
+🟢 +20% eficiência de cura
+</div>
+
+<div class="bad">
+🔴 −15% dano
+</div>
+
+</div>
+
+
+<div class="trait">
+
+<label class="traitHead">
+
+<input
+type="checkbox"
+class="traitCheck"
+value="sortudo"
+>
+
+<span class="traitName">
+🍀 SORTUDO
+</span>
+
+</label>
+
+<div class="good">
+🟢 +20% chance de loot raro
+</div>
+
+<div class="bad">
+🔴 −10% vida máxima
+</div>
+
+</div>
+
+
+<div class="trait">
+
+<label class="traitHead">
+
+<input
+type="checkbox"
+class="traitCheck"
+value="observador"
+>
+
+<span class="traitName">
+👁️ OBSERVADOR
+</span>
+
+</label>
+
+<div class="good">
+🟢 +20% percepção
+</div>
+
+<div class="bad">
+🔴 −10% stamina
+</div>
+
+</div>
+
+
+<div class="trait">
+
+<label class="traitHead">
+
+<input
+type="checkbox"
+class="traitCheck"
+value="inteligente"
+>
+
+<span class="traitName">
+🧠 INTELIGENTE
+</span>
+
+</label>
+
+<div class="good">
+🟢 +20% inteligência
+</div>
+
+<div class="bad">
+🔴 −10% força
+</div>
+
+</div>
+
+
+<div class="trait">
+
+<label class="traitHead">
+
+<input
+type="checkbox"
+class="traitCheck"
+value="furtivo"
+>
+
+<span class="traitName">
+🥷 FURTIVO
+</span>
+
+</label>
+
+<div class="good">
+🟢 −25% ruído ao se mover
+</div>
+
+<div class="bad">
+🔴 −15% dano corpo a corpo
+</div>
+
+</div>
+
+
+<div class="trait">
+
+<label class="traitHead">
+
+<input
+type="checkbox"
+class="traitCheck"
+value="resiliente"
+>
+
+<span class="traitName">
+🧱 RESILIENTE
+</span>
+
+</label>
+
+<div class="good">
+🟢 +20% recuperação de stamina
+</div>
+
+<div class="bad">
+🔴 −10% velocidade
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<button
+class="create"
+id="salvar">
+
+💾 CRIAR PERSONAGEM
+
+</button>
+
+<div id="msg"></div>
+
+</div>
+
+
+<script>
+
+const checks =
+document.querySelectorAll(
+".traitCheck"
+);
+
+const maxCaracteristicas=4;
+
+
+// Limita quantidade
+checks.forEach(
+checkbox=>{
+
+checkbox.addEventListener(
+"change",
+()=>{
+
+const selecionadas =
+document.querySelectorAll(
+".traitCheck:checked"
+);
+
+if(
+selecionadas.length >
+maxCaracteristicas
+){
+
+checkbox.checked=false;
+
+alert(
+"Você pode escolher no máximo 4 características."
+);
+
+}
+
+}
+);
+
+});
+
+
+document.getElementById(
+"salvar"
+).onclick=function(){
+
+const nome=
+document.getElementById(
+"nome"
+).value.trim();
+
+if(!nome){
+
+document.getElementById(
+"msg"
+).textContent=
+"⚠️ Digite o nome.";
+
+return;
+
+}
+
+
+const personagem={
+
+nome,
+
+sexo:
+document.getElementById(
+"sexo"
+).value,
+
+idade:
+Number(
+document.getElementById(
+"idade"
+).value
+),
+
+origem:
+document.getElementById(
+"origem"
+).value,
+
+historia:
+document.getElementById(
+"historia"
+).value,
+
+classe:
+document.getElementById(
+"classe"
+).value,
+
+atributos:{
+
+vida:100,
+
+stamina:100,
+
+forca:10,
+
+agilidade:10,
+
+resistencia:10,
+
+precisao:10,
+
+percepcao:10,
+
+inteligencia:10,
+
+sorte:10
+
+},
+
+caracteristicas:
+
+[...
+document.querySelectorAll(
+".traitCheck:checked"
+)]
+
+.map(
+x=>x.value
+)
+
+};
+
+
+localStorage.setItem(
+"rocha_personagem",
+JSON.stringify(
+personagem
+)
+);
+
+
+document.getElementById(
+"msg"
+).textContent=
+"✅ PERSONAGEM CRIADO COM SUCESSO";
+
+
+setTimeout(
+()=>{
+location.href="lobby.html";
+},
+900
+);
+
+};
+
+
+// CARREGAR
+const salvo=
+JSON.parse(
+localStorage.getItem(
+"rocha_personagem"
+)||"null"
+);
+
+if(salvo){
+
+document.getElementById(
+"nome"
+).value=
+salvo.nome||"";
+
+document.getElementById(
+"sexo"
+).value=
+salvo.sexo||"Masculino";
+
+document.getElementById(
+"idade"
+).value=
+salvo.idade||25;
+
+document.getElementById(
+"origem"
+).value=
+salvo.origem||"civil";
+
+document.getElementById(
+"historia"
+).value=
+salvo.historia||"";
+
+document.getElementById(
+"classe"
+).value=
+salvo.classe||"sobrevivente";
+
+
+(salvo.caracteristicas||[])
+.forEach(
+valor=>{
+
+const c=
+document.querySelector(
+`.traitCheck[value="${valor}"]`
+);
+
+if(c)
+c.checked=true;
+
+});
+
+}
+
+</script>
+
+</body>
+</html>

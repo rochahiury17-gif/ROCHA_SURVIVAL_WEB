@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"
+>
+
+<title>ROCHA SURVIVAL — INVENTÁRIO</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent;
+}
+
+body{
+
+margin:0;
+
+min-height:100vh;
+
+background:
+radial-gradient(
+circle at top,
+#26363d,
+#070909 70%
+);
+
+color:#fff;
+
+font-family:Arial,sans-serif;
+
+padding:8px;
+
+touch-action:manipulation;
+
+}
+
+.container{
+
+width:min(850px,100%);
+
+margin:auto;
+
+}
+
+.top{
+
+display:flex;
+
+align-items:center;
+
+justify-content:space-between;
+
+margin-bottom:7px;
+
+}
+
+.title{
+
+font-size:19px;
+
+font-weight:900;
+
+letter-spacing:2px;
+
+}
+
+.back{
+
+background:#191d1f;
+
+border:1px solid #444;
+
+color:#fff;
+
+padding:10px 14px;
+
+border-radius:10px;
+
+}
+
+.card{
+
+background:
+rgba(13,16,17,.96);
+
+border:1px solid #343a3d;
+
+border-radius:17px;
+
+padding:9px;
+
+margin-bottom:7px;
+
+}
+
+.tabs{
+
+display:flex;
+
+gap:4px;
+
+overflow-x:auto;
+
+padding-bottom:3px;
+
+}
+
+.tab{
+
+white-space:nowrap;
+
+background:#171b1d;
+
+border:1px solid #363b3d;
+
+color:white;
+
+padding:7px 10px;
+
+border-radius:9px;
+
+}
+
+.tab.active{
+
+background:#762121;
+
+border-color:#a33;
+
+}
+
+.weight{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-bottom:6px;
+
+}
+
+.weightText{
+
+font-weight:bold;
+
+}
+
+.weightBar{
+
+height:8px;
+
+background:#222;
+
+border-radius:10px;
+
+overflow:hidden;
+
+margin-top:4px;
+
+}
+
+.weightFill{
+
+height:100%;
+
+width:32%;
+
+background:#b53636;
+
+}
+
+.grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(5,1fr);
+
+gap:4px;
+
+}
+
+.slot{
+
+aspect-ratio:1;
+
+background:
+linear-gradient(
+145deg,
+#191e20,
+#0c0f10
+);
+
+border:1px solid #353b3d;
+
+border-radius:11px;
+
+position:relative;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+font-size:21px;
+
+user-select:none;
+
+touch-action:none;
+
+}
+
+.slot.selected{
+
+border:2px solid #d7a53b;
+
+box-shadow:
+0 0 12px rgba(215,165,59,.3);
+
+}
+
+.slot.dragging{
+
+opacity:.35;
+
+}
+
+.quantity{
+
+position:absolute;
+
+right:5px;
+
+bottom:4px;
+
+font-size:9px;
+
+background:#000;
+
+padding:2px 5px;
+
+border-radius:5px;
+
+}
+
+.itemName{
+
+position:absolute;
+
+left:4px;
+
+top:4px;
+
+font-size:6px;
+
+opacity:.55;
+
+}
+
+.trash{
+
+height:52px;
+
+margin-top:7px;
+
+border:2px dashed #6c3030;
+
+border-radius:13px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+color:#ff7272;
+
+font-weight:bold;
+
+}
+
+.trash.active{
+
+background:#531b1b;
+
+border-color:#ff5555;
+
+}
+
+.details{
+
+display:none;
+
+}
+
+.details.show{
+
+display:block;
+
+}
+
+.detailTitle{
+
+font-size:20px;
+
+font-weight:bold;
+
+margin-bottom:8px;
+
+}
+
+.detailText{
+
+opacity:.75;
+
+line-height:1.5;
+
+}
+
+.actions{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:8px;
+
+margin-top:12px;
+
+}
+
+.action{
+
+height:40px;
+
+border:0;
+
+border-radius:10px;
+
+color:#fff;
+
+font-weight:bold;
+
+background:#263136;
+
+}
+
+.action.use{
+
+background:#28713d;
+
+}
+
+.action.equip{
+
+background:#7b541e;
+
+}
+
+.action.delete{
+
+background:#742525;
+
+}
+
+.empty{
+
+opacity:.35;
+
+}
+
+.notice{
+
+text-align:center;
+
+min-height:22px;
+
+margin-top:8px;
+
+font-size:13px;
+
+}
+
+@media(max-width:500px){
+
+.grid{
+
+grid-template-columns:
+repeat(5,1fr);
+
+gap:4px;
+
+}
+
+.slot{
+
+font-size:19px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+
+<div class="top">
+
+<button
+class="back"
+onclick="location.href='lobby.html'">
+
+← LOBBY
+
+</button>
+
+<div class="title">
+🎒 INVENTÁRIO
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="tabs">
+
+<button class="tab active" data-cat="todos">
+TODOS
+</button>
+
+<button class="tab" data-cat="armas">
+⚔️ ARMAS
+</button>
+
+<button class="tab" data-cat="cura">
+🩹 CURA
+</button>
+
+<button class="tab" data-cat="comida">
+🍖 COMIDA
+</button>
+
+<button class="tab" data-cat="recursos">
+🔧 RECURSOS
+</button>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="weight">
+
+<div>
+
+<div class="weightText">
+⚖️ PESO
+</div>
+
+<div id="weightText">
+0 / 40 kg
+</div>
+
+</div>
+
+<div>
+🎒 40 SLOTS
+</div>
+
+</div>
+
+<div class="weightBar">
+
+<div
+class="weightFill"
+id="weightFill"
+></div>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div
+class="grid"
+id="inventory"
+></div>
+
+<div
+class="trash"
+id="trash"
+>
+🗑️ ARRASTE AQUI PARA DESCARTAR
+</div>
+
+<div
+class="notice"
+id="notice"
+></div>
+
+</div>
+
+
+<div
+class="card details"
+id="details"
+>
+
+<div
+class="detailTitle"
+id="detailTitle"
+></div>
+
+<div
+class="detailText"
+id="detailText"
+></div>
+
+<div class="actions">
+
+<button
+class="action use"
+id="useBtn"
+>
+USAR
+</button>
+
+<button
+class="action equip"
+id="equipBtn"
+>
+EQUIPAR
+</button>
+
+<button
+class="action delete"
+id="deleteBtn"
+>
+DESCARTAR
+</button>
+
+</div>
+
+</div>
+
+
+</div>
+
+
+<script>
+
+
+const TOTAL_SLOTS = 40;
+
+
+const ITEMS = [
+
+{
+id:"faca",
+name:"Faca de combate",
+icon:"🔪",
+category:"armas",
+weight:1.2,
+type:"weapon",
+damage:25,
+description:"Uma faca simples, porém eficiente contra inimigos próximos."
+},
+
+{
+id:"pistola",
+name:"Pistola 9mm",
+icon:"🔫",
+category:"armas",
+weight:2.4,
+type:"weapon",
+damage:35,
+description:"Arma de fogo compacta."
+},
+
+{
+id:"municao",
+name:"Munição 9mm",
+icon:"🔴",
+category:"recursos",
+weight:.1,
+type:"ammo",
+description:"Munição para pistolas."
+},
+
+{
+id:"bandagem",
+name:"Bandagem",
+icon:"🩹",
+category:"cura",
+weight:.2,
+type:"heal",
+heal:20,
+description:"Recupera 20 pontos de vida."
+},
+
+{
+id:"kitmedico",
+name:"Kit médico",
+icon:"🧰",
+category:"cura",
+weight:1,
+type:"heal",
+heal:60,
+description:"Recupera grande quantidade de vida."
+},
+
+{
+id:"agua",
+name:"Água",
+icon:"💧",
+category:"comida",
+weight:.5,
+type:"food",
+description:"Mantém o sobrevivente hidratado."
+},
+
+{
+id:"comida",
+name:"Comida enlatada",
+icon:"🥫",
+category:"comida",
+weight:.6,
+type:"food",
+description:"Alimento de longa duração."
+},
+
+{
+id:"sucata",
+name:"Sucata",
+icon:"🔩",
+category:"recursos",
+weight:1,
+type:"resource",
+description:"Pode ser utilizada para fabricação."
+},
+
+{
+id:"madeira",
+name:"Madeira",
+icon:"🪵",
+category:"recursos",
+weight:2,
+type:"resource",
+description:"Material básico de construção."
+}
+
+];
+
+
+let inventory =
+JSON.parse(
+localStorage.getItem(
+"rocha_inventario"
+)||"null"
+);
+
+
+if(
+!Array.isArray(inventory) ||
+inventory.length !== TOTAL_SLOTS
+){
+
+inventory =
+Array(TOTAL_SLOTS)
+.fill(null);
+
+}
+
+
+// GARANTE ITENS INICIAIS
+// somente se o inventário estiver completamente vazio
+
+if(
+inventory.every(
+slot => slot === null
+)
+){
+
+inventory[0]={
+id:"faca",
+quantity:1
+};
+
+inventory[1]={
+id:"bandagem",
+quantity:3
+};
+
+inventory[2]={
+id:"agua",
+quantity:2
+};
+
+inventory[3]={
+id:"comida",
+quantity:2
+};
+
+inventory[4]={
+id:"sucata",
+quantity:5
+};
+
+localStorage.setItem(
+"rocha_inventario",
+JSON.stringify(inventory)
+);
+
+}
+
+
+function save(){
+
+localStorage.setItem(
+"rocha_inventario",
+JSON.stringify(inventory)
+);
+
+}
+
+
+const grid =
+document.getElementById(
+"inventory"
+);
+
+
+const details =
+document.getElementById(
+"details"
+);
+
+
+let selectedSlot=-1;
+
+let currentCategory="todos";
+
+let draggedSlot=-1;
+
+
+function getItem(id){
+
+return ITEMS.find(
+item=>item.id===id
+);
+
+}
+
+
+function render(){
+
+grid.innerHTML="";
+
+
+for(
+let i=0;
+i<TOTAL_SLOTS;
+i++
+){
+
+const slot =
+document.createElement(
+"div"
+);
+
+slot.className="slot";
+
+slot.dataset.slot=i;
+
+
+const entry =
+inventory[i];
+
+
+if(!entry){
+
+slot.classList.add(
+"empty"
+);
+
+}else{
+
+const item =
+getItem(entry.id);
+
+
+if(
+currentCategory!=="todos" &&
+item.category!==currentCategory
+){
+
+slot.style.display="none";
+
+}else{
+
+slot.innerHTML=`
+
+<span>
+${item.icon}
+</span>
+
+<span class="itemName">
+${item.name}
+</span>
+
+${
+entry.quantity>1
+?
+`<span class="quantity">
+${entry.quantity}
+</span>`
+:
+""
+}
+
+`;
+
+}
+
+}
+
+
+if(i===selectedSlot){
+
+slot.classList.add(
+"selected"
+);
+
+}
+
+
+setupTouch(slot,i);
+
+grid.appendChild(slot);
+
+}
+
+
+updateWeight();
+
+}
+
+
+function setupTouch(slot,index){
+
+let startX=0;
+
+let startY=0;
+
+let moved=false;
+
+
+slot.addEventListener(
+"pointerdown",
+event=>{
+
+if(!inventory[index])
+return;
+
+
+draggedSlot=index;
+
+startX=event.clientX;
+
+startY=event.clientY;
+
+moved=false;
+
+slot.setPointerCapture(
+event.pointerId
+);
+
+}
+);
+
+
+slot.addEventListener(
+"pointermove",
+event=>{
+
+if(draggedSlot!==index)
+return;
+
+
+const dx=
+event.clientX-startX;
+
+const dy=
+event.clientY-startY;
+
+
+if(
+Math.abs(dx)>8 ||
+Math.abs(dy)>8
+){
+
+moved=true;
+
+slot.classList.add(
+"dragging"
+);
+
+
+const trash=
+document.getElementById(
+"trash"
+);
+
+
+const rect=
+trash.getBoundingClientRect();
+
+
+if(
+event.clientX>=rect.left &&
+event.clientX<=rect.right &&
+event.clientY>=rect.top &&
+event.clientY<=rect.bottom
+){
+
+trash.classList.add(
+"active"
+);
+
+}else{
+
+trash.classList.remove(
+"active"
+);
+
+}
+
+}
+
+}
+);
+
+
+slot.addEventListener(
+"pointerup",
+event=>{
+
+if(draggedSlot!==index)
+return;
+
+
+slot.classList.remove(
+"dragging"
+);
+
+
+const trash=
+document.getElementById(
+"trash"
+);
+
+
+trash.classList.remove(
+"active"
+);
+
+
+const rect=
+trash.getBoundingClientRect();
+
+
+if(
+moved &&
+event.clientX>=rect.left &&
+event.clientX<=rect.right &&
+event.clientY>=rect.top &&
+event.clientY<=rect.bottom
+){
+
+deleteItem(index);
+
+draggedSlot=-1;
+
+return;
+
+}
+
+
+if(!moved){
+
+selectItem(index);
+
+}else{
+
+const target =
+document.elementFromPoint(
+event.clientX,
+event.clientY
+);
+
+
+const targetSlot =
+target ?
+target.closest(".slot")
+:null;
+
+
+if(targetSlot){
+
+const targetIndex=
+Number(
+targetSlot.dataset.slot
+);
+
+moveItem(
+index,
+targetIndex
+);
+
+}
+
+}
+
+
+draggedSlot=-1;
+
+}
+);
+
+
+slot.addEventListener(
+"pointercancel",
+()=>{
+
+draggedSlot=-1;
+
+slot.classList.remove(
+"dragging"
+);
+
+}
+);
+
+}
+
+
+function selectItem(index){
+
+if(!inventory[index])
+return;
+
+
+selectedSlot=index;
+
+
+const entry=
+inventory[index];
+
+const item=
+getItem(entry.id);
+
+
+details.classList.add(
+"show"
+);
+
+
+document.getElementById(
+"detailTitle"
+).textContent=
+`${item.icon} ${item.name}`;
+
+
+document.getElementById(
+"detailText"
+).innerHTML=
+`
+${item.description}
+<br><br>
+Quantidade: <b>${entry.quantity}</b>
+<br>
+Peso: <b>${item.weight} kg</b>
+`;
+
+
+render();
+
+}
+
+
+function moveItem(from,to){
+
+if(from===to)
+return;
+
+
+if(!inventory[from])
+return;
+
+
+const source=
+inventory[from];
+
+const target=
+inventory[to];
+
+
+if(
+target &&
+target.id===source.id
+){
+
+target.quantity +=
+source.quantity;
+
+inventory[from]=null;
+
+}else{
+
+inventory[to]=source;
+
+inventory[from]=target;
+
+}
+
+
+save();
+
+selectedSlot=to;
+
+render();
+
+notice(
+"🔄 ITEM MOVIMENTADO"
+);
+
+}
+
+
+function deleteItem(index){
+
+if(!inventory[index])
+return;
+
+
+const item=
+getItem(
+inventory[index].id
+);
+
+
+inventory[index]=null;
+
+save();
+
+selectedSlot=-1;
+
+details.classList.remove(
+"show"
+);
+
+render();
+
+notice(
+`🗑️ ${item.name} descartado`
+);
+
+}
+
+
+document.getElementById(
+"deleteBtn"
+).onclick=()=>{
+
+if(selectedSlot>=0){
+
+deleteItem(
+selectedSlot
+);
+
+}
+
+};
+
+
+document.getElementById(
+"useBtn"
+).onclick=()=>{
+
+if(selectedSlot<0)
+return;
+
+
+const entry=
+inventory[selectedSlot];
+
+const item=
+getItem(entry.id);
+
+
+if(
+item.type!=="heal"
+){
+
+notice(
+"⚠️ Este item não pode ser usado agora."
+);
+
+return;
+
+}
+
+
+entry.quantity--;
+
+
+if(entry.quantity<=0){
+
+inventory[selectedSlot]=null;
+
+details.classList.remove(
+"show"
+);
+
+}
+
+
+save();
+
+render();
+
+notice(
+`🩹 ${item.name} utilizado`
+);
+
+};
+
+
+document.getElementById(
+"equipBtn"
+).onclick=()=>{
+
+if(selectedSlot<0)
+return;
+
+
+const entry=
+inventory[selectedSlot];
+
+const item=
+getItem(entry.id);
+
+
+if(
+item.type!=="weapon"
+){
+
+notice(
+"⚠️ Este item não é uma arma."
+);
+
+return;
+
+}
+
+
+localStorage.setItem(
+"rocha_arma_equipada",
+JSON.stringify(item)
+);
+
+
+notice(
+`⚔️ ${item.name} equipado`
+);
+
+};
+
+
+document.getElementById(
+"trash"
+).addEventListener(
+"pointerup",
+()=>{
+
+if(
+draggedSlot>=0
+){
+
+deleteItem(
+draggedSlot
+);
+
+draggedSlot=-1;
+
+}
+
+}
+);
+
+
+document.querySelectorAll(
+".tab"
+).forEach(
+tab=>{
+
+tab.onclick=()=>{
+
+document.querySelectorAll(
+".tab"
+).forEach(
+x=>x.classList.remove(
+"active"
+)
+);
+
+tab.classList.add(
+"active"
+);
+
+currentCategory=
+tab.dataset.cat;
+
+render();
+
+};
+
+}
+);
+
+
+function updateWeight(){
+
+let weight=0;
+
+
+inventory.forEach(
+entry=>{
+
+if(!entry)
+return;
+
+
+const item=
+getItem(entry.id);
+
+
+weight +=
+item.weight *
+entry.quantity;
+
+}
+);
+
+
+const percentage=
+Math.min(
+100,
+(weight/40)*100
+);
+
+
+document.getElementById(
+"weightText"
+).textContent=
+`${weight.toFixed(1)} / 40 kg`;
+
+
+document.getElementById(
+"weightFill"
+).style.width=
+percentage+"%";
+
+}
+
+
+function notice(text){
+
+const el=
+document.getElementById(
+"notice"
+);
+
+el.textContent=text;
+
+clearTimeout(
+window.noticeTimer
+);
+
+window.noticeTimer=
+setTimeout(
+()=>{
+el.textContent="";
+},
+1800
+);
+
+}
+
+
+render();
+
+</script>
+
+</body>
+</html>

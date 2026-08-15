@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width,initial-scale=1,maximum-scale=1"
+>
+
+<title>ROCHA SURVIVAL — Inventário</title>
+
+<link
+rel="stylesheet"
+href="css/inventario.css"
+>
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <div class="topo">
+
+        <button
+        class="voltar"
+        onclick="location.href='lobby.html'"
+        >
+            ← LOBBY
+        </button>
+
+        <div class="titulo">
+            🎒 INVENTÁRIO
+        </div>
+
+    </div>
+
+
+    <!-- CATEGORIAS MANTIDAS -->
+
+    <div class="categorias">
+
+        <button class="categoria ativa">
+            TODOS
+        </button>
+
+        <button class="categoria">
+            ⚔️ ARMAS
+        </button>
+
+        <button class="categoria">
+            🩹 CURA
+        </button>
+
+        <button class="categoria">
+            🍖 COMIDA
+        </button>
+
+        <button class="categoria">
+            🔧 RECURSOS
+        </button>
+
+    </div>
+
+
+    <div class="painelPersonagem">
+
+        <div class="acoesTopo">
+
+            <div class="mochilaInfo">
+
+                🎒 <span id="mochilaNome">
+                Sem Mochila
+                </span>
+
+                —
+                <span id="mochilaCapacidade">
+                10 SLOTS
+                </span>
+
+            </div>
+
+            <button
+            class="lixeira"
+            id="lixeira"
+            title="Lixeira"
+            >
+                🗑️
+            </button>
+
+        </div>
+
+
+        <div class="cabecalhoPersonagem">
+
+            <div
+            class="avatar"
+            id="avatar"
+            >
+                👤
+            </div>
+
+
+            <div>
+
+                <div
+                class="nome"
+                id="nomePersonagem"
+                >
+                    SOBREVIVENTE
+                </div>
+
+                <div
+                class="sub"
+                id="diasVivo"
+                >
+                    ☠️ 1º DIA VIVO
+                </div>
+
+
+                <div class="barra">
+
+                    <div
+                    class="barraHP"
+                    id="barraHP"
+                    ></div>
+
+                </div>
+
+
+                <div class="status">
+
+                    <span>
+                        ❤️ HP:
+                        <b id="hpTexto">
+                        100/100
+                        </b>
+                    </span>
+
+                    <span>
+                        ⚡ STAMINA:
+                        <b id="staminaTexto">
+                        100/100
+                        </b>
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- EQUIPAMENTOS -->
+
+        <div class="equipamentos">
+
+            <div class="equip">
+
+                <div
+                class="slotEquip"
+                id="slotArma"
+                data-slot="arma"
+                >
+                    ⚔️
+                </div>
+
+                <small>
+                    ARMA
+                </small>
+
+            </div>
+
+
+            <div class="equip">
+
+                <div
+                class="slotEquip"
+                id="slotMochila"
+                data-slot="mochila"
+                >
+                    🎒
+                </div>
+
+                <small>
+                    MOCHILA
+                </small>
+
+            </div>
+
+
+            <div class="equip">
+
+                <div
+                class="slotEquip"
+                data-slot="corpo"
+                >
+                    🛡️
+                </div>
+
+                <small>
+                    CORPO
+                </small>
+
+            </div>
+
+
+            <div class="equip">
+
+                <div
+                class="slotEquip"
+                data-slot="mao"
+                >
+                    ✋
+                </div>
+
+                <small>
+                    MÃO
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- ITENS -->
+
+        <div
+        class="itens"
+        id="listaItens"
+        ></div>
+
+    </div>
+
+</div>
+
+
+<!-- DETALHES -->
+
+<div
+class="detalhes"
+id="detalhes"
+>
+
+<h3 id="detalhesTitulo">
+ITEM
+</h3>
+
+<div
+class="detalhesTexto"
+id="detalhesTexto"
+></div>
+
+
+<div class="botoes">
+
+<button
+class="botao usar"
+id="usarDetalhes"
+>
+USAR
+</button>
+
+<button
+class="botao equipar"
+id="equiparDetalhes"
+>
+EQUIPAR
+</button>
+
+<button
+class="botao descartar"
+id="descartarDetalhes"
+>
+DESCARTAR
+</button>
+
+</div>
+
+</div>
+
+
+<!-- AVISO -->
+
+<div
+class="aviso"
+id="aviso"
+>
+
+<h2 id="avisoTitulo">
+AVISO
+</h2>
+
+<p id="avisoTexto">
+</p>
+
+</div>
+
+
+<script src="js/dados-itens.js"></script>
+
+<script src="js/inventario.js"></script>
+
+</body>
+
+</html>

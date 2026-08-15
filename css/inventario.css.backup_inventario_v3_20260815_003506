@@ -1,0 +1,504 @@
+*{
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+html,
+body{
+    margin:0;
+    min-height:100%;
+}
+
+body{
+    background:
+        radial-gradient(
+            circle at top,
+            #27373d,
+            #070909 72%
+        );
+
+    color:white;
+
+    font-family:
+        Arial,
+        sans-serif;
+
+    padding:8px;
+}
+
+.app{
+    width:100%;
+    max-width:600px;
+    margin:auto;
+}
+
+.topo{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:7px;
+}
+
+.voltar{
+    background:#171b1d;
+    border:1px solid #404648;
+    color:white;
+    border-radius:8px;
+    padding:8px 11px;
+}
+
+.titulo{
+    font-size:18px;
+    font-weight:900;
+}
+
+.categorias{
+    display:flex;
+    gap:5px;
+    overflow-x:auto;
+    margin-bottom:7px;
+}
+
+.categoria{
+    flex-shrink:0;
+    background:#171b1d;
+    color:white;
+    border:1px solid #373d3f;
+    border-radius:8px;
+    padding:8px 10px;
+    font-size:10px;
+}
+
+.categoria.ativa{
+    background:#702020;
+    border-color:#b33;
+}
+
+.painelPersonagem{
+    background:#101415;
+    border:1px solid #343a3c;
+    border-radius:13px;
+    padding:9px;
+}
+
+.cabecalhoPersonagem{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+.avatar{
+    width:82px;
+    height:82px;
+    flex-shrink:0;
+
+    border-radius:12px;
+
+    background:
+        radial-gradient(
+            circle,
+            #46565b,
+            #151a1c
+        );
+
+    border:1px solid #50595c;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:44px;
+}
+
+.nome{
+    font-size:19px;
+    font-weight:900;
+}
+
+.sub{
+    font-size:10px;
+    opacity:.6;
+    margin-top:3px;
+}
+
+.barra{
+    height:8px;
+    background:#252a2c;
+    border-radius:10px;
+    overflow:hidden;
+    margin-top:7px;
+}
+
+.barraHP{
+    height:100%;
+    width:100%;
+    background:#b52e35;
+}
+
+.barraStamina{
+    height:100%;
+    width:100%;
+    background:#bd8b24;
+}
+
+.status{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:5px;
+    margin-top:5px;
+    font-size:10px;
+}
+
+.equipamentos{
+    display:grid;
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:7px;
+
+    margin-top:10px;
+}
+
+.equip{
+    text-align:center;
+}
+
+.slotEquip{
+    width:52px;
+    height:52px;
+
+    margin:auto;
+
+    border:2px dashed #586164;
+    border-radius:10px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:#090b0c;
+
+    font-size:25px;
+}
+
+.slotEquip.recebendo{
+    border-color:#e1a832;
+    background:#332714;
+}
+
+.equip small{
+    display:block;
+    font-size:8px;
+    margin-top:3px;
+    opacity:.6;
+}
+
+.acoesTopo{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:6px;
+}
+
+.lixeira{
+    width:45px;
+    height:45px;
+
+    border-radius:10px;
+
+    background:#481c1c;
+
+    border:1px solid #8e3838;
+
+    color:white;
+
+    font-size:23px;
+}
+
+.mochilaInfo{
+    font-size:10px;
+    opacity:.7;
+}
+
+.itens{
+    margin-top:8px;
+
+    display:grid;
+
+    gap:5px;
+
+    max-height:310px;
+
+    overflow-y:auto;
+}
+
+.item{
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    background:#151a1b;
+
+    border:1px solid #303638;
+
+    border-radius:9px;
+
+    padding:7px;
+
+    cursor:grab;
+
+    touch-action:none;
+}
+
+.item:active{
+    opacity:.6;
+}
+
+.itemIcon{
+    width:42px;
+    height:42px;
+
+    flex-shrink:0;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:#0a0c0d;
+
+    border-radius:8px;
+
+    font-size:25px;
+}
+
+.itemInfo{
+    flex:1;
+    min-width:0;
+}
+
+.itemInfo strong{
+    display:block;
+    font-size:12px;
+}
+
+.itemInfo small{
+    display:block;
+    opacity:.55;
+    font-size:8px;
+    margin-top:2px;
+}
+
+.itemInfo p{
+    margin:3px 0 0;
+
+    font-size:9px;
+
+    opacity:.7;
+
+    line-height:1.25;
+}
+
+.itemQtd{
+    font-size:11px;
+    font-weight:bold;
+}
+
+.detalhes{
+    display:none;
+
+    position:fixed;
+
+    left:8px;
+    right:8px;
+    bottom:8px;
+
+    max-width:584px;
+    margin:auto;
+
+    background:#111516;
+
+    border:1px solid #555e61;
+
+    border-radius:13px;
+
+    padding:12px;
+
+    z-index:20;
+
+    box-shadow:
+        0 10px 40px
+        rgba(0,0,0,.7);
+}
+
+.detalhes.ativo{
+    display:block;
+}
+
+.detalhes h3{
+    margin:0 0 7px;
+}
+
+.detalhesTexto{
+    font-size:11px;
+    line-height:1.5;
+    opacity:.8;
+}
+
+.botoes{
+    display:grid;
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:5px;
+
+    margin-top:8px;
+}
+
+.botao{
+    height:38px;
+    border:0;
+    border-radius:7px;
+    color:white;
+    font-weight:bold;
+    font-size:9px;
+}
+
+.usar{
+    background:#28713d;
+}
+
+.equipar{
+    background:#7b541e;
+}
+
+.descartar{
+    background:#742525;
+}
+
+.aviso{
+    position:fixed;
+
+    left:50%;
+    top:50%;
+
+    transform:
+        translate(-50%,-50%)
+        scale(.9);
+
+    width:
+        min(320px,90vw);
+
+    background:#111516;
+
+    border:
+        2px solid #d19a2d;
+
+    border-radius:14px;
+
+    padding:18px;
+
+    text-align:center;
+
+    z-index:100;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:.2s;
+
+    box-shadow:
+        0 15px 50px
+        rgba(0,0,0,.8);
+}
+
+.aviso.ativo{
+    opacity:1;
+
+    transform:
+        translate(-50%,-50%)
+        scale(1);
+}
+
+.aviso h2{
+    margin:0 0 7px;
+
+    font-size:18px;
+}
+
+.aviso p{
+    margin:0;
+
+    font-size:12px;
+
+    opacity:.8;
+}
+
+@media(max-width:400px){
+
+    .avatar{
+        width:70px;
+        height:70px;
+        font-size:37px;
+    }
+
+    .slotEquip{
+        width:46px;
+        height:46px;
+    }
+
+}
+
+.quantidadeItem{
+    display:inline-block;
+    margin-top:3px;
+    color:#d6b35c;
+    font-weight:bold;
+    font-size:9px;
+}
+
+.durabilidade{
+    width:100%;
+    height:4px;
+    margin-top:4px;
+    background:#252a2c;
+    border-radius:5px;
+    overflow:hidden;
+}
+
+.durabilidadeFill{
+    height:100%;
+    background:#6fa64b;
+    border-radius:5px;
+}
+
+.botoes{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:5px;
+    margin-top:8px;
+}
+
+.botao{
+    min-height:38px;
+    border:0;
+    border-radius:7px;
+    color:white;
+    font-weight:bold;
+    font-size:9px;
+    padding:6px;
+}
+
+.botao.usar{
+    background:#28713d;
+}
+
+.botao.equipar{
+    background:#7b541e;
+}
+
+.botao.descartar{
+    background:#742525;
+}

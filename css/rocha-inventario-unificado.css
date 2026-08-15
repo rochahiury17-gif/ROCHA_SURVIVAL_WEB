@@ -1,0 +1,1181 @@
+/* ============================================================
+   ROCHA SURVIVAL
+   INVENTÁRIO UNIFICADO V3
+   ============================================================ */
+
+#rochaInventarioUnico,
+#rochaInvV3Page {
+
+    --rv-bg: #050b10;
+    --rv-panel: #0b151c;
+    --rv-panel2: #101f28;
+
+    --rv-cyan: #35d7ff;
+    --rv-blue: #48aaff;
+    --rv-purple: #8a5cff;
+
+    --rv-green: #4dff9a;
+    --rv-yellow: #ffc857;
+    --rv-red: #ff526b;
+
+    --rv-text: #edfaff;
+    --rv-muted: #8ea7b5;
+
+    font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+}
+
+
+/* ============================================================
+   MODAL DO JOGO
+   ============================================================ */
+
+#rochaInventarioUnico {
+
+    position: fixed !important;
+
+    inset: 0 !important;
+
+    z-index: 100000 !important;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px;
+
+    background:
+        radial-gradient(
+            circle at 50% 15%,
+            rgba(53,215,255,.10),
+            transparent 42%
+        ),
+        rgba(0,4,7,.86);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+
+#rochaInventarioUnico.rv-active {
+
+    display: flex !important;
+}
+
+
+/* ============================================================
+   PAINEL
+   ============================================================ */
+
+#rochaInventarioUnico .rv-box {
+
+    width: min(720px, 100%);
+
+    height: min(92vh, 900px);
+
+    display: flex;
+
+    flex-direction: column;
+
+    overflow: hidden;
+
+    border:
+
+        1px solid
+        rgba(53,215,255,.28);
+
+    border-radius: 24px;
+
+    background:
+
+        linear-gradient(
+            155deg,
+            rgba(12,26,35,.98),
+            rgba(3,9,13,.99)
+        );
+
+    box-shadow:
+
+        0 30px 90px rgba(0,0,0,.70),
+
+        0 0 50px
+        rgba(53,215,255,.08),
+
+        inset 0 1px 0
+        rgba(255,255,255,.06);
+}
+
+
+/* ============================================================
+   CABEÇALHO
+   ============================================================ */
+
+#rochaInventarioUnico .rv-header {
+
+    flex-shrink: 0;
+
+    padding:
+
+        18px
+        18px
+        15px;
+
+    border-bottom:
+
+        1px solid
+        rgba(255,255,255,.07);
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(53,215,255,.08),
+            rgba(138,92,255,.05)
+        );
+}
+
+
+#rochaInventarioUnico .rv-top {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+}
+
+
+#rochaInventarioUnico .rv-title {
+
+    font-size: 23px;
+
+    font-weight: 900;
+
+    letter-spacing: .8px;
+
+    color: var(--rv-text);
+}
+
+
+#rochaInventarioUnico .rv-sub {
+
+    margin-top: 5px;
+
+    font-size: 10px;
+
+    letter-spacing: 1.3px;
+
+    color: var(--rv-muted);
+}
+
+
+#rochaInventarioUnico .rv-close {
+
+    width: 44px;
+
+    height: 44px;
+
+    border-radius: 14px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.10);
+
+    background:
+        rgba(255,255,255,.05);
+
+    color: white;
+
+    font-size: 24px;
+
+    font-weight: 900;
+}
+
+
+/* ============================================================
+   PESO
+   ============================================================ */
+
+#rochaInventarioUnico .rv-weight {
+
+    margin-top: 14px;
+}
+
+
+#rochaInventarioUnico .rv-weight-row {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    font-size: 11px;
+
+    color: var(--rv-muted);
+}
+
+
+#rochaInventarioUnico .rv-weight-row strong {
+
+    color: white;
+
+    font-size: 14px;
+}
+
+
+#rochaInventarioUnico .rv-bar {
+
+    height: 8px;
+
+    margin-top: 7px;
+
+    overflow: hidden;
+
+    border-radius: 999px;
+
+    background:
+        rgba(255,255,255,.07);
+}
+
+
+#rochaInventarioUnico .rv-bar i {
+
+    display: block;
+
+    width: 0;
+
+    height: 100%;
+
+    border-radius: 999px;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            var(--rv-cyan),
+            var(--rv-purple)
+        );
+
+    box-shadow:
+
+        0 0 14px
+        rgba(53,215,255,.45);
+
+    transition:
+
+        width .25s ease;
+}
+
+
+/* ============================================================
+   CATEGORIAS
+   ============================================================ */
+
+#rochaInventarioUnico .rv-tabs {
+
+    display: flex;
+
+    gap: 7px;
+
+    overflow-x: auto;
+
+    padding: 12px 14px 10px;
+
+    border-bottom:
+
+        1px solid
+        rgba(255,255,255,.07);
+
+    scrollbar-width: none;
+}
+
+
+#rochaInventarioUnico .rv-tabs::-webkit-scrollbar {
+
+    display: none;
+}
+
+
+#rochaInventarioUnico .rv-tab {
+
+    flex-shrink: 0;
+
+    padding:
+
+        9px
+        12px;
+
+    border-radius: 12px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.08);
+
+    background:
+        rgba(255,255,255,.035);
+
+    color: #9fb3bf;
+
+    font-size: 10px;
+
+    font-weight: 900;
+
+    letter-spacing: .35px;
+}
+
+
+#rochaInventarioUnico .rv-tab.active {
+
+    color: #001218;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            var(--rv-cyan),
+            #9aeeff
+        );
+
+    border-color: transparent;
+
+    box-shadow:
+
+        0 0 18px
+        rgba(53,215,255,.20);
+}
+
+
+/* ============================================================
+   CONTEÚDO
+   ============================================================ */
+
+#rochaInventarioUnico .rv-content {
+
+    flex: 1;
+
+    overflow-y: auto;
+
+    padding:
+
+        12px
+        12px
+        25px;
+
+    overscroll-behavior: contain;
+}
+
+
+#rochaInventarioUnico .rv-section-title {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin:
+
+        7px
+        4px
+        9px;
+
+    color: #bfeeff;
+
+    font-size: 11px;
+
+    font-weight: 900;
+
+    letter-spacing: 1.2px;
+}
+
+
+#rochaInventarioUnico .rv-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: 9px;
+}
+
+
+/* ============================================================
+   ITEM
+   ============================================================ */
+
+#rochaInventarioUnico .rv-card {
+
+    display: grid;
+
+    grid-template-columns:
+
+        52px
+        1fr
+        auto;
+
+    align-items: center;
+
+    gap: 11px;
+
+    padding: 11px;
+
+    border-radius: 17px;
+
+    border:
+
+        1px solid
+        rgba(255,255,255,.08);
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.055),
+            rgba(255,255,255,.018)
+        );
+
+    box-shadow:
+
+        inset 0 1px 0
+        rgba(255,255,255,.035);
+}
+
+
+#rochaInventarioUnico .rv-icon {
+
+    width: 52px;
+
+    height: 52px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 15px;
+
+    background:
+
+        radial-gradient(
+            circle at 35% 30%,
+            rgba(53,215,255,.18),
+            rgba(255,255,255,.035)
+        );
+
+    border:
+
+        1px solid
+        rgba(53,215,255,.14);
+
+    font-size: 27px;
+}
+
+
+#rochaInventarioUnico .rv-name {
+
+    color: #f3fbff;
+
+    font-size: 15px;
+
+    font-weight: 900;
+}
+
+
+#rochaInventarioUnico .rv-meta {
+
+    margin-top: 5px;
+
+    color: #8da4b1;
+
+    font-size: 11px;
+
+    line-height: 1.45;
+}
+
+
+#rochaInventarioUnico .rv-badges {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 5px;
+
+    margin-top: 6px;
+}
+
+
+#rochaInventarioUnico .rv-badge {
+
+    padding:
+
+        4px
+        7px;
+
+    border-radius: 8px;
+
+    background:
+
+        rgba(53,215,255,.08);
+
+    border:
+
+        1px solid
+        rgba(53,215,255,.10);
+
+    color: #9feaff;
+
+    font-size: 9px;
+
+    font-weight: 900;
+}
+
+
+/* ============================================================
+   BOTÕES
+   ============================================================ */
+
+#rochaInventarioUnico .rv-actions {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+
+    min-width: 82px;
+}
+
+
+#rochaInventarioUnico .rv-btn {
+
+    min-height: 36px;
+
+    padding:
+
+        7px
+        9px;
+
+    border-radius: 11px;
+
+    border:
+
+        1px solid
+        rgba(255,255,255,.10);
+
+    font-size: 10px;
+
+    font-weight: 900;
+
+    letter-spacing: .2px;
+}
+
+
+#rochaInventarioUnico .rv-equip {
+
+    color: #03130d;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #4dff9a,
+            #a2ffd0
+        );
+
+    border-color: transparent;
+}
+
+
+#rochaInventarioUnico .rv-equipped {
+
+    color: #001218;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #35d7ff,
+            #8eeaff
+        );
+
+    border-color: transparent;
+}
+
+
+#rochaInventarioUnico .rv-drop {
+
+    color: #ffd6dc;
+
+    background:
+
+        rgba(255,82,107,.10);
+
+    border:
+
+        1px solid
+        rgba(255,82,107,.20);
+}
+
+
+/* ============================================================
+   VAZIO
+   ============================================================ */
+
+#rochaInventarioUnico .rv-empty {
+
+    padding: 55px 20px;
+
+    text-align: center;
+
+    color: #7e97a4;
+}
+
+
+#rochaInventarioUnico .rv-empty strong {
+
+    display: block;
+
+    margin-top: 10px;
+
+    color: #cfe1e9;
+}
+
+
+/* ============================================================
+   RODAPÉ
+   ============================================================ */
+
+#rochaInventarioUnico .rv-footer {
+
+    flex-shrink: 0;
+
+    padding: 10px 12px;
+
+    border-top:
+
+        1px solid
+        rgba(255,255,255,.07);
+
+    background:
+
+        rgba(3,9,13,.96);
+}
+
+
+#rochaInventarioUnico .rv-footer button {
+
+    width: 100%;
+
+    height: 48px;
+
+    border-radius: 14px;
+
+    border:
+
+        1px solid
+        rgba(53,215,255,.18);
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #142832,
+            #0b171e
+        );
+
+    color: #dff8ff;
+
+    font-weight: 900;
+
+    letter-spacing: .5px;
+}
+
+
+/* ============================================================
+   PÁGINA DO LOBBY
+   ============================================================ */
+
+#rochaInvV3Page {
+
+    min-height: 100vh;
+
+    padding: 12px;
+
+    color: var(--rv-text);
+
+    background:
+
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(53,215,255,.12),
+            transparent 35%
+        ),
+
+        linear-gradient(
+            180deg,
+            #061017,
+            #020608
+        );
+}
+
+
+#rochaInvV3Page .rv-box {
+
+    width: min(720px,100%);
+
+    min-height:
+
+        calc(100vh - 24px);
+
+    margin: auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    overflow: hidden;
+
+    border-radius: 24px;
+
+    border:
+
+        1px solid
+        rgba(53,215,255,.25);
+
+    background:
+
+        rgba(7,15,21,.97);
+
+    box-shadow:
+
+        0 20px 70px
+        rgba(0,0,0,.55);
+}
+
+
+#rochaInvV3Page .rv-header {
+
+    padding: 18px;
+
+    border-bottom:
+
+        1px solid
+        rgba(255,255,255,.07);
+}
+
+
+#rochaInvV3Page .rv-title {
+
+    font-size: 24px;
+
+    font-weight: 900;
+}
+
+
+#rochaInvV3Page .rv-sub {
+
+    margin-top: 5px;
+
+    color: var(--rv-muted);
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+}
+
+
+#rochaInvV3Page .rv-weight {
+
+    margin-top: 14px;
+}
+
+
+#rochaInvV3Page .rv-weight-row {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    color: var(--rv-muted);
+
+    font-size: 12px;
+}
+
+
+#rochaInvV3Page .rv-weight-row strong {
+
+    color: white;
+
+    font-size: 14px;
+}
+
+
+#rochaInvV3Page .rv-bar {
+
+    height: 8px;
+
+    margin-top: 7px;
+
+    overflow: hidden;
+
+    border-radius: 99px;
+
+    background:
+
+        rgba(255,255,255,.07);
+}
+
+
+#rochaInvV3Page .rv-bar i {
+
+    display: block;
+
+    width: 0;
+
+    height: 100%;
+
+    border-radius: 99px;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            #35d7ff,
+            #8a5cff
+        );
+}
+
+
+#rochaInvV3Page .rv-tabs {
+
+    display: flex;
+
+    gap: 7px;
+
+    overflow-x: auto;
+
+    padding: 12px;
+
+    border-bottom:
+
+        1px solid
+        rgba(255,255,255,.07);
+}
+
+
+#rochaInvV3Page .rv-tab {
+
+    flex-shrink: 0;
+
+    padding: 9px 12px;
+
+    border-radius: 12px;
+
+    border:
+
+        1px solid
+        rgba(255,255,255,.08);
+
+    background:
+
+        rgba(255,255,255,.035);
+
+    color: #9fb3bf;
+
+    font-size: 10px;
+
+    font-weight: 900;
+}
+
+
+#rochaInvV3Page .rv-tab.active {
+
+    color: #001218;
+
+    background: #35d7ff;
+
+    border-color: transparent;
+}
+
+
+#rochaInvV3Page .rv-content {
+
+    flex: 1;
+
+    overflow-y: auto;
+
+    padding: 12px;
+}
+
+
+#rochaInvV3Page .rv-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: 9px;
+}
+
+
+#rochaInvV3Page .rv-card {
+
+    display: grid;
+
+    grid-template-columns:
+        52px
+        1fr
+        auto;
+
+    align-items: center;
+
+    gap: 11px;
+
+    padding: 11px;
+
+    border-radius: 17px;
+
+    border:
+
+        1px solid
+        rgba(255,255,255,.08);
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.055),
+            rgba(255,255,255,.018)
+        );
+}
+
+
+#rochaInvV3Page .rv-icon {
+
+    width: 52px;
+
+    height: 52px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 15px;
+
+    background:
+
+        rgba(53,215,255,.07);
+
+    font-size: 27px;
+}
+
+
+#rochaInvV3Page .rv-name {
+
+    font-size: 15px;
+
+    font-weight: 900;
+}
+
+
+#rochaInvV3Page .rv-meta {
+
+    margin-top: 5px;
+
+    color: #8da4b1;
+
+    font-size: 11px;
+
+    line-height: 1.45;
+}
+
+
+#rochaInvV3Page .rv-badges {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 5px;
+
+    margin-top: 6px;
+}
+
+
+#rochaInvV3Page .rv-badge {
+
+    padding: 4px 7px;
+
+    border-radius: 8px;
+
+    background:
+
+        rgba(53,215,255,.08);
+
+    color: #9feaff;
+
+    font-size: 9px;
+
+    font-weight: 900;
+}
+
+
+#rochaInvV3Page .rv-actions {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+
+    min-width: 82px;
+}
+
+
+#rochaInvV3Page .rv-btn {
+
+    min-height: 36px;
+
+    padding: 7px 9px;
+
+    border-radius: 11px;
+
+    font-size: 10px;
+
+    font-weight: 900;
+
+    border:
+
+        1px solid
+        rgba(255,255,255,.10);
+}
+
+
+#rochaInvV3Page .rv-equip {
+
+    color: #03130d;
+
+    background: #4dff9a;
+}
+
+
+#rochaInvV3Page .rv-equipped {
+
+    color: #001218;
+
+    background: #35d7ff;
+}
+
+
+#rochaInvV3Page .rv-drop {
+
+    color: #ffd6dc;
+
+    background:
+
+        rgba(255,82,107,.10);
+
+    border-color:
+
+        rgba(255,82,107,.20);
+}
+
+
+#rochaInvV3Page .rv-footer {
+
+    padding: 10px 12px;
+
+    border-top:
+
+        1px solid
+        rgba(255,255,255,.07);
+}
+
+
+#rochaInvV3Page .rv-footer button {
+
+    width: 100%;
+
+    height: 48px;
+
+    border-radius: 14px;
+
+    border:
+
+        1px solid
+        rgba(53,215,255,.18);
+
+    background: #0c1b23;
+
+    color: #dff8ff;
+
+    font-weight: 900;
+}
+
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width:430px){
+
+    #rochaInventarioUnico .rv-box {
+
+        height: 94vh;
+
+        border-radius: 20px;
+    }
+
+    #rochaInventarioUnico .rv-card,
+    #rochaInvV3Page .rv-card {
+
+        grid-template-columns:
+            44px
+            1fr;
+    }
+
+    #rochaInventarioUnico .rv-icon,
+    #rochaInvV3Page .rv-icon {
+
+        width: 44px;
+
+        height: 44px;
+
+        font-size: 23px;
+    }
+
+    #rochaInventarioUnico .rv-actions,
+    #rochaInvV3Page .rv-actions {
+
+        grid-column: 1 / -1;
+
+        display: grid;
+
+        grid-template-columns:
+            1fr
+            1fr;
+
+        min-width: 0;
+    }
+}
+
+
+@media (min-width:560px){
+
+    #rochaInventarioUnico .rv-grid,
+    #rochaInvV3Page .rv-grid {
+
+        grid-template-columns:
+            1fr
+            1fr;
+    }
+}

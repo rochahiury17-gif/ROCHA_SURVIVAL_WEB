@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+
+<title>ROCHA SURVIVAL BR</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #101510;
+    font-family: Arial, sans-serif;
+    touch-action: none;
+}
+
+#game {
+    width: 100vw;
+    height: 100vh;
+    display: block;
+}
+
+
+
+#title {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#status {
+    margin-top: 5px;
+    font-size: 13px;
+    color: #9cff9c;
+}
+
+#joystick {
+    position: fixed;
+    left: 25px;
+    bottom: 30px;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.12);
+    border: 2px solid rgba(255,255,255,.25);
+    z-index: 20;
+}
+
+#stick {
+    position: absolute;
+    width: 58px;
+    height: 58px;
+    left: 34px;
+    top: 34px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.35);
+}
+
+#info {
+    position: fixed;
+    bottom: 12px;
+    right: 15px;
+    color: white;
+    background: rgba(0,0,0,.5);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+
+
+
+
+
+
+#deathScreen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0,0,0,.9);
+    color: white;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+    font-size: 34px;
+    font-weight: bold;
+}
+
+#deathScreen button {
+    margin-top: 25px;
+    padding: 14px 22px;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+
+
+/* =========================================================
+   ROCHA SURVIVAL — HUD AVANÇADA RESTAURADA
+   ========================================================= */
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   BARRA RÁPIDA
+   ========================================================= */
+
+
+
+
+
+.quickSlot span {
+    font-size: 21px;
+    line-height: 22px;
+}
+
+.quickSlot small {
+    margin-top: 2px;
+
+    font-size: 7px;
+
+    opacity: .70;
+}
+
+/* =========================================================
+   MENU
+   ========================================================= */
+
+#gameMenu {
+    position: fixed;
+    inset: 0;
+
+    z-index: 200;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    background:
+        rgba(0,0,0,.68);
+
+    backdrop-filter: blur(7px);
+}
+
+#gameMenu .menuPanel {
+    width: min(88vw, 360px);
+
+    padding: 20px;
+
+    border-radius: 24px;
+
+    border: 1px solid rgba(255,255,255,.14);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(24,34,28,.98),
+            rgba(6,10,8,.98)
+        );
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.60);
+
+    color: white;
+}
+
+@media (max-width: 600px) {
+
+    
+
+    
+
+    
+
+    .quickSlot span {
+        font-size: 19px;
+    }
+
+    
+
+    
+}
+
+
+
+/* =========================================================
+   ROCHA SURVIVAL — HUD V2
+   ========================================================= */
+
+
+
+#title {
+    color: white;
+
+    font-size: 13px;
+    font-weight: 900;
+
+    letter-spacing: 1.5px;
+
+    margin-bottom: 8px;
+
+    opacity: .92;
+}
+
+#survivalStats {
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    width: 100%;
+}
+
+.statBox {
+    position: relative;
+
+    min-width: 65px;
+    flex: 1;
+
+    padding: 6px 7px 7px;
+
+    border-radius: 11px;
+
+    background:
+        rgba(255,255,255,.055);
+
+    border: 1px solid rgba(255,255,255,.07);
+}
+
+.statIcon {
+    font-size: 13px;
+}
+
+.statInfo {
+    display: inline-flex;
+
+    flex-direction: column;
+
+    vertical-align: middle;
+
+    margin-left: 2px;
+}
+
+.statName {
+    font-size: 7px;
+
+    font-weight: bold;
+
+    color: rgba(255,255,255,.58);
+
+    letter-spacing: .5px;
+}
+
+.statValue {
+    color: white;
+
+    font-size: 11px;
+
+    font-weight: 900;
+}
+
+.statBar {
+    width: 100%;
+    height: 4px;
+
+    margin-top: 5px;
+
+    overflow: hidden;
+
+    border-radius: 5px;
+
+    background: rgba(0,0,0,.45);
+}
+
+.statFill {
+    width: 100%;
+    height: 100%;
+
+    border-radius: 5px;
+
+    background: #65d66f;
+
+    transition: width .2s ease;
+}
+
+.zombieStat {
+    min-width: 66px;
+
+    padding: 8px 7px;
+
+    border-radius: 11px;
+
+    background:
+        rgba(100,20,20,.28);
+
+    border: 1px solid rgba(255,80,80,.14);
+
+    color: white;
+
+    text-align: center;
+
+    font-size: 12px;
+}
+
+.zombieStat span {
+    display: block;
+
+    margin-top: 2px;
+
+    font-size: 7px;
+
+    opacity: .65;
+}
+
+.zombieStat strong {
+    display: block;
+
+    margin-top: 1px;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   QUICK BAR
+   ========================================================= */
+
+
+
+
+
+.quickSlot span {
+    font-size: 19px;
+
+    line-height: 20px;
+}
+
+.quickSlot small {
+    margin-top: 2px;
+
+    font-size: 6px;
+
+    letter-spacing: .4px;
+
+    opacity: .65;
+}
+
+
+/* =========================================================
+   BOTÕES INFERIORES
+   ========================================================= */
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    
+
+    #title {
+        font-size: 11px;
+
+        margin-bottom: 6px;
+    }
+
+    #survivalStats {
+        gap: 4px;
+    }
+
+    .statBox {
+        min-width: 48px;
+
+        padding: 5px;
+    }
+
+    .statIcon {
+        font-size: 11px;
+    }
+
+    .statName {
+        font-size: 6px;
+    }
+
+    .statValue {
+        font-size: 9px;
+    }
+
+    .statBar {
+        height: 3px;
+
+        margin-top: 3px;
+    }
+
+    .zombieStat {
+        min-width: 52px;
+
+        padding: 6px 4px;
+
+        font-size: 10px;
+    }
+
+    .zombieStat span {
+        font-size: 6px;
+    }
+
+    .zombieStat strong {
+        font-size: 10px;
+    }
+
+    
+
+    
+
+    .quickSlot span {
+        font-size: 18px;
+    }
+
+    
+
+    
+
+    
+
+    
+}
+
+
+
+/* =========================================================
+   ROCHA SURVIVAL — HUD V3
+   LAYOUT MOBILE
+   ========================================================= */
+
+#hud {
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 50;
+    width: min(330px, calc(100vw - 28px));
+    color: white;
+    pointer-events: none;
+}
+
+#title {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 10px;
+    background: rgba(0,0,0,.72);
+    border: 1px solid rgba(255,255,255,.16);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: .4px;
+}
+
+/* STATUS GERAL */
+#status {
+    margin-top: 7px;
+    padding: 6px 10px;
+    width: fit-content;
+    max-width: 100%;
+    border-radius: 8px;
+    background: rgba(0,0,0,.62);
+    color: #aaffaa;
+    font-size: 11px;
+}
+
+/* =========================================================
+   HUD DE SOBREVIVÊNCIA
+   ========================================================= */
+
+#survivalHUD {
+    margin-top: 8px;
+    width: 270px;
+    padding: 10px;
+    border-radius: 14px;
+    background: rgba(5,8,5,.82);
+    border: 1px solid rgba(255,255,255,.16);
+    box-shadow: 0 5px 18px rgba(0,0,0,.35);
+}
+
+.survivalStat {
+    margin-bottom: 7px;
+}
+
+.survivalStat:last-child {
+    margin-bottom: 0;
+}
+
+.statHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.statBar {
+    width: 100%;
+    height: 9px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: rgba(255,255,255,.13);
+}
+
+.statFill {
+    height: 100%;
+    width: 100%;
+    border-radius: inherit;
+    transition: width .25s ease;
+}
+
+#vidaFill {
+    background: linear-gradient(90deg,#e53935,#ff6b6b);
+}
+
+#fomeFill {
+    background: linear-gradient(90deg,#ff8f00,#ffc107);
+}
+
+#sedeFill {
+    background: linear-gradient(90deg,#0288d1,#29b6f6);
+}
+
+#energiaFill {
+    background: linear-gradient(90deg,#43a047,#8bc34a);
+}
+
+/* =========================================================
+   COMBATE
+   ========================================================= */
+
+#combatHUD {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 60;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 9px 14px;
+    border-radius: 14px;
+
+    color: white;
+    background: rgba(0,0,0,.78);
+    border: 1px solid rgba(255,255,255,.18);
+
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+
+    pointer-events: none;
+}
+
+#attackButton {
+    position: fixed;
+    right: 20px;
+    bottom: 118px;
+
+    z-index: 80;
+
+    width: 82px;
+    height: 82px;
+
+    border-radius: 50%;
+    border: 3px solid rgba(255,255,255,.9);
+
+    background: radial-gradient(
+        circle at 35% 30%,
+        #ff5b5b,
+        #b71c1c 65%,
+        #650000
+    );
+
+    color: white;
+    font-size: 13px;
+    font-weight: 900;
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,.5),
+        inset 0 2px 5px rgba(255,255,255,.2);
+
+    touch-action: manipulation;
+}
+
+#attackButton:active {
+    transform: scale(.88);
+}
+
+/* =========================================================
+   BOTÃO CORRER
+   ========================================================= */
+
+#runButton {
+    position: fixed;
+    right: 112px;
+    bottom: 128px;
+
+    z-index: 80;
+
+    width: 54px;
+    height: 54px;
+
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,.65);
+
+    background: rgba(20,20,20,.78);
+    color: white;
+
+    font-size: 22px;
+
+    touch-action: manipulation;
+}
+
+/* =========================================================
+   MOCHILA
+   ========================================================= */
+
+#backpackButton {
+    position: fixed;
+    right: 24px;
+    bottom: 25px;
+
+    z-index: 80;
+
+    width: 58px;
+    height: 58px;
+
+    border-radius: 16px;
+    border: 2px solid rgba(255,255,255,.65);
+
+    background: rgba(15,20,15,.88);
+    color: white;
+
+    font-size: 25px;
+
+    touch-action: manipulation;
+}
+
+/* =========================================================
+   MENU
+   ========================================================= */
+
+#menuButton {
+    position: fixed;
+    right: 92px;
+    bottom: 25px;
+
+    z-index: 80;
+
+    width: 58px;
+    height: 58px;
+
+    border-radius: 16px;
+    border: 2px solid rgba(255,255,255,.65);
+
+    background: rgba(15,20,15,.88);
+    color: white;
+
+    font-size: 25px;
+
+    touch-action: manipulation;
+}
+
+/* =========================================================
+   BARRA RÁPIDA
+   ========================================================= */
+
+#quickBar {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+
+    z-index: 70;
+
+    display: flex;
+    gap: 8px;
+
+    padding: 8px;
+
+    border-radius: 16px;
+    background: rgba(0,0,0,.72);
+    border: 1px solid rgba(255,255,255,.14);
+
+    pointer-events: auto;
+}
+
+.quickSlot {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(255,255,255,.14);
+
+    color: white;
+}
+
+.quickSlot span {
+    font-size: 21px;
+    line-height: 22px;
+}
+
+.quickSlot small {
+    margin-top: 3px;
+    font-size: 8px;
+    font-weight: 800;
+}
+
+/* =========================================================
+   JOYSTICK
+   ========================================================= */
+
+#joystick {
+    z-index: 80;
+}
+
+/* =========================================================
+   MENU ABERTO
+   ========================================================= */
+
+#gameMenu {
+    z-index: 200;
+}
+
+/* =========================================================
+   CELULAR
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    #hud {
+        top: 10px;
+        left: 10px;
+        width: 285px;
+    }
+
+    #survivalHUD {
+        width: 250px;
+        padding: 9px;
+    }
+
+    #combatHUD {
+        top: 10px;
+        font-size: 11px;
+        padding: 8px 10px;
+        gap: 8px;
+    }
+
+    #attackButton {
+        right: 14px;
+        bottom: 112px;
+        width: 76px;
+        height: 76px;
+    }
+
+    #runButton {
+        right: 102px;
+        bottom: 120px;
+        width: 50px;
+        height: 50px;
+    }
+
+    #backpackButton {
+        right: 14px;
+        bottom: 20px;
+    }
+
+    #menuButton {
+        right: 82px;
+        bottom: 20px;
+    }
+
+    #quickBar {
+        bottom: 20px;
+    }
+
+    .quickSlot {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="game"></canvas>
+
+<div id="hud">
+
+    <div id="title">
+        ROCHA SURVIVAL
+    </div>
+
+    <div id="survivalStats">
+
+        <div class="statBox health">
+            <span class="statIcon">❤️</span>
+            <div class="statInfo">
+                <span class="statName">VIDA</span>
+                <span class="statValue" id="vidaJogador">100</span>
+            </div>
+            <div class="statBar">
+                <div id="vidaBar" class="statFill"></div>
+            </div>
+        </div>
+
+        <div class="statBox">
+            <span class="statIcon">🍖</span>
+            <div class="statInfo">
+                <span class="statName">FOME</span>
+                <span class="statValue" id="fomeValor">100</span>
+            </div>
+            <div class="statBar">
+                <div id="fomeBar" class="statFill"></div>
+            </div>
+        </div>
+
+        <div class="statBox">
+            <span class="statIcon">💧</span>
+            <div class="statInfo">
+                <span class="statName">SEDE</span>
+                <span class="statValue" id="sedeValor">100</span>
+            </div>
+            <div class="statBar">
+                <div id="sedeBar" class="statFill"></div>
+            </div>
+        </div>
+
+        <div class="statBox">
+            <span class="statIcon">⚡</span>
+            <div class="statInfo">
+                <span class="statName">ENERGIA</span>
+                <span class="statValue" id="energiaValor">100</span>
+            </div>
+            <div class="statBar">
+                <div id="energiaBar" class="statFill"></div>
+            </div>
+        </div>
+
+        <div class="zombieStat">
+            🧟
+            <span>ZUMBI</span>
+            <strong id="vidaZumbi">100</strong>
+        </div>
+
+    </div>
+
+<button id="attackButton">⚔️ ATACAR</button>
+
+<button id="runButton">🏃</button>
+
+<button id="backpackButton" title="Mochila">🎒</button>
+
+<button id="menuButton" title="Menu">☰</button>
+
+<div id="deathScreen">
+    <div>💀 VOCÊ MORREU</div>
+    <button onclick="location.reload()">JOGAR NOVAMENTE</button>
+</div>
+
+<div id="status">MUNDO CARREGANDO...</div>
+</div>
+
+
+<div id="quickBar">
+
+    <div class="quickSlot">
+        <span>🔪</span>
+        <small>ARMA</small>
+    </div>
+
+    <div class="quickSlot">
+        <span>🩹</span>
+        <small>MEDKIT</small>
+    </div>
+
+    <div class="quickSlot">
+        <span>🥫</span>
+        <small>COMIDA</small>
+    </div>
+
+</div>
+
+
+<div id="gameMenu">
+
+    <div class="menuPanel">
+
+        <h2 style="margin-bottom:18px;">
+            🎮 ROCHA SURVIVAL
+        </h2>
+
+        <button
+            id="menuInventoryButton"
+            style="
+                width:100%;
+                padding:14px;
+                margin-bottom:10px;
+                border:0;
+                border-radius:14px;
+                background:rgba(255,255,255,.08);
+                color:white;
+                font-size:16px;
+            ">
+            🎒 INVENTÁRIO
+        </button>
+
+        <button
+            id="menuCharacterButton"
+            style="
+                width:100%;
+                padding:14px;
+                margin-bottom:10px;
+                border:0;
+                border-radius:14px;
+                background:rgba(255,255,255,.08);
+                color:white;
+                font-size:16px;
+            ">
+            👤 PERSONAGEM
+        </button>
+
+        <button
+            id="menuConfigButton"
+            style="
+                width:100%;
+                padding:14px;
+                margin-bottom:10px;
+                border:0;
+                border-radius:14px;
+                background:rgba(255,255,255,.08);
+                color:white;
+                font-size:16px;
+            ">
+            ⚙️ CONFIGURAÇÕES
+        </button>
+
+        <button
+            id="menuHomeButton"
+            style="
+                width:100%;
+                padding:14px;
+                margin-bottom:10px;
+                border:0;
+                border-radius:14px;
+                background:rgba(255,255,255,.08);
+                color:white;
+                font-size:16px;
+            ">
+            🏠 INÍCIO
+        </button>
+
+        <button
+            id="closeMenuButton"
+            style="
+                width:100%;
+                padding:14px;
+                border:0;
+                border-radius:14px;
+                background:rgba(180,40,40,.85);
+                color:white;
+                font-weight:bold;
+                font-size:16px;
+            ">
+            ✕ FECHAR
+        </button>
+
+    </div>
+
+</div>
+
+<div id="joystick">
+    <div id="stick"></div>
+</div>
+
+<div id="info">
+    Protótipo 3D
+</div>
+
+<script type="importmap">
+{
+  "imports":{
+    "three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+    "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+import * as THREE from
+'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
+
+const canvas = document.getElementById("game");
+
+const renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias: true
+});
+
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+
+renderer.shadowMap.enabled = true;
+
+const scene = new THREE.Scene();
+
+const gltfLoader = new GLTFLoader();
+
+scene.background = new THREE.Color(0x182018);
+
+const camera = new THREE.PerspectiveCamera(
+    70,
+    innerWidth / innerHeight,
+    0.1,
+    1000
+);
+
+camera.position.set(0, 5, 8);
+
+const light = new THREE.HemisphereLight(
+    0xffffff,
+    0x334433,
+    2
+);
+
+scene.add(light);
+
+const sun = new THREE.DirectionalLight(
+    0xffffff,
+    2
+);
+
+sun.position.set(10, 20, 10);
+sun.castShadow = true;
+
+scene.add(sun);
+
+const groundGeometry =
+    new THREE.PlaneGeometry(200, 200);
+
+const groundMaterial =
+    new THREE.MeshStandardMaterial({
+        color: 0x355c35
+    });
+
+const ground =
+    new THREE.Mesh(
+        groundGeometry,
+        groundMaterial
+    );
+
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+
+scene.add(ground);
+
+
+// PLAYER
+const playerGroup = new THREE.Group();
+
+const bodyGeometry =
+    new THREE.CapsuleGeometry(
+        0.45,
+        1.1,
+        8,
+        16
+    );
+
+const bodyMaterial =
+    new THREE.MeshStandardMaterial({
+        color: 0x2979ff
+    });
+
+const body =
+    new THREE.Mesh(
+        bodyGeometry,
+        bodyMaterial
+    );
+
+body.position.y = 1;
+
+body.castShadow = true;
+
+playerGroup.add(body);
+
+
+// cabeça
+const headGeometry =
+    new THREE.SphereGeometry(.38, 16, 16);
+
+const headMaterial =
+    new THREE.MeshStandardMaterial({
+        color: 0xf0c39a
+    });
+
+const head =
+    new THREE.Mesh(
+        headGeometry,
+        headMaterial
+    );
+
+head.position.y = 1.9;
+
+head.castShadow = true;
+
+playerGroup.add(head);
+
+playerGroup.position.set(0, 0, 0);
+
+
+scene.add(playerGroup);
+
+
+// SOBREVIVENTE REAL
+gltfLoader.load(
+    "./assets/Apocalyptic_survivor.glb",
+
+    function(gltf) {
+
+        const survivor = gltf.scene;
+
+        survivor.scale.set(
+            0.01,
+            0.01,
+            0.01
+        );
+
+        survivor.position.set(
+            0,
+            0,
+            0
+        );
+
+        survivor.traverse(function(obj) {
+
+            if (obj.isMesh) {
+                obj.castShadow = true;
+                obj.receiveShadow = true;
+            }
+
+        });
+
+        playerGroup.add(survivor);
+
+        body.visible = false;
+        head.visible = false;
+
+        document.getElementById("status").textContent =
+            "SOBREVIVENTE REAL ONLINE";
+
+    },
+
+    undefined,
+
+    function(error) {
+
+        console.error("ERRO GLB:", error);
+
+        document.getElementById("status").textContent =
+            "ERRO AO CARREGAR SOBREVIVENTE";
+
+    }
+);
+
+
+
+
+// ZUMBI
+
+// =========================================================
+// SISTEMA DE COMBATE
+// =========================================================
+
+let vidaJogador = 100;
+let vidaZumbi = 100;
+
+let ultimoAtaqueJogador = 0;
+let ultimoAtaqueZumbi = 0;
+
+const danoJogador = 25;
+const danoZumbi = 10;
+
+const intervaloJogador = 700;
+const intervaloZumbi = 1200;
+
+let jogadorMorto = false;
+let zumbiMorto = false;
+
+const zombieGroup = new THREE.Group();
+
+const zombieBody =
+    new THREE.Mesh(
+        new THREE.CapsuleGeometry(.5, 1.0, 8, 16),
+        new THREE.MeshStandardMaterial({
+            color: 0x9b3030
+        })
+    );
+
+zombieBody.position.y = 1;
+
+zombieBody.castShadow = true;
+
+zombieGroup.add(zombieBody);
+
+const zombieHead =
+    new THREE.Mesh(
+        new THREE.SphereGeometry(.4, 16, 16),
+        new THREE.MeshStandardMaterial({
+            color: 0x777777
+        })
+    );
+
+zombieHead.position.y = 1.85;
+
+zombieGroup.add(zombieHead);
+
+zombieGroup.position.set(5, 0, -5);
+
+scene.add(zombieGroup);
+
+
+// JOYSTICK
+const joystick =
+    document.getElementById("joystick");
+
+const stick =
+    document.getElementById("stick");
+
+let joystickActive = false;
+let joyX = 0;
+let joyY = 0;
+
+function updateJoystick(x, y) {
+
+    const rect =
+        joystick.getBoundingClientRect();
+
+    const cx =
+        rect.left + rect.width / 2;
+
+    const cy =
+        rect.top + rect.height / 2;
+
+    let dx = x - cx;
+    let dy = y - cy;
+
+    const max = 45;
+
+    const distance =
+        Math.sqrt(dx * dx + dy * dy);
+
+    if (distance > max) {
+
+        dx = dx / distance * max;
+        dy = dy / distance * max;
+
+    }
+
+    joyX = dx / max;
+    joyY = dy / max;
+
+    stick.style.transform =
+        `translate(${dx}px, ${dy}px)`;
+}
+
+function resetJoystick() {
+
+    joystickActive = false;
+
+    joyX = 0;
+    joyY = 0;
+
+    stick.style.transform =
+        "translate(0,0)";
+}
+
+joystick.addEventListener(
+    "pointerdown",
+    e => {
+
+        joystickActive = true;
+
+        joystick.setPointerCapture(e.pointerId);
+
+        updateJoystick(
+            e.clientX,
+            e.clientY
+        );
+
+    }
+);
+
+joystick.addEventListener(
+    "pointermove",
+    e => {
+
+        if (!joystickActive) return;
+
+        updateJoystick(
+            e.clientX,
+            e.clientY
+        );
+
+    }
+);
+
+joystick.addEventListener(
+    "pointerup",
+    resetJoystick
+);
+
+joystick.addEventListener(
+    "pointercancel",
+    resetJoystick
+);
+
+
+
+// =========================================================
+// ATAQUE DO JOGADOR
+// =========================================================
+
+function atacar() {
+
+    if (jogadorMorto || zumbiMorto)
+        return;
+
+    const agora = performance.now();
+
+    if (
+        agora - ultimoAtaqueJogador <
+        intervaloJogador
+    ) {
+        return;
+    }
+
+    ultimoAtaqueJogador = agora;
+
+    // =========================================
+    // EFEITO NO BOTÃO
+    // =========================================
+
+    const botao =
+        document.getElementById("attackButton");
+
+    if (botao) {
+
+        botao.style.transform =
+            "scale(.88)";
+
+        setTimeout(() => {
+
+            botao.style.transform =
+                "";
+
+        }, 120);
+    }
+
+    // =========================================
+    // DISTÂNCIA
+    // =========================================
+
+    const distancia =
+        zombieGroup.position.distanceTo(
+            playerGroup.position
+        );
+
+    console.log(
+        "⚔️ ATAQUE | distância:",
+        distancia.toFixed(2)
+    );
+
+    // =========================================
+    // ALCANCE
+    // =========================================
+
+    if (distancia > 4.0) {
+
+        mostrarFeedbackAtaque(
+            "⚔️ FORA DO ALCANCE"
+        );
+
+        return;
+    }
+
+    // =========================================
+    // DANO
+    // =========================================
+
+    vidaZumbi -= danoJogador;
+
+    if (vidaZumbi < 0)
+        vidaZumbi = 0;
+
+    const hud =
+        document.getElementById(
+            "vidaZumbi"
+        );
+
+    if (hud) {
+
+        hud.textContent =
+            vidaZumbi;
+    }
+
+    console.log(
+        "💥 DANO:",
+        danoJogador,
+        "| VIDA ZUMBI:",
+        vidaZumbi
+    );
+
+    // =========================================
+    // FEEDBACK
+    // =========================================
+
+    mostrarFeedbackAtaque(
+        "💥 -" + danoJogador + " HP"
+    );
+
+    // =========================================
+    // IMPACTO
+    // =========================================
+
+    zombieGroup.scale.set(
+        1.25,
+        1.25,
+        1.25
+    );
+
+    setTimeout(() => {
+
+        if (!zumbiMorto) {
+
+            zombieGroup.scale.set(
+                1,
+                1,
+                1
+            );
+        }
+
+    }, 120);
+
+    // =========================================
+    // MORTE
+    // =========================================
+
+    if (vidaZumbi <= 0) {
+
+        zumbiMorto = true;
+
+        scene.remove(
+            zombieGroup
+        );
+
+        if (hud) {
+
+            hud.textContent =
+                "MORTO";
+        }
+
+        const status =
+            document.getElementById(
+                "status"
+            );
+
+        if (status) {
+
+            status.textContent =
+                "🧟 ZUMBI ELIMINADO";
+        }
+
+        mostrarFeedbackAtaque(
+            "🧟 ZUMBI ELIMINADO"
+        );
+
+        console.log(
+            "🧟 ZUMBI MORTO"
+        );
+    }
+}
+
+
+// =========================================================
+// FEEDBACK DO ATAQUE
+// =========================================================
+
+function mostrarFeedbackAtaque(texto) {
+
+    const elemento =
+        document.createElement("div");
+
+    elemento.textContent =
+        texto;
+
+    elemento.style.position =
+        "fixed";
+
+    elemento.style.left =
+        "50%";
+
+    elemento.style.top =
+        "38%";
+
+    elemento.style.transform =
+        "translateX(-50%)";
+
+    elemento.style.zIndex =
+        "9999";
+
+    elemento.style.pointerEvents =
+        "none";
+
+    elemento.style.padding =
+        "10px 18px";
+
+    elemento.style.borderRadius =
+        "14px";
+
+    elemento.style.background =
+        "rgba(0,0,0,.75)";
+
+    elemento.style.color =
+        "#fff";
+
+    elemento.style.fontWeight =
+        "900";
+
+    elemento.style.fontSize =
+        "16px";
+
+    elemento.style.border =
+        "1px solid rgba(255,255,255,.2)";
+
+    document.body.appendChild(
+        elemento
+    );
+
+    setTimeout(() => {
+
+        elemento.remove();
+
+    }, 600);
+}
+
+
+// =========================================================
+// BOTÃO DE ATAQUE
+// =========================================================
+
+document.getElementById(
+    "attackButton"
+).addEventListener(
+    "pointerdown",
+    function(e) {
+
+        e.preventDefault();
+
+        atacar();
+    }
+);
+
+
+// LOOP
+function animate() {
+
+    requestAnimationFrame(animate);
+
+    if (joystickActive) {
+
+        const velocidade = 0.09;
+
+        playerGroup.position.x +=
+            joyX * velocidade;
+
+        playerGroup.position.z +=
+            joyY * velocidade;
+
+        // Faz o sobrevivente olhar para a direção do movimento
+        if (Math.abs(joyX) > 0.05 || Math.abs(joyY) > 0.05) {
+
+            const angulo =
+                Math.atan2(joyX, joyY);
+
+            playerGroup.rotation.y =
+                angulo;
+
+        }
+
+    }
+
+    const target =
+        new THREE.Vector3(
+            playerGroup.position.x,
+            1,
+            playerGroup.position.z
+        );
+
+    const desiredCamera =
+        new THREE.Vector3(
+            playerGroup.position.x,
+            playerGroup.position.y + 4,
+            playerGroup.position.z + 7
+        );
+
+    camera.position.lerp(
+        desiredCamera,
+        0.08
+    );
+
+    camera.lookAt(target);
+
+    // =====================================================
+    // IA + COMBATE DO ZUMBI
+    // =====================================================
+
+    if (!jogadorMorto && !zumbiMorto) {
+
+        const distanciaZumbi =
+            zombieGroup.position.distanceTo(
+                playerGroup.position
+            );
+
+        const alcancePerseguicao = 12;
+        const distanciaAtaque = 1.7;
+        const velocidadeZumbi = 0.035;
+
+        // PERSEGUIÇÃO
+        if (
+            distanciaZumbi < alcancePerseguicao &&
+            distanciaZumbi > distanciaAtaque
+        ) {
+
+            const direcaoZumbi =
+                playerGroup.position
+                    .clone()
+                    .sub(zombieGroup.position)
+                    .normalize();
+
+            direcaoZumbi.y = 0;
+
+            zombieGroup.position.x +=
+                direcaoZumbi.x * velocidadeZumbi;
+
+            zombieGroup.position.z +=
+                direcaoZumbi.z * velocidadeZumbi;
+        }
+
+        // OLHAR PARA O PLAYER
+        zombieGroup.lookAt(
+            playerGroup.position
+        );
+
+        // ATAQUE
+        if (
+            distanciaZumbi <= distanciaAtaque
+        ) {
+
+            const agora =
+                performance.now();
+
+            if (
+                agora - ultimoAtaqueZumbi >=
+                intervaloZumbi
+            ) {
+
+                ultimoAtaqueZumbi = agora;
+
+                vidaJogador -= danoZumbi;
+
+                if (vidaJogador < 0)
+                    vidaJogador = 0;
+
+                document.getElementById(
+                    "vidaJogador"
+                ).textContent =
+                    vidaJogador;
+
+                // efeito de dano
+                playerGroup.position.x +=
+                    (Math.random() - 0.5) * 0.15;
+
+                if (vidaJogador <= 0) {
+
+                    jogadorMorto = true;
+
+                    document.getElementById(
+                        "deathScreen"
+                    ).style.display =
+                        "flex";
+                }
+            }
+        }
+    }
+
+    renderer.render(
+        scene,
+        camera
+    );
+}
+
+document.getElementById("status").textContent =
+    "MUNDO 3D ONLINE";
+
+animate();
+
+
+addEventListener(
+    "resize",
+    () => {
+
+        camera.aspect =
+            innerWidth / innerHeight;
+
+        camera.updateProjectionMatrix();
+
+        renderer.setSize(
+            innerWidth,
+            innerHeight
+        );
+
+    }
+);
+
+
+
+// =========================================================
+// ROCHA SURVIVAL — CONTROLES DA HUD RESTAURADOS
+// =========================================================
+
+const runButton =
+    document.getElementById("runButton");
+
+if (runButton) {
+
+    runButton.addEventListener(
+        "pointerdown",
+        function(e) {
+
+            e.preventDefault();
+
+            correrAtivo = true;
+
+        }
+    );
+
+    runButton.addEventListener(
+        "pointerup",
+        function() {
+
+            correrAtivo = false;
+
+        }
+    );
+
+    runButton.addEventListener(
+        "pointercancel",
+        function() {
+
+            correrAtivo = false;
+
+        }
+    );
+
+    runButton.addEventListener(
+        "pointerleave",
+        function() {
+
+            correrAtivo = false;
+
+        }
+    );
+}
+
+
+// =========================================================
+// MENU
+// =========================================================
+
+const gameMenu =
+    document.getElementById("gameMenu");
+
+const menuButton =
+    document.getElementById("menuButton");
+
+const closeMenuButton =
+    document.getElementById("closeMenuButton");
+
+if (menuButton && gameMenu) {
+
+    menuButton.addEventListener(
+        "pointerdown",
+        function(e) {
+
+            e.preventDefault();
+
+            gameMenu.style.display = "flex";
+
+        }
+    );
+}
+
+if (closeMenuButton && gameMenu) {
+
+    closeMenuButton.addEventListener(
+        "pointerdown",
+        function(e) {
+
+            e.preventDefault();
+
+            gameMenu.style.display = "none";
+
+        }
+    );
+}
+
+
+// =========================================================
+// MOCHILA
+// =========================================================
+
+const backpackButton =
+    document.getElementById("backpackButton");
+
+if (backpackButton) {
+
+    backpackButton.addEventListener(
+        "pointerdown",
+        function(e) {
+
+            e.preventDefault();
+
+            if (typeof abrirInventario === "function") {
+
+                abrirInventario();
+
+            } else {
+
+                console.log(
+                    "🎒 Mochila pressionada"
+                );
+
+            }
+
+        }
+    );
+}
+
+
+// =========================================================
+// NAVEGAÇÃO DO MENU
+// =========================================================
+
+const menuInventoryButton =
+    document.getElementById(
+        "menuInventoryButton"
+    );
+
+if (menuInventoryButton) {
+
+    menuInventoryButton.addEventListener(
+        "pointerdown",
+        function() {
+
+            window.location.href =
+                "inventario.html";
+
+        }
+    );
+}
+
+
+const menuCharacterButton =
+    document.getElementById(
+        "menuCharacterButton"
+    );
+
+if (menuCharacterButton) {
+
+    menuCharacterButton.addEventListener(
+        "pointerdown",
+        function() {
+
+            window.location.href =
+                "personagem.html";
+
+        }
+    );
+}
+
+
+const menuHomeButton =
+    document.getElementById(
+        "menuHomeButton"
+    );
+
+if (menuHomeButton) {
+
+    menuHomeButton.addEventListener(
+        "pointerdown",
+        function() {
+
+            window.location.href =
+                "lobby.html";
+
+        }
+    );
+}
+
+
+
+
+// =========================================================
+// HUD VISUAL — NÃO ALTERA COMBATE
+// =========================================================
+
+(function iniciarHUDVisual() {
+
+    const vida =
+        document.getElementById("vidaJogador");
+
+    const vidaBar =
+        document.getElementById("vidaBar");
+
+    const fome =
+        document.getElementById("fomeValor");
+
+    const sede =
+        document.getElementById("sedeValor");
+
+    const energia =
+        document.getElementById("energiaValor");
+
+    const fomeBar =
+        document.getElementById("fomeBar");
+
+    const sedeBar =
+        document.getElementById("sedeBar");
+
+    const energiaBar =
+        document.getElementById("energiaBar");
+
+    function atualizar() {
+
+        if (vida && vidaBar) {
+
+            const valor =
+                Math.max(
+                    0,
+                    Math.min(
+                        100,
+                        Number(vida.textContent) || 0
+                    )
+                );
+
+            vidaBar.style.width =
+                valor + "%";
+        }
+
+        if (fome && fomeBar) {
+
+            fomeBar.style.width =
+                (Number(fome.textContent) || 100)
+                + "%";
+        }
+
+        if (sede && sedeBar) {
+
+            sedeBar.style.width =
+                (Number(sede.textContent) || 100)
+                + "%";
+        }
+
+        if (energia && energiaBar) {
+
+            energiaBar.style.width =
+                (Number(energia.textContent) || 100)
+                + "%";
+        }
+
+    }
+
+    atualizar();
+
+    setInterval(
+        atualizar,
+        250
+    );
+
+})();
+
+</script>
+
+</body>
+</html>
